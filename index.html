@@ -1998,7 +1998,9 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       pos: u2 >= 1 ? pack(u2).pos : 1, lot: u2 >= 1 ? pack(u2).lot : 0.01 };
   }
   function cash(sg, v) { return sg.sym + Math.round(v).toLocaleString('en-US'); }
-  function confOf(m) { if (m.aic != null && m.aic !== '' && isFinite(Number(m.aic))) return Math.max(0,Math.min(100,Number(m.aic))); var p=m.pa||{}, a=['d1','h4','h1','m15'].map(function(k){return tfv(p[k]!=null?p[k]:m[k]);}); return Math.round(100*Math.max(a.filter(function(v){return v>0;}).length,a.filter(function(v){return v<0;}).length)/4); }
+  function candleBias(m,k) { var b=tfBars(m.n,k); if(b.length<51)return 0; var c=b.slice(0,-1).map(function(x){return Number(x[4]);}); if(c.some(function(x){return !isFinite(x)||x<=0;}))return 0; var a=emaArr(c,20),z=emaArr(c,50),i=c.length-1; return a[i]>z[i]&&c[i]>a[i]?1:a[i]<z[i]&&c[i]<a[i]?-1:0; }
+  function analysisBias(m,k) { var p=m.pa||{}; return tfv(p[k]!=null?p[k]:m[k])||candleBias(m,k); }
+  function confOf(m) { var v=Number(m.aic); if(isFinite(v)&&v>0)return Math.min(100,v); var a=['d1','h4','h1','m15'].map(function(k){return analysisBias(m,k);}); return Math.round(100*Math.max(a.filter(function(v){return v>0;}).length,a.filter(function(v){return v<0;}).length)/4); }
   //--- v10.8: MT5's AI mode decides: CHOP / WAIT = no BUY or SELL, SCALP / HOLD = trade in MT5's direction only
   function modeSig(m) {
     if (!m.aim) return sigFor(m) || aiRead(m);
@@ -2033,16 +2035,16 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (c.k !== 'ok') r = null;   // v10.3.2: no BUY/SELL from old data
     loadBarsX(m.n); curSig = r; if (r && !r.ai) selSig = radKey(r); else selSig = '';
     var dir = c.k !== 'ok' ? 'OFFLINE' : m.aim && !rm ? ((m.aim === 'SCALP' || m.aim === 'HOLD') && m.aid ? (m.aid > 0 ? 'BUY' : 'SELL') : m.aim) : r ? r.s : /BUY|SELL/.test(v.v) ? v.v : 'WAIT', conf = m.aim ? (m.aim === 'CHOP' ? 0 : m.aic || 0) : r ? (r.c || 60) : (v.sig ? v.sig.sc : 0);
-    var htf = (function () { var pa = m.pa || {}; return { h4: tfv(pa.h4 != null ? pa.h4 : m.h4), h1: tfv(pa.h1 != null ? pa.h1 : m.h1) }; })();   // v15.0: never against the bigger trend
+    var htf = (function () { var pa = m.pa || {}; return { h4: analysisBias(m,'h4'), h1: analysisBias(m,'h1') }; })();   // v15.0: never against the bigger trend
     if ((dir === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (dir === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0)) || (r && r.s === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (r && r.s === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0))) { dir = 'WAIT'; r = null; curSig = null; selSig = ''; }
     var tdir = r ? r.s : dir;
     var cfx = confOf(m);   // v11.3: confidence always shown, even in RANGE / NEWS
     if ((dir === 'BUY' || dir === 'SELL') && cfx > 0 && cfx < 60) dir = 'WEAK';
     if (c.k === 'ok' && !mkClosed(m) && !(r && (dir === 'BUY' || dir === 'SELL'))) {   // v16.3: no WAIT - always a trade WITH the bigger trend (4H, then 1H, then D1)
-      var pa0 = m.pa || {}, td = htf.h4 || htf.h1 || tfv(pa0.d1 != null ? pa0.d1 : m.d1), atr0 = num(m.atr) || num(m.px || m.bid) * 0.003;
+      var pa0 = m.pa || {}, td = htf.h4 && htf.h4 === htf.h1 ? htf.h4 : 0, atr0 = num(m.atr) || num(m.px || m.bid) * 0.003;
       if (td && atr0 > 0) {
         var pr0 = num(td > 0 ? m.ask || m.px : m.bid || m.px), ds0 = 1.5 * atr0;
-        r = { m: m.n, s: td > 0 ? 'BUY' : 'SELL', e: 'AI', u: 'With the ' + (htf.h4 ? '4H' : htf.h1 ? '1H' : 'daily') + ' trend', w: 'Trend-based estimate; not a confirmed AI setup.', st: 'TREND', g: 'B', c: Math.max(cfx || 0, 55), t: Date.now() / 1000,
+        r = { m: m.n, s: td > 0 ? 'BUY' : 'SELL', e: 'AI', u: 'With the ' + (htf.h4 ? '4H' : htf.h1 ? '1H' : 'daily') + ' trend', w: 'Trend-based estimate; not a confirmed AI setup.', st: 'TREND', g: 'B', c: cfx, t: Date.now() / 1000,
               sl: fmtP(m, pr0 - td * ds0), t1: fmtP(m, pr0 + td * 1.5 * ds0), t2: fmtP(m, pr0 + td * 3 * ds0), ai: true, rp: pr0 };
         dir = r.s; tdir = r.s; curSig = r; selSig = ''; if (!conf) conf = r.c;
       }
@@ -2069,7 +2071,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var cats = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
     var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
       '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
-        return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (mt && mt !== 'WAIT' ? mt + ' · ' : '') + (cf + '%') + '</span></button>'; }).join('') + '</div>' +
+        return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (mt && mt !== 'WAIT' ? mt + ' · ' : '') + (cf ? cf + '%' : 'NO DATA') + '</span></button>'; }).join('') + '</div>' +
       '<div class="gfoot"><span>✓ 24/7 scanning</span><span>✓ Risk-checked</span></div></div>';
     var pa = m.pa || {};
     var trends = '<div class="gpan"><div class="row"><b class="gt">Market Trends</b><button class="gref" data-cmd="/now ' + esc(m.n) + '" data-msg="Refreshing ' + esc(m.n) + '…">Refresh</button></div><div class="why">Live multi-timeframe read from MT5.</div><div class="gchips"><span>' + esc(m.n) + '</span><span>' + a9tf2.toUpperCase() + '</span><span>' + esc(String(pa.reg || m.reg || '–')) + '</span></div>' +
@@ -2103,7 +2105,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var right = '<div class="gpan"><div class="row"><b class="gt">AI Trade Signal</b><small class="gh">● ' + (r ? (r.ai ? 'Live price' : 'Signal found ' + (ago(r.t) === 'now' ? 'just now' : ago(r.t) + ' ago')) : 'Scanning') + '</small></div>' +
       '<div class="gsig ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><small>' + (btcManual ? 'MANUAL DIRECTION' : 'SIGNAL') + '</small><b>' + esc(dir === 'WAIT' ? 'ANALYSING' : dir) + '</b></div>' +
       (r ? (btcManual && !btcTicketSide ? '<button class="gex" data-btcside="BUY">Choose BUY</button><button class="gex s" data-btcside="SELL">Choose SELL</button>' : true ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + (rm && dir !== 'WEAK' ? '✓ ' : '⚠ ' + esc(dir === 'WEAK' ? 'WEAK' : m.aim || '') + ' – your call: ') + esc(tdir) + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' NOW</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>') : '') +
-      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (c.k === 'ok' ? cfx + '%' : '–') + '</b></div><div class="gbar"><i style="width:' + cfx + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">MT5 confidence when supplied; otherwise directional agreement across D1, H4, H1 and M15. Not a win probability.</small></div>' +
+      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (c.k === 'ok' && cfx ? cfx + '%' : 'N/A') + '</b></div><div class="gbar"><i style="width:' + cfx + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">MT5 confidence when supplied; otherwise directional agreement across D1, H4, H1 and M15. Not a win probability.</small></div>' +
       '</div>';
     var out = '<div class="g3"><div class="gcol">' + left + '</div><div class="gcol">' + center + '</div><div class="gcol">' + right + '</div></div>';   // v14.0: clean - no trends box, history or indicator tiles
     return out;
