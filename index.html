@@ -1103,7 +1103,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
           if (shownMsg !== null && d.msg && d.msg !== shownMsg && Date.now() - lastSent < 90000 && !/^AXON-9 (SCALP|HOLD)/.test(d.msg)) { reply = d.msg; replyT = Date.now(); tradeWait = 0; }   // v3.4.5: the bot's answer shows here, not on Telegram
           shownMsg = d.msg || '';
           if (!d.tgmute && store.get('axtg345') !== '1') { store.set('axtg345', '1'); send('/tgoff', 'Signals & trades now come to this app (Telegram only for emergencies)'); }
-          var RMV = /^(ETH|GER40|NAS100|US30|DE30|DE40|USTEC)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
+          var RMV = /^(ETH|GER40|DE30|DE40|USDJPY|GBPJPY|EURJPY)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
           if (d.watch) d.watch = d.watch.filter(function (w) { return !RMV.test(w.s); });
           if (d.markets) d.markets = d.markets.filter(function (m) { return !RMV.test(m.n) && !RMV.test(m.sym || ''); });
           if (d.rad) d.rad = d.rad.filter(function (r) { return !RMV.test(r.m); });
