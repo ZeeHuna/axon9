@@ -1760,8 +1760,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var s = S || {};
     if (s.kill) return { t: 'LOCKED', c: 'bad', why: 'Kill switch is on – no trading until you unlock' };
     if (s.emergency) return { t: 'CHECK MT5', c: 'bad', why: 'A trade has no stop loss' };
-    if (s.wstop) return { t: 'BLOCKED', c: 'bad', why: 'Weekly loss limit reached – new trades blocked until Monday' };
-    if (s.dstop) return { t: 'BLOCKED', c: 'bad', why: 'Daily loss limit reached – new trades blocked until tomorrow' };
+    if (s.wstop) return { t: 'PROTECTION ACTIVE', c: 'bad', why: 'Weekly loss limit reached – new trades blocked until Monday' };
+    if (s.dstop) return { t: 'PROTECTION ACTIVE', c: 'bad', why: 'Daily loss limit reached – new trades blocked until tomorrow' };
     if (s.ddpause) return { t: 'PAUSED', c: 'bad', why: 'Account far below its peak – tap Resume when ready' };
     if (s.safe) return { t: 'PAUSED', c: 'warn', why: s.safe };
     if (s.tgtDone) return { t: 'DONE', c: 'ok', why: 'Daily target reached – resting until tomorrow' };
@@ -1873,7 +1873,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (conn().k !== 'ok') return { t: 'NO DATA', c: 'mute', why: 'MT5 data not live' };
     if (v.v === 'CLOSED') return { t: 'CLOSED', c: 'mute', why: 'market closed' };
     if (v.v === 'OFF') return { t: 'OFF', c: 'mute', why: 'switched off' };
-    if (S.safe) return { t: 'BLOCKED', c: 'bad', why: S.safe };
+    if (S.safe) return { t: 'PROTECTION ACTIVE', c: 'bad', why: S.safe };
     if (m.blk) return { t: 'NEWS', c: 'bad', why: v.why };
     if (v.v === 'BUY' || v.v === 'SELL') return { t: v.v, c: v.v === 'BUY' ? 'buy' : 'sell', why: v.why };
     if (v.v === 'NO TRADE') return { t: 'NO TRADE', c: 'bad', why: v.why };
@@ -2276,7 +2276,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s.aw) return ['bad', 'NOT TRADING – ' + s.aw, ''];
     if (s.aw === undefined) { if (!s.auto) return ['bad', 'NOT TRADING – Auto is OFF', '']; if (s.algo === false) return ['bad', 'NOT TRADING – Algo Trading is OFF in MT5', '']; if (s.safe) return ['bad', 'NOT TRADING – ' + s.safe, '']; }
     var ms = S.markets || [], open = ms.filter(function (m) { return !m.aw && !m.off; }), cl = ms.filter(function (m) { return m.aw; });
-    if (s.aw !== undefined && !open.length) return ['bad', 'WAITING – no market can trade right now', cl.slice(0, 3).map(function (m) { return m.n + ': ' + m.aw; }).join(' · ')];
+    if (s.aw !== undefined && !open.length) return ['bad', 'MONITORING – no eligible market', cl.slice(0, 3).map(function (m) { return m.n + ': ' + m.aw; }).join(' · ')];
     return ['ok', 'HUNTING 24/7 – ' + (s.aw !== undefined ? open.length + ' of ' + ms.length + ' markets live' : 'scanning'), (s.open ? s.open + ' trade' + (s.open > 1 ? 's' : '') + ' open · ' : '') + (s.aw !== undefined && open.length ? open.slice(0, 5).map(function (m) { return m.n; }).join(', ') : '')];
   }
   //--- v12.0 COMMAND CENTRE: desktop terminal dashboard (phones keep the old Home)
@@ -2363,7 +2363,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var ms = (S.markets || []).filter(function (x) { return !x.off; }).slice().sort(function (x, y) { return (y.aic || 0) - (x.aic || 0); }), v683 = verGE('6.8.3');
     var tr = function (v) { return v > 0 ? '<span class="u">▲ up</span>' : v < 0 ? '<span class="d">▼ down</span>' : '<span class="n">– mixed</span>'; };
     return '<section class="ccp"><div style="overflow-x:auto"><table class="cctbl"><thead><tr><th>#</th><th>MARKET</th><th>PRICE</th><th>D1</th><th>H4</th><th>H1</th><th>STATE</th><th>AI</th><th>AUTO</th></tr></thead><tbody>' +
-      ms.map(function (x, i) { var d = x.aid > 0 ? '<b class="u">BUY</b>' : x.aid < 0 ? '<b class="d">SELL</b>' : '<b class="n">WAIT</b>', hold = x.aim === 'HOLD';
+      ms.map(function (x, i) { var d = x.aid > 0 ? '<b class="u">BUY</b>' : x.aid < 0 ? '<b class="d">SELL</b>' : '<b class="n">ANALYSING</b>', hold = x.aim === 'HOLD';
         return '<tr><td class="m n">' + (i + 1) + '</td><td><b>' + esc(x.n) + '</b></td><td class="m">' + esc(x.px || '') + '</td><td>' + tr((x.pa || {}).d1 || 0) + '</td><td>' + tr((x.pa || {}).h4 != null ? x.pa.h4 : x.h4) + '</td><td>' + tr((x.pa || {}).h1 != null ? x.pa.h1 : x.h1) + '</td><td>' + esc(x.reg || x.aim || '') + '</td><td class="m">' + d + ' ' + esc(x.aim || '') + ' ' + (x.aic || 0) + '%</td><td class="' + (hold && (x.aic || 0) >= (x.aimin || 70) ? 'u' : 'n') + '">' + (hold ? ((x.aic || 0) >= (x.aimin || 70) ? 'TAKES IT' : 'waits for ' + (x.aimin || 70) + '%') : v683 ? 'skips · ' + esc(x.aim || '') + ' off' : 'old bot') + '</td></tr>'; }).join('') +
       '</tbody></table></div></section>';
   }
@@ -2419,8 +2419,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s.kill) return ['STOPPED', '#F06A57', 'Kill switch is on – Auto locked. Press START to unlock.', 1];
     if (s.hl) return ['HARD STOP', '#F06A57', esc(s.hl) + ' (yours and the bot\'s)', 1];
     if (!s.auto) return ['AUTO OFF', '#8FA398', 'Signals only. Switch AUTO on and AXON-9 trades by itself.', 1];
-    if (s.algo === false) return ['BLOCKED', '#F06A57', 'Algo Trading is OFF in MT5 – press the Algo Trading button there.', 1];
-    if (s.aw) return ['BLOCKED', '#E8C26B', esc(s.aw) + ' · Auto resumes by itself', 0];
+    if (s.algo === false) return ['MT5 ALGO OFF', '#F06A57', 'Algo Trading is OFF in MT5 – press the Algo Trading button there.', 1];
+    if (s.aw) return ['ENTRY MONITOR', '#E8C26B', esc(s.aw) + ' · Auto resumes by itself', 0];
     if (recentOpen) return ['EXECUTING', '#3DCB8A', esc(recentOpen.x.split('|')[0]), 0];
     if (bt.length) return ['IN A TRADE', '#3DCB8A', bt.length + ' bot trade' + (bt.length > 1 ? 's' : '') + ' open · managing stops and targets', 0];
     return ['SCANNING', '#3DCB8A', 'Reading ' + (s.markets || []).filter(function (x) { return !x.off; }).length + ' markets every 15 minutes · waiting for a HOLD setup', 0];
@@ -2463,7 +2463,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var bt = tr.filter(function (t) { return t.bot; }), be = f.filter(function (e) { return /stop moved to entry/.test(e.x); })[0];
     var fresh = lastAi && now - (lastAi.t || 0) < 6 * 3600;
     var step = function (lbl, val, cls) { return '<div class="' + cls + '"><small>' + lbl + '</small><b>' + val + '</b></div>'; };
-    var steps = '<div class="steps">' + step('SIGNAL', go ? 'ACCEPTED' : 'WAITING', go ? 'lit' : 'now') + step('ORDER', fresh ? 'SENT' : '—', fresh ? 'lit' : '') +
+    var steps = '<div class="steps">' + step('SIGNAL', go ? 'ACCEPTED' : 'MONITORING', go ? 'lit' : 'now') + step('ORDER', fresh ? 'SENT' : '—', fresh ? 'lit' : '') +
       step('FILL', lastRej && (!lastAi || lastRej.t > lastAi.t) && now - lastRej.t < 6 * 3600 ? 'REFUSED' : fresh ? 'FILLED' : '—', lastRej && (!lastAi || lastRej.t > lastAi.t) && now - lastRej.t < 6 * 3600 ? 'bad' : fresh ? 'lit' : '') +
       step('POSITION', bt.length ? bt.length + ' OPEN' : '—', bt.length ? 'lit' : '') + step('PROTECTED', be && now - (be.t || 0) < 86400 && bt.length ? 'STOP @ ENTRY' : bt.length ? 'AT +1.5R' : '—', be && now - (be.t || 0) < 86400 && bt.length ? 'lit' : bt.length ? 'now' : '') + '</div>';
     var pos = tr.map(function (t) { return '<div class="bpos"><b>' + esc(t.sym) + '</b><span class="' + (t.side === 'BUY' ? 'u' : 'd') + '" style="font-weight:700">' + esc(t.side) + '</span><span class="m">' + Number(t.vol).toFixed(2) + '</span><small class="m">' + esc(t.open) + ' · SL ' + esc(t.sl) + ' · TP ' + esc(t.tp) + ' · ' + (t.bot ? 'AXON-9' : 'you') + '</small><b class="m ' + (t.up ? 'u' : 'd') + '" style="text-align:right">' + esc(t.pl) + '</b></div>'; }).join('');
@@ -2752,7 +2752,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s.kill) out += '<div class="alert bad"><div class="row"><b>🛑 KILL SWITCH ON</b><button class="btn gold" style="height:38px" data-confirm="Unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…">Unlock</button></div></div>';
     else if (s.emergency) out += '<div class="alert bad"><b>EMERGENCY:</b> a trade has no stop loss. Check Trades now.</div>';
     var dUsed = Math.max(0, -(s.todayPct || 0)), dCap = s.dloss || 4;
-    var ts = !s.auto ? ['SIGNALS ONLY', 'warn'] : r.c === 'bad' || s.safe ? ['AUTO BLOCKED', 'bad'] : s.algo === false ? ['ALGO OFF', 'bad'] : ['AUTO ON', 'ok'];
+    var ts = !s.auto ? ['SIGNALS ONLY', 'warn'] : r.c === 'bad' || s.safe ? ['PROTECTION ACTIVE', 'bad'] : s.algo === false ? ['ALGO OFF', 'bad'] : ['AUTO ON', 'ok'];
     var cst = c.k !== 'ok' ? ['MT5 OFFLINE – no trading', 'bad'] : !s.auto ? ['MT5 live · signals only', 'warn'] : r.c === 'bad' || s.safe || s.aw ? ['MT5 live · auto blocked', 'bad'] : s.algo === false ? ['Algo Trading OFF in MT5', 'bad'] : ['MT5 live · AUTO trading', 'ok'];
     var balTxt = String(s.bal || s.eq || ''), dot = balTxt.lastIndexOf('.');
     out += '<section class="h9"><div class="h9t"><span class="h9g">' + (s.real ? 'REAL' : 'DEMO') + '</span><span class="h9g c">' + esc(s.mode || '') + '</span><span class="h9g st ' + cst[1] + '"><i></i>' + cst[0] + '</span></div>' +
