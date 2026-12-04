@@ -2064,12 +2064,22 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         }
       }
     }
-    if (!cfx && (dir === 'BUY' || dir === 'SELL')) {   // v16.4: confidence always shown - real share of the checks that agree with the trade
-      var dd = dir === 'BUY' ? 1 : -1, pa1 = m.pa || {}, ck = [tfv(pa1.d1 != null ? pa1.d1 : m.d1), htf.h4, htf.h1, tfv(pa1.m15 != null ? pa1.m15 : m.m15)], ag = 0, kn = 0;
-      ck.forEach(function (x) { if (x) { kn++; if (x === dd) ag++; } });
-      cfx = confOf(m) || (kn ? Math.round(100 * ag / Math.max(kn, 3)) : 0);
-      if (r) r.c = cfx;
-    }   // v11.6: under 60% is a coin flip - no big BUY/SELL   // v11.1: YOUR trade button always works - the AI mode only advises
+    // Entry confirmation is independent of higher timeframe bias.
+    if (/^(BUY|SELL)$/.test(dir)) {
+      var dd = dir === 'BUY' ? 1 : -1;
+      var checks = ['d1','h4','h1','m15'].map(function(k){return analysisBias(m,k);});
+      cfx = Math.round(100 * checks.filter(function(x){return x===dd;}).length / 4);
+      var bars = tfBars(m.n,'m5'), shortTF='M5';
+      if (bars.length<12) { bars=tfBars(m.n,'m15'); shortTF='M15'; }
+      var closed=bars.slice(0,-1), last=closed[closed.length-1], prev=closed[closed.length-2];
+      var closes=closed.slice(-12).map(function(x){return Number(x[4]);});
+      var fast=emaArr(closes,5), slow=emaArr(closes,9), ix=closes.length-1;
+      var momentum=ix>=9 && last && prev && closes.every(function(x){return isFinite(x)&&x>0;}) && dd*(fast[ix]-slow[ix])>0 && dd*(Number(last[4])-Number(prev[4]))>0 && dd*(Number(last[4])-Number(last[1]))>0;
+      if (!momentum || cfx<75) {
+        cfx=Math.min(cfx,50);
+        dir=tdir='UNCONFIRMED'; r=null; curSig=null; selSig='';
+      } else if(r) { r.c=cfx; }
+    }
     var cats = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
     var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
       '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
