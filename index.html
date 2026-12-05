@@ -3102,7 +3102,9 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       send('/trade ' + bm.n + ' ' + bs + ' ' + bl.toFixed(2) + ' 1', 'Placing manual BTC order…'); return;
     }
     if (b.dataset.sigconfirm) {
-      var R0 = S.rad || [], r0 = (tab === 'signals' && curSig) ? curSig : ((selSig ? R0.filter(function (x) { return radKey(x) === selSig; })[0] : null) || R0.filter(tradeable)[0]);
+      if (conn().k !== 'ok') { toast('MT5 connection is not live. Reconnect MT5 before placing orders.'); return; }
+      var R0 = S.rad || [], r0 = tab === 'signals' ? curSig : (selSig ? R0.filter(function (x) { return radKey(x) === selSig; })[0] : null);
+      if (tab === 'signals' && r0 && r0.m !== sgM) { toast('Selected market changed. Review the order again.'); return; }
       if (!r0 || !tradeable(r0)) { toast('Pick a signal with entry levels first'); return; }
       if (!confirm(b.dataset.confirm)) return;
       var cl = function (v) { return String(v || '').replace(/[ ,]/g, ''); };
