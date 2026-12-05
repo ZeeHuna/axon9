@@ -867,7 +867,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 .dznews{background:#1F2522;border-radius:26px;padding:20px;position:relative;margin-top:8px}
 .dznews .bn{position:absolute;top:-12px;right:16px;background:#E9605A;color:#fff;border-radius:16px;padding:6px 14px;font-size:14px;font-weight:600}
 .dznews small{color:#7E8A84}.dznews h3{margin:6px 0 8px;font-size:19px;color:#F4EFE3;line-height:1.3}.dznews p{margin:0;color:#9AA59F;font-size:14px}
-.axcommand{max-width:760px;margin:22px auto;padding:18px;border:1px solid #34443b;border-radius:20px;background:#17221c;color:#eeeae0;text-align:left}.axhead{display:flex;justify-content:space-between;gap:8px;color:#d69a59;font-size:11px;letter-spacing:1.2px;margin-bottom:12px}.axhead small,.axcommand p,.axnote{color:#a0ada4}.axcommand strong{font-size:19px}.axgood{color:#77c49a}.axwarn{color:#e3a66b}.axcommand p{font-size:13px;margin:7px 0 14px}.axmetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.axmetrics div{padding:10px;background:#101a15;border-radius:10px}.axmetrics small,.axmetrics b{display:block}.axmetrics small{font-size:11px;color:#a0ada4}.axmetrics b{font-size:19px;margin-top:5px}.axmarkets{margin:12px 0}.axmarkets button{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;width:100%;text-align:left;padding:10px 4px;background:none;border:0;border-bottom:1px solid #34443b;color:inherit;cursor:pointer}.axmarkets small{color:#a0ada4}.axmarkets span{color:#d69a59;font-size:12px}.axnote{font-size:11px}.axhero{max-width:760px;margin:12px auto 24px;padding:22px;border:1px solid #80613f;border-radius:24px;background:linear-gradient(145deg,#26382a,#111a15 65%);box-shadow:0 12px 40px #0005;color:#f4efe3}.axbrand{display:flex;align-items:center;gap:12px}.axbrand img{width:58px;height:58px;border-radius:50%;border:2px solid #d69a59}.axbrand small,.axbalance small,.axcontrol small{display:block;color:#b4bcb0;font-size:10px;letter-spacing:1.6px}.axbrand h1{font-size:25px;margin:3px 0;color:#f4efe3}.axversion{margin-left:auto;font-size:10px;color:#e3a35e;border:1px solid #80613f;border-radius:6px;padding:6px}.axbalance{margin:26px 0;text-align:left}.axbalance strong{display:block;font-size:clamp(32px,7vw,52px);line-height:1.2;letter-spacing:-2px}.axbalance div{font-size:13px;color:#aab7ac;margin-top:7px}.axcontrol{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0e1812;border:1px solid #405b47;border-radius:14px;padding:14px}.axcontrol b{display:block;margin-top:6px;font-size:17px}.axswitch{border:0;background:#d69a59;color:#101a15;border-radius:9px;padding:14px;font-weight:800;cursor:pointer}.axactions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.axactions button{border:1px solid #405348;background:#1a2920;color:#eeeae0;padding:12px 4px;border-radius:10px;font-size:12px;cursor:pointer}.axactions .axstop{color:#ff9285;border-color:#75463e}.axhero+.axcommand{margin-top:0}.axmission{border-color:#80613f}.axpipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:16px}.axpipeline span{padding:10px 4px;border-top:2px solid #d69a59;font-size:11px;color:#c7d3c9}.axhero{background:radial-gradient(ellipse at top right,#354a35,transparent 65%),linear-gradient(145deg,#17251d,#0b1510)}.axbrand h1{letter-spacing:-.7px}.axmission .axmetrics b{font-size:14px}</style>
+</style>
 </head>
 <body>
 <header>
@@ -961,9 +961,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   if (U && !accts().some(function (y) { return y.k === KEY; })) pick(accts()[0]);
   if (!U) { KEY = ''; DB = ''; }
   var HARD_LOT = 0.02, IDX_LOT = 0.06;   // v15.2: NAS100 / US30 / GER40 (broker minimum above 0.02): your orders 0.05 - 0.06
-  function customIndex(m) { return !!m && /^(JP225|US500)$/i.test(m.n); }
-  function capOf(m) { if (customIndex(m)) return Math.max(0.08, +m.vmin || 0); return m && +m.vmin > HARD_LOT ? IDX_LOT : HARD_LOT; }
-  function minOf(m) { if (customIndex(m)) return Math.max(0.06, +m.vmin || 0); return m && +m.vmin > 0 ? Math.max(0.01, +m.vmin) : 0.01; }
+  function capOf(m) { return m && +m.vmin > HARD_LOT ? IDX_LOT : HARD_LOT; }
+  function minOf(m) { return m && +m.vmin > 0 ? Math.max(0.01, +m.vmin) : 0.01; }
   function maxUnits(n) { return n === 'GOLD' ? 2 : n === 'BTC' ? 5 : /^(USDJPY|GBPJPY|EURJPY)$/.test(n) ? 10 : 25; }   // v13.3 retest shield: 0.01-lot units per market
   function maxPosFor(n, lot) { return 25; }   // v13.5: YOUR trades have no position limit (only the 0.02 lot cap); the limits apply to bot trades   // v13.2: no position bigger than 0.02 lot - matches bot 6.8.5 HardMaxLot
   var S = null, tab = 'home', picking = null, lastOk = 0, busy = false, mkSel = 0, lotSel = 0.01, nSel = 1, authMode = 'in', authBusy = false;
@@ -975,7 +974,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (!U || !KEY || !DB) return;
     if (/^\/(ptrade|trade)\b/i.test(c)) {   // v14.8: same-order lock REMOVED; a market whose smallest lot is above the 0.02 cap is refused here with the reason
       var ow = c.split(' '), om = (S.markets || []).filter(function (x) { return x.n === ow[1]; })[0];
-      if (customIndex(om) && ow.length > 3) { var requested = +ow[3]; if (!Number.isFinite(requested) || requested < minOf(om) || requested > Math.min(capOf(om), om.maxLot || 100)) { toast('Order blocked: requested lot outside permitted range or below MT5 minimum'); return; } } else if (om && +om.vmin > 0.02 && ow.length > 3) { ow[3] = Math.min(IDX_LOT, Math.max(+om.vmin, +ow[3] || 0)).toFixed(2); c = ow.join(' '); toast(om.n + ': ' + ow[3] + ' lot per position (allowed ' + (+om.vmin).toFixed(2) + '–' + IDX_LOT.toFixed(2) + ')'); }   // v15.1: your own order goes at the broker minimum (bot trades stay at 0.02 max)
+      if (om && +om.vmin > 0.02 && ow.length > 3) { ow[3] = Math.min(IDX_LOT, Math.max(+om.vmin, +ow[3] || 0)).toFixed(2); c = ow.join(' '); toast(om.n + ': ' + ow[3] + ' lot per position (allowed ' + (+om.vmin).toFixed(2) + '–' + IDX_LOT.toFixed(2) + ')'); }   // v15.1: your own order goes at the broker minimum (bot trades stay at 0.02 max)
     }
     if (/^\/(ptrade|trade|buy|sell)\b/i.test(c)) {   // v9.5.3: every order gets an answer on screen
       tradeWait = Date.now();
@@ -1103,7 +1102,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
           if (shownMsg !== null && d.msg && d.msg !== shownMsg && Date.now() - lastSent < 90000 && !/^AXON-9 (SCALP|HOLD)/.test(d.msg)) { reply = d.msg; replyT = Date.now(); tradeWait = 0; }   // v3.4.5: the bot's answer shows here, not on Telegram
           shownMsg = d.msg || '';
           if (!d.tgmute && store.get('axtg345') !== '1') { store.set('axtg345', '1'); send('/tgoff', 'Signals & trades now come to this app (Telegram only for emergencies)'); }
-          var RMV = /^(ETH|GER40|DE30|DE40|USDJPY|GBPJPY|EURJPY)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
+          var RMV = /^(ETH|GER40|NAS100|US30|DE30|DE40|USTEC)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
           if (d.watch) d.watch = d.watch.filter(function (w) { return !RMV.test(w.s); });
           if (d.markets) d.markets = d.markets.filter(function (m) { return !RMV.test(m.n) && !RMV.test(m.sym || ''); });
           if (d.rad) d.rad = d.rad.filter(function (r) { return !RMV.test(r.m); });
@@ -1616,7 +1615,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         '<div class="why" style="margin-top:10px">Lot per position</div><div class="stepper"><button data-sglot="-1">−</button><div>' + sgLot.toFixed(2) + '</div><button data-sglot="1">+</button></div>' +
         '<div class="why" style="margin-top:10px">How many positions</div><div class="chips" style="margin-top:6px">' + [1, 3, 5, 10, 15, 20, 25].map(function (n) { return '<button class="' + (n === sgN ? 'on' : '') + '" data-sgn="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
         '<div class="riskbar ' + (riskPct > 5 ? 'hot' : '') + '">' + sgN + ' × ' + sgLot.toFixed(2) + ' lot · if the stop is hit ≈ <b>' + riskPct.toFixed(1) + '%</b> of the account</div>' +
-        (false ? '<button class="btn full lg offl" disabled>⛔ MT5 OFFLINE – trading disabled</button>' : '<button class="btn full lg cnf" ' + (r.previewOnly ? 'disabled title="Entry conditions not met"' : 'data-sigconfirm="1"') + ' data-confirm="' + esc(r.s + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + r.m + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">✓ Confirm Trade</button>')
+        (false ? '<button class="btn full lg offl" disabled>⛔ MT5 OFFLINE – trading disabled</button>' : '<button class="btn full lg cnf" data-sigconfirm="1" data-confirm="' + esc(r.s + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + r.m + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">✓ Confirm Trade</button>')
         : '<div class="alert warn" style="margin-top:10px">This one is still forming – no entry levels yet. It becomes tradeable when the confirmation candle closes.</div>') +
       '<button class="btn ghost full" style="margin-top:8px" data-sigcancel="1">Cancel</button>' +
       '<div class="note"><b>AI Analysis Notes</b><p>' + analysisNote(r, m) + '</p></div></div>';
@@ -1650,7 +1649,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'AXON9_report_' + acctName().replace(/\W+/g, '_') + '.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500);
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('#csvx'); if (b) { e.preventDefault(); if (S) csvExport(); } });
-  function lotStep(x, d) { return Math.min(0.08, Math.max(0.01, lotStep0(x, d))); }   // each page clamps to its market cap (0.02, or 0.06 on NAS100/US30/GER40)
+  function lotStep(x, d) { return Math.min(IDX_LOT, Math.max(0.01, lotStep0(x, d))); }   // each page clamps to its market cap (0.02, or 0.06 on NAS100/US30/GER40)
   function lotStep0(x, d) {   // 0.01 to 0.10, 0.05 to 0.50, 0.10 to 2, 0.50 to 10, then 1.00
     var lim = [[0.1, 0.01], [0.5, 0.05], [2, 0.1], [10, 0.5], [1e9, 1]], st = 1;
     for (var i = 0; i < lim.length; i++) { if (d > 0 ? x < lim[i][0] - 1e-9 : x <= lim[i][0] + 1e-9) { st = lim[i][1]; break; } }
@@ -1760,8 +1759,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var s = S || {};
     if (s.kill) return { t: 'LOCKED', c: 'bad', why: 'Kill switch is on – no trading until you unlock' };
     if (s.emergency) return { t: 'CHECK MT5', c: 'bad', why: 'A trade has no stop loss' };
-    if (s.wstop) return { t: 'PROTECTION ACTIVE', c: 'bad', why: 'Weekly loss limit reached – new trades blocked until Monday' };
-    if (s.dstop) return { t: 'PROTECTION ACTIVE', c: 'bad', why: 'Daily loss limit reached – new trades blocked until tomorrow' };
+    if (s.wstop) return { t: 'BLOCKED', c: 'bad', why: 'Weekly loss limit reached – new trades blocked until Monday' };
+    if (s.dstop) return { t: 'BLOCKED', c: 'bad', why: 'Daily loss limit reached – new trades blocked until tomorrow' };
     if (s.ddpause) return { t: 'PAUSED', c: 'bad', why: 'Account far below its peak – tap Resume when ready' };
     if (s.safe) return { t: 'PAUSED', c: 'warn', why: s.safe };
     if (s.tgtDone) return { t: 'DONE', c: 'ok', why: 'Daily target reached – resting until tomorrow' };
@@ -1873,7 +1872,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (conn().k !== 'ok') return { t: 'NO DATA', c: 'mute', why: 'MT5 data not live' };
     if (v.v === 'CLOSED') return { t: 'CLOSED', c: 'mute', why: 'market closed' };
     if (v.v === 'OFF') return { t: 'OFF', c: 'mute', why: 'switched off' };
-    if (S.safe) return { t: 'PROTECTION ACTIVE', c: 'bad', why: S.safe };
+    if (S.safe) return { t: 'BLOCKED', c: 'bad', why: S.safe };
     if (m.blk) return { t: 'NEWS', c: 'bad', why: v.why };
     if (v.v === 'BUY' || v.v === 'SELL') return { t: v.v, c: v.v === 'BUY' ? 'buy' : 'sell', why: v.why };
     if (v.v === 'NO TRADE') return { t: 'NO TRADE', c: 'bad', why: v.why };
@@ -1969,7 +1968,6 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     return (S.rad || []).filter(function (r) { return r.m === m.n && tradeable(r) && !rejected[radKey(r)] && r.st !== 'REJECTED' && now - r.t < 7200; }).sort(function (a, b) { return b.t - a.t; })[0];
   }
   var curSig = null;
-  var btcTicketSide = '';
   function aiRead(m) {   // v9.8: no confirmed setup -> AXON-9's own read of the market (direction, confidence, safe levels)
     var now = Date.now() / 1000, pa = m.pa || {}, t = techOf(m);
     var last = (S.rad || []).filter(function (r) { return r.m === m.n && (r.s === 'BUY' || r.s === 'SELL') && !rejected[radKey(r)] && now - r.t < 4 * 3600; })[0];
@@ -1991,16 +1989,14 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (!(per > 0) || !(dist > 0)) return null;
     var A = S.acc || {}, bal = Number(A.b || 0), cur = A.cur || 'USD', sym = cur === 'ZAR' ? 'R' : cur === 'USD' ? '$' : cur === 'EUR' ? '€' : cur === 'GBP' ? '£' : cur + ' ';
     var rr1 = Math.abs(num(r.t1) - e) / dist, rr2 = Math.abs(num(r.t2) - e) / dist;
-    function pack(u) { var lot = customIndex(m) ? minOf(m) : u >= 2 ? 0.02 : 0.01, pos = Math.max(1, Math.min(25, Math.floor(u / (lot * 100)))), n = Math.round(lot * 100) * pos, loss = per / 100 * bal * n;
+    function pack(u) { var lot = u >= 2 ? 0.02 : 0.01, pos = Math.max(1, Math.min(25, Math.floor(u / (lot * 100)))), n = Math.round(lot * 100) * pos, loss = per / 100 * bal * n;
       return { pos: pos, lot: lot, n: n, risk: per * n, loss: loss, w1: loss * rr1, w2: loss * rr2 }; }
     var u2 = Math.floor(2 / per), u10 = Math.floor(10 / per);
-    return { sym: sym, bal: bal, per: per, safe: u2 >= (customIndex(m) ? Math.round(minOf(m)*100) : 1) ? pack(u2) : null, max: u10 >= (customIndex(m) ? Math.round(minOf(m)*100) : 1) ? pack(u10) : null, one: pack(1),
+    return { sym: sym, bal: bal, per: per, safe: u2 >= 1 ? pack(u2) : null, max: u10 >= 1 ? pack(u10) : null, one: pack(1),
       pos: u2 >= 1 ? pack(u2).pos : 1, lot: u2 >= 1 ? pack(u2).lot : 0.01 };
   }
   function cash(sg, v) { return sg.sym + Math.round(v).toLocaleString('en-US'); }
-  function candleBias(m,k) { var b=tfBars(m.n,k); if(b.length<51)return 0; var c=b.slice(0,-1).map(function(x){return Number(x[4]);}); if(c.some(function(x){return !isFinite(x)||x<=0;}))return 0; var a=emaArr(c,20),z=emaArr(c,50),i=c.length-1; return a[i]>z[i]&&c[i]>a[i]?1:a[i]<z[i]&&c[i]<a[i]?-1:0; }
-  function analysisBias(m,k) { var p=m.pa||{}; return tfv(p[k]!=null?p[k]:m[k])||candleBias(m,k); }
-  function confOf(m) { var v=Number(m.aic); if(isFinite(v)&&v>0)return Math.min(100,v); var a=['d1','h4','h1','m15'].map(function(k){return analysisBias(m,k);}); return Math.round(100*Math.max(a.filter(function(v){return v>0;}).length,a.filter(function(v){return v<0;}).length)/4); }
+  function confOf(m) { if (m.aim) return m.aim === 'CHOP' ? 0 : m.aic || 0; var r = sigFor(m) || aiRead(m); return r ? r.c || 60 : 0; }
   //--- v10.8: MT5's AI mode decides: CHOP / WAIT = no BUY or SELL, SCALP / HOLD = trade in MT5's direction only
   function modeSig(m) {
     if (!m.aim) return sigFor(m) || aiRead(m);
@@ -2035,55 +2031,30 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (c.k !== 'ok') r = null;   // v10.3.2: no BUY/SELL from old data
     loadBarsX(m.n); curSig = r; if (r && !r.ai) selSig = radKey(r); else selSig = '';
     var dir = c.k !== 'ok' ? 'OFFLINE' : m.aim && !rm ? ((m.aim === 'SCALP' || m.aim === 'HOLD') && m.aid ? (m.aid > 0 ? 'BUY' : 'SELL') : m.aim) : r ? r.s : /BUY|SELL/.test(v.v) ? v.v : 'WAIT', conf = m.aim ? (m.aim === 'CHOP' ? 0 : m.aic || 0) : r ? (r.c || 60) : (v.sig ? v.sig.sc : 0);
-    var htf = (function () { var pa = m.pa || {}; return { h4: analysisBias(m,'h4'), h1: analysisBias(m,'h1') }; })();   // v15.0: never against the bigger trend
+    var htf = (function () { var pa = m.pa || {}; return { h4: tfv(pa.h4 != null ? pa.h4 : m.h4), h1: tfv(pa.h1 != null ? pa.h1 : m.h1) }; })();   // v15.0: never against the bigger trend
     if ((dir === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (dir === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0)) || (r && r.s === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (r && r.s === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0))) { dir = 'WAIT'; r = null; curSig = null; selSig = ''; }
     var tdir = r ? r.s : dir;
-    var cfx = confOf(m);   // v11.3: confidence always shown, even in RANGE / NEWS
+    var cfx = conf || (r && r.c ? r.c : 0);   // v11.3: confidence always shown, even in RANGE / NEWS
     if ((dir === 'BUY' || dir === 'SELL') && cfx > 0 && cfx < 60) dir = 'WEAK';
     if (c.k === 'ok' && !mkClosed(m) && !(r && (dir === 'BUY' || dir === 'SELL'))) {   // v16.3: no WAIT - always a trade WITH the bigger trend (4H, then 1H, then D1)
-      var pa0 = m.pa || {}, td = htf.h4 && htf.h4 === htf.h1 ? htf.h4 : 0, atr0 = num(m.atr) || num(m.px || m.bid) * 0.003;
+      var pa0 = m.pa || {}, td = htf.h4 || htf.h1 || tfv(pa0.d1 != null ? pa0.d1 : m.d1), atr0 = num(m.atr) || num(m.px || m.bid) * 0.003;
       if (td && atr0 > 0) {
         var pr0 = num(td > 0 ? m.ask || m.px : m.bid || m.px), ds0 = 1.5 * atr0;
-        r = { m: m.n, s: td > 0 ? 'BUY' : 'SELL', e: 'AI', u: 'With the ' + (htf.h4 ? '4H' : htf.h1 ? '1H' : 'daily') + ' trend', w: 'Trend-based estimate; not a confirmed AI setup.', st: 'TREND', g: 'B', c: cfx, t: Date.now() / 1000,
+        r = { m: m.n, s: td > 0 ? 'BUY' : 'SELL', e: 'AI', u: 'With the ' + (htf.h4 ? '4H' : htf.h1 ? '1H' : 'daily') + ' trend', w: m.aiw || m.aw || '', st: 'TREND', g: 'B', c: Math.max(cfx || 0, 55), t: Date.now() / 1000,
               sl: fmtP(m, pr0 - td * ds0), t1: fmtP(m, pr0 + td * 1.5 * ds0), t2: fmtP(m, pr0 + td * 3 * ds0), ai: true, rp: pr0 };
         dir = r.s; tdir = r.s; curSig = r; selSig = ''; if (!conf) conf = r.c;
       }
     }
-    var btcManual = false;
-    if (c.k === 'ok' && !mkClosed(m) && !m.off && !(Number((m.pa||{}).tickAge)>60) && !(r && /^(BUY|SELL)$/.test(dir))) {
-      var votes = ['d1','h4','h1','m15'].map(function(tf){return analysisBias(m,tf);});
-      var bull = votes.filter(function(x){return x>0;}).length, bear = votes.filter(function(x){return x<0;}).length;
-      var bias = bull>bear?1:bear>bull?-1:(htf.h4||htf.h1||0);
-      if (bias) {
-        var side = bias>0?'BUY':'SELL', p=num(bias>0?m.ask||m.px:m.bid||m.px), d=num(m.slDist)||num(m.atr)*1.5;
-        if (!(d>0)) d=p*0.003;
-        if (p>3*d && d>0) {
-          cfx=Math.round(100*(bias>0?bull:bear)/4);
-          r={m:m.n,s:side,e:'AI',u:'Directional bias from timeframe votes',w:'Directional estimate, not a confirmed entry. AUTO unchanged.',st:'AI',g:'C',c:cfx,t:Date.now()/1000,sl:fmtP(m,p-bias*d),t1:fmtP(m,p+bias*1.5*d),t2:fmtP(m,p+bias*3*d),ai:true};
-          dir=tdir=side;curSig=r;selSig='';
-        }
-      }
-    }
-    // Entry confirmation is independent of higher timeframe bias.
-    if (/^(BUY|SELL)$/.test(dir)) {
-      var dd = dir === 'BUY' ? 1 : -1;
-      var checks = ['d1','h4','h1','m15'].map(function(k){return analysisBias(m,k);});
-      cfx = Math.round(100 * checks.filter(function(x){return x===dd;}).length / 4);
-      var bars = tfBars(m.n,'m5'), shortTF='M5';
-      if (bars.length<12) { bars=tfBars(m.n,'m15'); shortTF='M15'; }
-      var closed=bars.slice(0,-1), last=closed[closed.length-1], prev=closed[closed.length-2];
-      var closes=closed.slice(-12).map(function(x){return Number(x[4]);});
-      var fast=emaArr(closes,5), slow=emaArr(closes,9), ix=closes.length-1;
-      var momentum=ix>=9 && last && prev && closes.every(function(x){return isFinite(x)&&x>0;}) && dd*(fast[ix]-slow[ix])>0 && dd*(Number(last[4])-Number(prev[4]))>0 && dd*(Number(last[4])-Number(last[1]))>0;
-      if (!momentum || cfx<75) {
-        // Retain the directional ticket for sizing and SL/TP preview; execution remains subject to entry checks.
-        if (r) { r.c=cfx; r.previewOnly=true; curSig=null; selSig=''; }
-      } else if(r) { r.c=cfx; }
-    }
+    if (!cfx && (dir === 'BUY' || dir === 'SELL')) {   // v16.4: confidence always shown - real share of the checks that agree with the trade
+      var dd = dir === 'BUY' ? 1 : -1, pa1 = m.pa || {}, ck = [tfv(pa1.d1 != null ? pa1.d1 : m.d1), htf.h4, htf.h1, tfv(pa1.m15 != null ? pa1.m15 : m.m15)], ag = 0, kn = 0;
+      ck.forEach(function (x) { if (x) { kn++; if (x === dd) ag++; } });
+      cfx = confOf(m) || (kn ? Math.round(100 * ag / Math.max(kn, 3)) : 0);
+      if (r) r.c = cfx;
+    }   // v11.6: under 60% is a coin flip - no big BUY/SELL   // v11.1: YOUR trade button always works - the AI mode only advises
     var cats = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
     var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = x.n === m.n ? cfx : confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
-        return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (mt && mt !== 'WAIT' ? mt + ' · ' : '') + (cf ? cf + '%' : 'NO DATA') + '</span></button>'; }).join('') + '</div>' +
+      '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
+        return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (mt ? mt : cf ? cf + '%' : '–') + '</span></button>'; }).join('') + '</div>' +
       '<div class="gfoot"><span>✓ 24/7 scanning</span><span>✓ Risk-checked</span></div></div>';
     var pa = m.pa || {};
     var trends = '<div class="gpan"><div class="row"><b class="gt">Market Trends</b><button class="gref" data-cmd="/now ' + esc(m.n) + '" data-msg="Refreshing ' + esc(m.n) + '…">Refresh</button></div><div class="why">Live multi-timeframe read from MT5.</div><div class="gchips"><span>' + esc(m.n) + '</span><span>' + a9tf2.toUpperCase() + '</span><span>' + esc(String(pa.reg || m.reg || '–')) + '</span></div>' +
@@ -2093,31 +2064,31 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var risk = (m.r001 || 0) * Math.round(sgLot * 100) * sgN * (m.slDist && r ? Math.abs(e - sl) / num(m.slDist) : 1);
     var chipsM = '<div class="mchips phm" style="margin-bottom:12px">' + ms.map(function (x) { var rx = sigFor(x) || aiRead(x); return '<button class="' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '">' + esc(x.n) + (rx ? ' <b class="' + (rx.s === 'BUY' ? 'up' : 'down') + '">' + (rx.c || '') + '%</b>' : '') + '</button>'; }).join('') + '</div>';
     var center = '<div class="gpan gc">' + chipsM + '<div class="gname">' + esc(m.n) + '</div><div class="why">' + esc(MNAME[m.n] || '') + '</div>' +
-      '<div class="ring ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><span>' + esc(dir === 'WAIT' ? 'NO DATA' : dir) + '</span></div>' +
-      (btcManual ? '<div class="gunl">Manual order setup · choose direction · <button data-btcside="BUY">BUY</button> <button data-btcside="SELL">SELL</button></div>' : '') + (m.aim && c.k === 'ok' && !btcManual ? '<div class="aiauto ' + (m.aim === 'SCALP' || m.aim === 'HOLD' ? 'go' : '') + '">' + (m.aim === 'RANGE' && !m.aid ? '⇅ ' + esc(m.aiw || 'RANGE – waiting for price to reach an edge') : m.aim === 'CHOP' ? '⏸ CHOP – market sideways, no BUY or SELL' : m.aim === 'NEWS' ? '⏸ NEWS – high-impact news, no trade' : m.aim === 'WAIT' ? 'No confirmed AI direction' : '⚡ ' + m.aim + ' ' + (m.aid > 0 ? 'BUY' : 'SELL') + (m.aim !== 'HOLD' && verGE('6.8.3') ? ' – Auto skips (' + m.aim + ' off) · your call' : m.aic >= (m.aimin || 70) ? ' – AI Auto trades this' : ' – weak (' + m.aic + '%), Auto waits for ' + (m.aimin || 70) + '%') + (m.aim === 'HOLD' ? ' · target 3R' : ' · target 1.5R')) + '</div>' : '') + '<div class="why">' + (r && r.ai ? '🤖 AI read on the live price · ' + esc(r.u) + ' · grade ' + esc(r.g) + (c.k !== 'ok' ? ' · ⚠ MT5 data ' + ageTxt(c.age) + ' old' : '') : r ? 'Signal generated • ' + hms(r.t) + ' · ' + esc(ENGN[r.e] || r.e) + (r.g ? ' · grade ' + esc(r.g) : '') : esc(v.why || 'No clean setup right now – AXON-9 is waiting.')) + '</div>' +
+      '<div class="ring ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><span>' + esc(dir) + '</span></div>' +
+      (m.aim && c.k === 'ok' ? '<div class="aiauto ' + (m.aim === 'SCALP' || m.aim === 'HOLD' ? 'go' : '') + '">' + (m.aim === 'RANGE' && !m.aid ? '⇅ ' + esc(m.aiw || 'RANGE – waiting for price to reach an edge') : m.aim === 'CHOP' ? '⏸ CHOP – market sideways, no BUY or SELL' : m.aim === 'NEWS' ? '⏸ NEWS – high-impact news, no trade' : m.aim === 'WAIT' ? '⏸ WAIT – signals disagree, no trade yet' : '⚡ ' + m.aim + ' ' + (m.aid > 0 ? 'BUY' : 'SELL') + (m.aim !== 'HOLD' && verGE('6.8.3') ? ' – Auto skips (' + m.aim + ' off) · your call' : m.aic >= (m.aimin || 70) ? ' – AI Auto trades this' : ' – weak (' + m.aic + '%), Auto waits for ' + (m.aimin || 70) + '%') + (m.aim === 'HOLD' ? ' · target 3R' : ' · target 1.5R')) + '</div>' : '') + '<div class="why">' + (r && r.ai ? '🤖 AI read on the live price · ' + esc(r.u) + ' · grade ' + esc(r.g) + (c.k !== 'ok' ? ' · ⚠ MT5 data ' + ageTxt(c.age) + ' old' : '') : r ? 'Signal generated • ' + hms(r.t) + ' · ' + esc(ENGN[r.e] || r.e) + (r.g ? ' · grade ' + esc(r.g) : '') : esc(v.why || 'No clean setup right now – AXON-9 is waiting.')) + '</div>' +
       (m.pt ? '<div class="gpat"><span>📐 PATTERN · ' + esc(m.pt.tf) + '</span><b>' + esc(m.pt.n) + '</b><small>Quality ' + m.pt.q + '/100 · ' + esc(m.pt.st) + (num(m.pt.tg) > 0 ? ' · target ' + fmtP(m, num(m.pt.tg)) : '') + '</small><i style="width:' + m.pt.q + '%"></i></div>' : '') +
-      (r ? '<div class="glv"><div><span>Entry (now)</span><b>' + fmtP(m, e) + '</b></div><div><span>Stop loss</span><b class="down">' + esc(r.sl) + '</b></div><div><span>Take profit 1</span><b class="up">' + esc(r.t1) + '</b></div><div><span>Take profit 2</span><b class="up">' + esc(r.t2) + '</b></div><div><span>Risk : reward</span><b>1 : ' + (btcManual && !btcTicketSide ? '—' : rr.toFixed(2)) + '</b></div><div><span>Strategy</span><b>' + esc(btcManual ? 'Manual' : ENGN[r.e] || r.e) + '</b></div></div>' +
+      (r ? '<div class="glv"><div><span>Entry (now)</span><b>' + fmtP(m, e) + '</b></div><div><span>Stop loss</span><b class="down">' + esc(r.sl) + '</b></div><div><span>Take profit 1</span><b class="up">' + esc(r.t1) + '</b></div><div><span>Take profit 2</span><b class="up">' + esc(r.t2) + '</b></div><div><span>Risk : reward</span><b>1 : ' + rr.toFixed(2) + '</b></div><div><span>Strategy</span><b>' + esc(ENGN[r.e] || r.e) + '</b></div></div>' +
         (function () { var mp = maxPosFor(m.n, sgLot); if (sgN > mp) sgN = mp; return ''; })() + '<div class="gsub">POSITIONS</div><div class="ocl gl"><button data-sgnstep="-1" aria-label="Fewer positions">−</button><b>' + sgN + '</b><button data-sgnstep="1" aria-label="More positions">+</button></div>' +
         '<div class="gpos">' + [1, 5, 10, 15, 20, 25].map(function (n) { return '<button class="' + (n === sgN ? 'on' : '') + '" data-sgn="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
         '<div class="gsub">LOT PER POSITION</div><div class="ocl gl"><button data-sglot="-1">−</button><b>' + sgLot.toFixed(2) + '</b><button data-sglot="1">+</button></div>' +
-        (function () { var sg = suggest(m, r); if (!sg) return btcManual && !btcTicketSide ? '<div class="gsug">Select direction to calculate account risk and suggested size.</div>' : '';
+        (function () { var sg = suggest(m, r); if (!sg) return '';
           function row(t, k) { return '<div class="sz"><b>' + t + ': ' + k.pos + ' × ' + k.lot.toFixed(2) + ' lot</b><span>lose ' + cash(sg, k.loss) + ' at the stop · make ' + cash(sg, k.w1) + ' at TP1 · ' + cash(sg, k.w2) + ' at TP2</span></div>'; }
           return '<div class="gsug"><div><small>🤖 YOUR SIZE · ' + cash(sg, sg.bal) + ' account</small>' +
             (sg.safe ? row('Max size (2% risk)', sg.safe) :
               '<div class="sz bad"><b>Too big for this account</b><span>even 1 × 0.01 risks ' + sg.one.risk.toFixed(0) + '% (' + cash(sg, sg.one.loss) + ') at the stop · makes ' + cash(sg, sg.one.w1) + ' at TP1</span></div>') +
             '</div>' + (sg.safe ? '<button data-usesug="' + sg.safe.pos + '|' + sg.safe.lot.toFixed(2) + '">Use safe</button>' : '') + '</div>'; })() +
-        '<div class="gunl">◎ If the stop is hit ≈ <b>' + (btcManual && !btcTicketSide ? '—' : risk.toFixed(1) + '%') + '</b> of the account</div>' +
+        '<div class="gunl">◎ If the stop is hit ≈ <b>' + risk.toFixed(1) + '%</b> of the account</div>' +
         '<div class="why" style="margin-top:8px">🎯 ' + Math.ceil(sgN / 3) + ' bank at the <b style="color:var(--text)">middle</b> target · ' + (sgN - Math.ceil(sgN / 3)) + ' <b style="color:var(--text)">HOLD</b> for the high target (min 3R, stop trails behind)</div>' +
         '<div class="why" style="margin-top:10px;text-align:left"><b style="color:var(--text)">Reason:</b> ' + esc(r.u) + ' – ' + esc(r.w || '') + '</div>' +
         (reply && Date.now() - replyT < 90000 ? '<div class="alert ' + (/opened|Placed|confirmed|✅/.test(reply) && !/ 0 of /.test(reply) ? 'ok' : 'warn') + '" style="margin-top:12px;text-align:left"><b>AXON-9:</b> ' + esc(reply) + '</div>' : '') +
-        (mkClosed(m) ? closedNote(m) : '') + (customIndex(m) ? '<div class="alert">Manual lot range: ' + minOf(m).toFixed(2) + '–' + capOf(m).toFixed(2) + '. ' + (+m.vmin > 0.08 ? 'Broker minimum exceeds preferred range; review risk before confirming.' : '') + '</div>' : +m.vmin > 0.02 ? '<div class="alert" style="margin:0 0 10px"><b>' + esc(m.n) + ': smallest lot here is ' + (+m.vmin).toFixed(2) + '</b> – pick ' + (+m.vmin).toFixed(2) + ' or ' + IDX_LOT.toFixed(2) + ' per position (each risks about ' + (+m.vmin / 0.02).toFixed(1) + '–' + (IDX_LOT / 0.02).toFixed(0) + '× a 0.02 position).</div>' : '') + '<div class="gact">' + (btcManual && !btcTicketSide ? '<button class="gex" data-btcside="BUY">Choose BUY</button><button class="gex s" data-btcside="SELL">Choose SELL</button>' : true ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" ' + (r.previewOnly ? 'disabled title="Entry conditions not met"' : 'data-sigconfirm="1"') + ' data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + (rm && dir !== 'WEAK' ? '✓ Execute ' : '⚠ ' + esc(dir === 'WEAK' ? 'WEAK' : m.aim || '') + ' – your call: ') + esc(tdir) + '</button>' : '<button class="gex offl" disabled>⛔ MT5 OFFLINE</button>') + '<button class="grj" data-sgreject="' + esc(radKey(r)) + '">✕ Reject</button></div>'
-        : (c.k === 'ok' && !mkClosed(m) && !m.off && !(Number((m.pa || {}).tickAge) > 60) && num(m.bid || m.px) > 0 && num(m.ask || m.px) > 0 && minOf(m) <= capOf(m) ? '<div class="gunl">Directional bias only · entry conditions not met. Manual orders remain available in the trade terminal.</div>' : '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on ' + esc(m.n) + '</div>')) + '</div>';
+        (mkClosed(m) ? closedNote(m) : '') + (+m.vmin > 0.02 ? '<div class="alert" style="margin:0 0 10px"><b>' + esc(m.n) + ': smallest lot here is ' + (+m.vmin).toFixed(2) + '</b> – pick ' + (+m.vmin).toFixed(2) + ' or ' + IDX_LOT.toFixed(2) + ' per position (each risks about ' + (+m.vmin / 0.02).toFixed(1) + '–' + (IDX_LOT / 0.02).toFixed(0) + '× a 0.02 position).</div>' : '') + '<div class="gact">' + (true ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + (rm && dir !== 'WEAK' ? '✓ Execute ' : '⚠ ' + esc(dir === 'WEAK' ? 'WEAK' : m.aim || '') + ' – your call: ') + esc(tdir) + '</button>' : '<button class="gex offl" disabled>⛔ MT5 OFFLINE</button>') + '<button class="grj" data-sgreject="' + esc(radKey(r)) + '">✕ Reject</button></div>'
+        : '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on ' + esc(m.n) + '</div>') + '</div>';
     var hist = (S.rad || []).filter(function (x) { return x.m === m.n; }).slice(0, 8);
     var center2 = '<div class="gpan"><b class="gt">Signal history · ' + esc(m.n) + '</b>' + (hist.length ? hist.map(function (x) { return '<div class="lrow"><small class="mono">' + hm(x.t) + '</small><span class="tag ' + (x.s === 'BUY' ? 'buy' : x.s === 'SELL' ? 'sell' : '') + '">' + esc(x.s) + '</span><small class="grow">' + esc(ENGN[x.e] || x.e) + ' – ' + esc(x.u) + '</small><span class="rst2 ' + (STC[x.st] || '') + '">' + esc(rejected[radKey(x)] ? 'Rejected' : STL[x.st] || x.st) + '</span></div>'; }).join('') : '<div class="why" style="padding:12px 0">No signals on ' + esc(m.n) + ' yet today.</div>') + '</div>';
     var right = '<div class="gpan"><div class="row"><b class="gt">AI Trade Signal</b><small class="gh">● ' + (r ? (r.ai ? 'Live price' : 'Signal found ' + (ago(r.t) === 'now' ? 'just now' : ago(r.t) + ' ago')) : 'Scanning') + '</small></div>' +
-      '<div class="gsig ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><small>' + (btcManual ? 'MANUAL DIRECTION' : 'SIGNAL') + '</small><b>' + esc(dir === 'WAIT' ? 'NO DATA' : dir) + '</b></div>' +
-      (r ? (btcManual && !btcTicketSide ? '<button class="gex" data-btcside="BUY">Choose BUY</button><button class="gex s" data-btcside="SELL">Choose SELL</button>' : true ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" style="width:100%;margin-top:10px" ' + (r.previewOnly ? 'disabled title="Entry conditions not met"' : 'data-sigconfirm="1"') + ' data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + (rm && dir !== 'WEAK' ? '✓ ' : '⚠ ' + esc(dir === 'WEAK' ? 'WEAK' : m.aim || '') + ' – your call: ') + esc(tdir) + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' NOW</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>') : '') +
-      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (c.k === 'ok' && cfx ? cfx + '%' : 'N/A') + '</b></div><div class="gbar"><i style="width:' + cfx + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">MT5 confidence when supplied; otherwise directional agreement across D1, H4, H1 and M15. Not a win probability.</small></div>' +
+      '<div class="gsig ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><small>SIGNAL</small><b>' + esc(dir) + '</b></div>' +
+      (r ? (true ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + (rm && dir !== 'WEAK' ? '✓ ' : '⚠ ' + esc(dir === 'WEAK' ? 'WEAK' : m.aim || '') + ' – your call: ') + esc(tdir) + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' NOW</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>') : '') +
+      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (cfx ? cfx + '%' : '–') + '</b></div><div class="gbar"><i style="width:' + cfx + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">How many checks agree right now – not a win chance. Changes every candle.</small></div>' +
       '</div>';
     var out = '<div class="g3"><div class="gcol">' + left + '</div><div class="gcol">' + center + '</div><div class="gcol">' + right + '</div></div>';   // v14.0: clean - no trends box, history or indicator tiles
     return out;
@@ -2290,7 +2261,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s.aw) return ['bad', 'NOT TRADING – ' + s.aw, ''];
     if (s.aw === undefined) { if (!s.auto) return ['bad', 'NOT TRADING – Auto is OFF', '']; if (s.algo === false) return ['bad', 'NOT TRADING – Algo Trading is OFF in MT5', '']; if (s.safe) return ['bad', 'NOT TRADING – ' + s.safe, '']; }
     var ms = S.markets || [], open = ms.filter(function (m) { return !m.aw && !m.off; }), cl = ms.filter(function (m) { return m.aw; });
-    if (s.aw !== undefined && !open.length) return ['bad', 'MONITORING – no eligible market', cl.slice(0, 3).map(function (m) { return m.n + ': ' + m.aw; }).join(' · ')];
+    if (s.aw !== undefined && !open.length) return ['bad', 'WAITING – no market can trade right now', cl.slice(0, 3).map(function (m) { return m.n + ': ' + m.aw; }).join(' · ')];
     return ['ok', 'HUNTING 24/7 – ' + (s.aw !== undefined ? open.length + ' of ' + ms.length + ' markets live' : 'scanning'), (s.open ? s.open + ' trade' + (s.open > 1 ? 's' : '') + ' open · ' : '') + (s.aw !== undefined && open.length ? open.slice(0, 5).map(function (m) { return m.n; }).join(', ') : '')];
   }
   //--- v12.0 COMMAND CENTRE: desktop terminal dashboard (phones keep the old Home)
@@ -2377,7 +2348,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var ms = (S.markets || []).filter(function (x) { return !x.off; }).slice().sort(function (x, y) { return (y.aic || 0) - (x.aic || 0); }), v683 = verGE('6.8.3');
     var tr = function (v) { return v > 0 ? '<span class="u">▲ up</span>' : v < 0 ? '<span class="d">▼ down</span>' : '<span class="n">– mixed</span>'; };
     return '<section class="ccp"><div style="overflow-x:auto"><table class="cctbl"><thead><tr><th>#</th><th>MARKET</th><th>PRICE</th><th>D1</th><th>H4</th><th>H1</th><th>STATE</th><th>AI</th><th>AUTO</th></tr></thead><tbody>' +
-      ms.map(function (x, i) { var d = x.aid > 0 ? '<b class="u">BUY</b>' : x.aid < 0 ? '<b class="d">SELL</b>' : '<b class="n">ANALYSING</b>', hold = x.aim === 'HOLD';
+      ms.map(function (x, i) { var d = x.aid > 0 ? '<b class="u">BUY</b>' : x.aid < 0 ? '<b class="d">SELL</b>' : '<b class="n">WAIT</b>', hold = x.aim === 'HOLD';
         return '<tr><td class="m n">' + (i + 1) + '</td><td><b>' + esc(x.n) + '</b></td><td class="m">' + esc(x.px || '') + '</td><td>' + tr((x.pa || {}).d1 || 0) + '</td><td>' + tr((x.pa || {}).h4 != null ? x.pa.h4 : x.h4) + '</td><td>' + tr((x.pa || {}).h1 != null ? x.pa.h1 : x.h1) + '</td><td>' + esc(x.reg || x.aim || '') + '</td><td class="m">' + d + ' ' + esc(x.aim || '') + ' ' + (x.aic || 0) + '%</td><td class="' + (hold && (x.aic || 0) >= (x.aimin || 70) ? 'u' : 'n') + '">' + (hold ? ((x.aic || 0) >= (x.aimin || 70) ? 'TAKES IT' : 'waits for ' + (x.aimin || 70) + '%') : v683 ? 'skips · ' + esc(x.aim || '') + ' off' : 'old bot') + '</td></tr>'; }).join('') +
       '</tbody></table></div></section>';
   }
@@ -2433,8 +2404,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s.kill) return ['STOPPED', '#F06A57', 'Kill switch is on – Auto locked. Press START to unlock.', 1];
     if (s.hl) return ['HARD STOP', '#F06A57', esc(s.hl) + ' (yours and the bot\'s)', 1];
     if (!s.auto) return ['AUTO OFF', '#8FA398', 'Signals only. Switch AUTO on and AXON-9 trades by itself.', 1];
-    if (s.algo === false) return ['MT5 ALGO OFF', '#F06A57', 'Algo Trading is OFF in MT5 – press the Algo Trading button there.', 1];
-    if (s.aw) return ['ENTRY MONITOR', '#E8C26B', esc(s.aw) + ' · Auto resumes by itself', 0];
+    if (s.algo === false) return ['BLOCKED', '#F06A57', 'Algo Trading is OFF in MT5 – press the Algo Trading button there.', 1];
+    if (s.aw) return ['BLOCKED', '#E8C26B', esc(s.aw) + ' · Auto resumes by itself', 0];
     if (recentOpen) return ['EXECUTING', '#3DCB8A', esc(recentOpen.x.split('|')[0]), 0];
     if (bt.length) return ['IN A TRADE', '#3DCB8A', bt.length + ' bot trade' + (bt.length > 1 ? 's' : '') + ' open · managing stops and targets', 0];
     return ['SCANNING', '#3DCB8A', 'Reading ' + (s.markets || []).filter(function (x) { return !x.off; }).length + ' markets every 15 minutes · waiting for a HOLD setup', 0];
@@ -2477,7 +2448,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var bt = tr.filter(function (t) { return t.bot; }), be = f.filter(function (e) { return /stop moved to entry/.test(e.x); })[0];
     var fresh = lastAi && now - (lastAi.t || 0) < 6 * 3600;
     var step = function (lbl, val, cls) { return '<div class="' + cls + '"><small>' + lbl + '</small><b>' + val + '</b></div>'; };
-    var steps = '<div class="steps">' + step('SIGNAL', go ? 'ACCEPTED' : 'MONITORING', go ? 'lit' : 'now') + step('ORDER', fresh ? 'SENT' : '—', fresh ? 'lit' : '') +
+    var steps = '<div class="steps">' + step('SIGNAL', go ? 'ACCEPTED' : 'WAITING', go ? 'lit' : 'now') + step('ORDER', fresh ? 'SENT' : '—', fresh ? 'lit' : '') +
       step('FILL', lastRej && (!lastAi || lastRej.t > lastAi.t) && now - lastRej.t < 6 * 3600 ? 'REFUSED' : fresh ? 'FILLED' : '—', lastRej && (!lastAi || lastRej.t > lastAi.t) && now - lastRej.t < 6 * 3600 ? 'bad' : fresh ? 'lit' : '') +
       step('POSITION', bt.length ? bt.length + ' OPEN' : '—', bt.length ? 'lit' : '') + step('PROTECTED', be && now - (be.t || 0) < 86400 && bt.length ? 'STOP @ ENTRY' : bt.length ? 'AT +1.5R' : '—', be && now - (be.t || 0) < 86400 && bt.length ? 'lit' : bt.length ? 'now' : '') + '</div>';
     var pos = tr.map(function (t) { return '<div class="bpos"><b>' + esc(t.sym) + '</b><span class="' + (t.side === 'BUY' ? 'u' : 'd') + '" style="font-weight:700">' + esc(t.side) + '</span><span class="m">' + Number(t.vol).toFixed(2) + '</span><small class="m">' + esc(t.open) + ' · SL ' + esc(t.sl) + ' · TP ' + esc(t.tp) + ' · ' + (t.bot ? 'AXON-9' : 'you') + '</small><b class="m ' + (t.up ? 'u' : 'd') + '" style="text-align:right">' + esc(t.pl) + '</b></div>'; }).join('');
@@ -2766,7 +2737,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s.kill) out += '<div class="alert bad"><div class="row"><b>🛑 KILL SWITCH ON</b><button class="btn gold" style="height:38px" data-confirm="Unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…">Unlock</button></div></div>';
     else if (s.emergency) out += '<div class="alert bad"><b>EMERGENCY:</b> a trade has no stop loss. Check Trades now.</div>';
     var dUsed = Math.max(0, -(s.todayPct || 0)), dCap = s.dloss || 4;
-    var ts = !s.auto ? ['SIGNALS ONLY', 'warn'] : r.c === 'bad' || s.safe ? ['PROTECTION ACTIVE', 'bad'] : s.algo === false ? ['ALGO OFF', 'bad'] : ['AUTO ON', 'ok'];
+    var ts = !s.auto ? ['SIGNALS ONLY', 'warn'] : r.c === 'bad' || s.safe ? ['AUTO BLOCKED', 'bad'] : s.algo === false ? ['ALGO OFF', 'bad'] : ['AUTO ON', 'ok'];
     var cst = c.k !== 'ok' ? ['MT5 OFFLINE – no trading', 'bad'] : !s.auto ? ['MT5 live · signals only', 'warn'] : r.c === 'bad' || s.safe || s.aw ? ['MT5 live · auto blocked', 'bad'] : s.algo === false ? ['Algo Trading OFF in MT5', 'bad'] : ['MT5 live · AUTO trading', 'ok'];
     var balTxt = String(s.bal || s.eq || ''), dot = balTxt.lastIndexOf('.');
     out += '<section class="h9"><div class="h9t"><span class="h9g">' + (s.real ? 'REAL' : 'DEMO') + '</span><span class="h9g c">' + esc(s.mode || '') + '</span><span class="h9g st ' + cst[1] + '"><i></i>' + cst[0] + '</span></div>' +
@@ -2920,20 +2891,17 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var c = conn(), a = (accts().filter(function (x) { return x.k === KEY; })[0] || {});
     return '<div class="dzt"><button class="dzacc" data-tab2="accts"><span class="tg">' + (/demo|trial/i.test(String(S.srv || S.broker || a.name || '')) ? 'Demo' : 'Live') + '</span>' + esc(a.name || ('#' + (S.login || ''))) + '<span class="lv' + (c.k === 'ok' ? '' : ' off') + '"></span> ▾</button></div>';
   }
-  function dzCommandStatus(s,c) {
-    var ms=(s.markets||[]).filter(function(m){return !m.off;}), risk=riskState(), a=autoStat(s,c);
-    var blocked=c.k!=='ok'||!s.auto||s.kill||s.algo===false||risk.c!=='ok'||s.tgtDone||!!s.aw;
-    var ready=ms.filter(function(m){return !blocked&&!m.aw&&!m.blk&&!!dzSide(m).d;}).length;
-    var title=c.k!=='ok'?'MT5 DATA STALE':s.kill?'STOPPED':!s.auto?'SIGNALS ONLY':s.algo===false?'ALGO TRADING OFF':risk.c!=='ok'?'CAPITAL PROTECTION':s.tgtDone?'TARGET COMPLETE':s.aw?'EXECUTION DIAGNOSTICS':s.open?'MANAGING POSITIONS':ready?'SETUPS DETECTED':'MARKET RECONNAISSANCE';
-    var reason=c.k!=='ok'?'Waiting for a fresh MT5 heartbeat':s.algo===false?'Enable Algo Trading in MT5':risk.c!=='ok'||s.tgtDone?risk.why:s.aw||a[2]||'Waiting for confirmed direction and entry.';
-    return '<section class="axcommand"><div class="axhead"><span>AXON-9 · COMMAND STATUS</span><small>EA '+esc(s.ver||'unknown')+'</small></div><strong class="'+(blocked?'axwarn':'axgood')+'">'+esc(title)+'</strong><p>'+esc(reason)+'</p><div class="axmetrics"><div><small>MT5 heartbeat</small><b>'+esc(ageTxt(c.age))+'</b></div><div><small>Markets enabled</small><b>'+ms.length+'</b></div><div><small>Directional setups</small><b>'+ready+'</b></div></div><div class="axmarkets">'+ms.map(function(m){var d=dzSide(m),p=m.pa||{}, h4=tfv(p.h4!=null?p.h4:m.h4),h1=tfv(p.h1!=null?p.h1:m.h1), label=c.k!=='ok'?'STALE':mkClosed(m)?'CLOSED':d.d||'ANALYSING';return '<button data-dzgo="'+esc(m.n)+'"><b>'+esc(m.n)+'</b><small>H4 '+(h4>0?'↑':h4<0?'↓':'–')+' · H1 '+(h1>0?'↑':h1<0?'↓':'–')+'</small><span>'+esc(label)+'</span></button>';}).join('')+'</div><small class="axnote">Directional setups are not confirmed orders. Execution remains controlled by MT5.</small></section>';
-  }
   function dzHome() {
     var s = S, st = botStatus(s), pl = sumPL(), tr = s.trades || [], c = conn();
-    var a=autoStat(s,c), risk=riskState(), active=c.k==='ok'&&s.auto&&!s.kill&&s.algo!==false&&!s.aw&&risk.c==='ok'&&!s.tgtDone;
-    var out=dzTop()+'<div class="axhero"><div class="axbrand"><img src="bp-icon.png?v=2" alt="AXON-9"><div><small>AXON-9 PRO / COMMAND</small><h1>Mission Control</h1></div><span class="axversion">COMMAND 2</span></div><div class="axbalance"><small>ACCOUNT BALANCE</small><strong>'+esc(s.bal||s.eq||'—')+'</strong><div>Today <b class="'+((s.todayPct||0)>=0?'axgood':'axwarn')+'">'+esc(s.today||'—')+'</b> · '+tr.length+' open</div></div><div class="axcontrol"><div><small>AUTONOMOUS ENGINE</small><b class="'+(active?'axgood':'axwarn')+'">'+(active?'ARMED':s.kill?'LOCKED':s.auto?(c.k!=='ok'?'RECONNECTING':s.algo===false?'MT5 ALGO OFF':risk.c!=='ok'?'PROTECTION ACTIVE':s.tgtDone?'TARGET COMPLETE':'ENTRY MONITOR'):'OFF')+'</b></div><button class="axswitch" data-cmd="'+(s.kill?'/unlock':s.auto?'/signals':'/auto')+'" data-confirm="'+(s.kill?'Unlock AXON-9?':s.auto?'Disable AUTO?':'Enable AUTO?')+'">'+(s.kill?'UNLOCK':s.auto?'AUTO ON':'AUTO OFF')+'</button></div><div class="axactions"><button data-tab="chat">✦ Ask AXON</button><button data-tab2="trades">Positions · '+tr.length+'</button><button class="axstop" data-confirm="STOP: close ALL trades and lock Auto?" data-cmd="/kill">■ STOP ALL</button></div></div>';
-    out += dzCommandStatus(s,c);
-    out += '<section class="axcommand axmission"><div class="axhead"><span>MISSION CONTROL · ENGINE TELEMETRY</span><small>MT5</small></div><div class="axmetrics"><div><small>Market feed</small><b>'+ (c.k==='ok'?'LIVE':'STALE')+'</b></div><div><small>Auto permission</small><b>'+(s.auto?'ON':'OFF')+'</b></div><div><small>Order gate</small><b>'+(active?'ARMED':'HELD')+'</b></div></div><div class="axpipeline"><span>01 · Feed</span><span>02 · Direction</span><span>03 · Entry</span><span>04 · Execution</span></div><p>Order permission is separate from market direction. '+esc(risk.why)+'</p><div class="axactions"><button data-tab2="markets">Market radar</button><button data-tab2="a9">Pattern intelligence</button><button data-tab2="trades">Execution desk</button></div></section>';
+    var orb = c.k !== 'ok' ? 'bad' : s.auto && !s.kill ? '' : 'off';
+    var say = c.k !== 'ok' ? 'MT5 is offline – check the PC' : s.kill ? 'Stopped – tap START' : s.auto ? '<b>Hunting</b> ' + (s.markets || []).length + ' markets for you' : 'AUTO is <b>off</b> – you trade, I advise';
+    var out = dzTop() + '<div class="dzbot"><div class="dzorb ' + orb + '"><img src="bp-icon.png?v=2" alt="AXON-9"></div><div class="dzst">' + say + '</div><div class="dzbal">' + esc(s.bal || s.eq || '') + '</div>' +
+      '<div class="dzpl">Today <span class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</span> · Open ' + tr.length + ' · <span class="' + (pl >= 0 ? 'u' : 'd') + '">' + money(pl) + '</span></div></div>';
+    out += '<div class="dzact">' +
+      (s.kill ? '<button data-confirm="START: unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…"><i>▶</i>Start</button>' :
+       '<button class="' + (s.auto ? 'on' : '') + '" data-cmd="' + (s.auto ? '/signals' : '/auto') + '" data-confirm="' + (s.auto ? 'Switch AUTO OFF?' : 'Switch AUTO ON? AXON-9 trades by itself.') + '" data-msg="' + (s.auto ? 'Auto OFF…' : 'Auto ON…') + '"><i>⏻</i>AUTO ' + (s.auto ? 'ON' : 'OFF') + '</button>') +
+      '<button data-tab="chat"><i>✦</i>Ask AXON</button>' +
+      '<button class="x" data-confirm="STOP: close ALL trades and lock Auto?" data-cmd="/kill" data-msg="Stopping…"><i>■</i>Stop all</button></div>';
     out += '<div class="dzst2">' + [['news', '🌍', 'World news'], ['markets', '📷', 'Scan a chart'], ['a9', '📐', 'Patterns'], ['perf', '📊', 'Results'], ['trades', '💼', 'My trades']].map(function (x) { return '<button data-tab2="' + x[0] + '"><i>' + x[1] + '</i>' + x[2] + '</button>'; }).join('') + '</div>';
     var ms = (s.markets || []).filter(function (x) { return !x.off; }).map(function (m) { return { m: m, sd: dzSide(m) }; }).filter(function (x) { return x.sd.d; }).sort(function (a, b) { return b.sd.c - a.sd.c || (a.m.n < b.m.n ? -1 : 1); });
     out += '<div class="dzh">✦ AXON ideas<small>' + (ms.length ? 'with the 4H + 1H trend' : 'nothing clean right now') + '</small></div>';
@@ -3080,7 +3048,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (b.dataset.nstep) { nSel = Math.max(1, Math.min(25, nSel + Number(b.dataset.nstep))); render(true); return; }
     if (b.dataset.usesug) { var us = b.dataset.usesug.split('|'); sgN = +us[0]; sgLot = +us[1]; render(true); return; }
     if (b.dataset.cat) { sigCat = b.dataset.cat; sgM = ''; render(true); return; }
-    if (b.dataset.sgm) { btcTicketSide = ''; sgM = b.dataset.sgm; sgLot = 0.01; sgN = 1; render(true); return; }
+    if (b.dataset.sgm) { sgM = b.dataset.sgm; sgLot = 0.01; sgN = 1; render(true); return; }
     if (b.dataset.sgreject) { rejected[b.dataset.sgreject] = 1; store.set('axrej', JSON.stringify(rejected)); toast('Signal rejected – AXON-9 will not show it again'); render(true); return; }
     if (b.dataset.ttab) { tTab = b.dataset.ttab; if (tTab === 'hist') loadPerf(true); render(true); return; }
     if (b.dataset.prng) { pRange = b.dataset.prng; render(true); return; }
@@ -3108,15 +3076,6 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       else cmd0 = '/trade ' + hm0.n + ' ' + side0 + ' ' + lotSel.toFixed(2) + ' ' + nSel;
       if (!confirm(side0.toUpperCase() + ' ' + nSel + ' × ' + lotSel.toFixed(2) + ' ' + hm0.n + (hSL ? ' – SL ' + hSL + ', TP ' + hTP : ' – AXON-9 sets SL/TP') + '?')) return;
       send(cmd0, side0 === 'buy' ? 'Buying…' : 'Selling…'); hEdit = false; hKey = ''; return;
-    }
-    if (b.dataset.btcside) { btcTicketSide = b.dataset.btcside; lastHtml = ''; render(true); return; }
-    if (b.dataset.btcmanual) {
-      var bm = (S.markets || []).filter(function(x){ return x.n === sgM; })[0], bs = b.dataset.btcmanual;
-      if (!bm || !/^BTC/i.test(bm.n) || !/^(buy|sell)$/.test(bs) || conn().k !== 'ok' || mkClosed(bm) || bm.off || Number((bm.pa || {}).tickAge) > 60 || !(num(bm.bid || bm.px) > 0) || !(num(bm.ask || bm.px) > 0)) { toast('BTC unavailable or data stale'); return; }
-      var bl = minOf(bm) <= 0.01 ? 0.01 : minOf(bm);
-      if (bl > 0.02) { toast('Broker minimum exceeds 0.02 lot'); return; }
-      if (!confirm(bs.toUpperCase() + ' 1 × ' + bl.toFixed(2) + ' ' + bm.n + ' manually? No confirmed AI setup. MT5 sets SL/TP.')) return;
-      send('/trade ' + bm.n + ' ' + bs + ' ' + bl.toFixed(2) + ' 1', 'Placing manual BTC order…'); return;
     }
     if (b.dataset.sigconfirm) {
       var R0 = S.rad || [], r0 = (tab === 'signals' && curSig) ? curSig : ((selSig ? R0.filter(function (x) { return radKey(x) === selSig; })[0] : null) || R0.filter(tradeable)[0]);
