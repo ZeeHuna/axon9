@@ -2024,10 +2024,16 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (n < 30) return null;
     return { ema: e20[n] > e50[n] ? 1 : -1, cross: (e20[n] > e50[n]) !== (e20[n - 3] > e50[n - 3]), rsi: r[n], macd: mc[n] > sg[n] ? 1 : -1, vol: (function () { var s = 0; for (var i = n - 13; i <= n; i++) s += b[i][2] - b[i][3]; return s / 14 / c[n] * 100; })() };
   }
+  var directionCache = Object.create(null);
   function directionRead(m) {
+    var key=String(S.login||'')+'|'+m.n, now=Date.now(), prev=directionCache[key];
+    if(prev && now-prev.at<60000) return prev.read;
+    var read=computeDirection(m); if(read.conf!==null) directionCache[key]={at:now,read:read}; return read;
+  }
+  function computeDirection(m) {
     var p=m.pa||{}, t=techOf(m), votes=[tfv(p.d1!=null?p.d1:m.d1),tfv(p.h4!=null?p.h4:m.h4),tfv(p.h1!=null?p.h1:m.h1),tfv(p.m15!=null?p.m15:m.m15)];
     if(t) votes.push(t.ema,t.macd);
-    ['h1','m15','m5'].forEach(function(tf){var b=tfBars(m.n,tf);if(b.length>=3){var d=Number(b[b.length-1][4])-Number(b[b.length-3][4]);if(Number.isFinite(d)&&d!==0)votes.push(Math.sign(d));}});
+    ['h1','m15','m5'].forEach(function(tf){var b=tfBars(m.n,tf);if(b.length>=3){var d=Number(b[b.length-2][4])-Number(b[b.length-3][4]);if(Number.isFinite(d)&&d!==0)votes.push(Math.sign(d));}});
     if(m.aid && Number(m.aic)>0) return {side:m.aid>0?'BUY':'SELL',conf:Math.min(100,Number(m.aic))};
     var u=votes.filter(function(v){return v>0;}).length,d=votes.filter(function(v){return v<0;}).length;
     var bias=u>d?1:d>u?-1:votes.find(function(v){return v!==0;})||0;
@@ -3069,7 +3075,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (b.dataset.sigsel) { selSig = b.dataset.sigsel; var rr0 = (S.rad || []).filter(function (x) { return radKey(x) === selSig; })[0]; var mm0 = rr0 && (S.markets || []).filter(function (x) { return x.n === rr0.m; })[0]; sgLot = 0.01; render(true); setTimeout(function () { var t = $('tkt'); if (t && window.innerWidth < 1100) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
     if (b.dataset.sigcancel) { selSig = null; render(true); return; }
     if (b.dataset.sgn) { sgN = Number(b.dataset.sgn); render(true); return; }
-    if (b.dataset.sglot) { var mq = (S.markets || []).filter(function (x) { return x.n === sgM; })[0]; sgLot = Math.min(capOf(mq), Math.max(minOf(mq), lotStep0(sgLot, Number(b.dataset.sglot)))); render(true); return; }
+    if (b.dataset.sglot) { var mq = (S.markets || []).filter(function (x) { return x.n === sgM; })[0]; sgLot = Math.min(capOf(mq), Math.max(minOf(mq), Math.round((sgLot + Number(b.dataset.sglot)*0.01)*100)/100)); render(true); return; }
     if (b.dataset.copt) { copt[b.dataset.copt] = copt[b.dataset.copt] ? 0 : 1; store.set('axcopt', JSON.stringify(copt)); lastHtml = ''; render(true); return; }
     if (b.dataset.oneclick) { oneClick = !oneClick; toast(oneClick ? '1-Click ON – BUY / SELL trade instantly' : '1-Click OFF – every trade asks first'); render(true); return; }
     if (b.dataset.lotset) { lotSel = Number(b.dataset.lotset); render(true); return; }
@@ -3121,7 +3127,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     }
     if (b.dataset.sigconfirm) {
       var R0 = S.rad || [], r0 = (tab === 'signals' && curSig) ? curSig : ((selSig ? R0.filter(function (x) { return radKey(x) === selSig; })[0] : null) || R0.filter(tradeable)[0]);
-      if (!r0 || !tradeable(r0)) { toast('Pick a signal with entry levels first'); return; }
+      if (conn().k !== 'ok' || !r0 || !tradeable(r0)) { toast('Pick a signal with entry levels first'); return; }
       if (!confirm(b.dataset.confirm)) return;
       var cl = function (v) { return String(v || '').replace(/[ ,]/g, ''); };
       send('/ptrade ' + r0.m + ' ' + r0.s.toLowerCase() + ' ' + sgLot.toFixed(2) + ' ' + sgN + ' ' + cl(r0.sl) + ' ' + cl(r0.t1) + ' ' + cl(r0.t2), 'Placing ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + r0.m + '…');
