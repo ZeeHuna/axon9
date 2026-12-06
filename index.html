@@ -1928,7 +1928,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function autoLv(m, buy) { var px = num(buy ? m.ask || m.px : m.bid || m.px), d = num(m.slDist); if (!isFinite(px) || !(d > 0)) return null; return { sl: fmtP(m, px - (buy ? 1 : -1) * d).replace(/\s/g, ''), tp: fmtP(m, px + (buy ? 1 : -1) * 2 * d).replace(/\s/g, '') }; }
   var mQ = '', oneClick = false, sigCat = 'ALL', sgM = '', tTab = 'pos', tVol = '0.01', tTP = '', tSL = '', modTk = '', modSL = '', modTP = '', pRange = 'daily', pRep = 'daily', PF = null, PFt = 0;
   var rejected = (function () { try { return JSON.parse(store.get('axrej') || '{}'); } catch (e) { return {}; } })();
-  var requestedMarkets = ['BTC','ETH','SOL','XRP','BNB','LTC','LINK','GOLD','SILVER','US500','NAS100','US30','JP225','GER40','UK100','FR40','WTI'];
+  var requestedMarkets = ['BTC','ETH','GOLD','SILVER','US500','NAS100','US30','JP225','GER40','UK100','FR40','WTI'];
   function missingMarketRows(ms, cat) {
     return requestedMarkets.filter(function(n) { return (cat === 'ALL' || catOf({n:n}) === cat) && !ms.some(function(m){return m.n === n;}); }).map(function(n){return '<div class="gli" style="opacity:.65;cursor:default"><div style="display:flex;align-items:center;gap:10px">'+coin(n)+'<b>'+esc(n)+'</b></div><small>Not received from MT5</small></div>';}).join('');
   }
@@ -2034,7 +2034,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     return {side:bias?(bias>0?'BUY':'SELL'):'—',conf:bias?Math.round(100*(bias>0?u:d)/votes.length):null};
   }
   function signals() {
-    var ms = S.markets || []; if (!ms.length) return '<div class="card empty">No markets from the bot yet.</div>';
+    var ms = (S.markets || []).filter(function(m){return !/^(SOL|XRP|BNB|LTC|LINK)(USD)?m?$/i.test(m.n);}); if (!ms.length) return '<div class="card empty">No markets from the bot yet.</div>';
     var inCat = ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; });   // v10.0.1: the category you tap decides the market shown
     if (!inCat.length) {
       var catN = { ENERGY: 'energy', METALS: 'metals', INDICES: 'index', CRYPTO: 'crypto' }[sigCat] || '';
