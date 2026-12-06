@@ -960,11 +960,10 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   if (U && p.k) addAcct({ k: p.k, db: (p.db || HOME_DB).replace(/\/$/, ''), name: '' });
   if (U && !accts().some(function (y) { return y.k === KEY; })) pick(accts()[0]);
   if (!U) { KEY = ''; DB = ''; }
-  var HARD_LOT = 0.02, IDX_LOT = 0.08;   // v15.2: NAS100 / US30 / GER40 (broker minimum above 0.02): your orders 0.05 - 0.08
+  var HARD_LOT = 0.02, IDX_LOT = 0.06;   // v15.2: NAS100 / US30 / GER40 (broker minimum above 0.02): your orders 0.05 - 0.06
   function customIndex(m) { return !!m && /^(JP225|US500)$/i.test(m.n); }
-  function manualRange(m) { return !!m && (/^(BTC|ETH|NAS100|US30|GER40|JP225|US500)(?:USD)?m?$/i.test(m.n) || +m.vmin > HARD_LOT); }
-  function capOf(m) { return manualRange(m) ? 0.08 : HARD_LOT; }
-  function minOf(m) { return manualRange(m) ? Math.max(0.06,+m.vmin||0) : Math.max(0.01,m&&+m.vmin||0); }
+  function capOf(m) { if (customIndex(m)) return Math.max(0.08, +m.vmin || 0); return m && +m.vmin > HARD_LOT ? IDX_LOT : HARD_LOT; }
+  function minOf(m) { if (customIndex(m)) return Math.max(0.06, +m.vmin || 0); return m && +m.vmin > 0 ? Math.max(0.01, +m.vmin) : 0.01; }
   function maxUnits(n) { return n === 'GOLD' ? 2 : n === 'BTC' ? 5 : /^(USDJPY|GBPJPY|EURJPY)$/.test(n) ? 10 : 25; }   // v13.3 retest shield: 0.01-lot units per market
   function maxPosFor(n, lot) { return 25; }   // v13.5: YOUR trades have no position limit (only the 0.02 lot cap); the limits apply to bot trades   // v13.2: no position bigger than 0.02 lot - matches bot 6.8.5 HardMaxLot
   var S = null, tab = 'home', picking = null, lastOk = 0, busy = false, mkSel = 0, lotSel = 0.01, nSel = 1, authMode = 'in', authBusy = false;
@@ -976,7 +975,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (!U || !KEY || !DB) return;
     if (/^\/(ptrade|trade)\b/i.test(c)) {   // v14.8: same-order lock REMOVED; a market whose smallest lot is above the 0.02 cap is refused here with the reason
       var ow = c.split(' '), om = (S.markets || []).filter(function (x) { return x.n === ow[1]; })[0];
-      if (manualRange(om) && ow.length > 3) { var requested = +ow[3]; if (!Number.isFinite(requested) || requested < minOf(om) || requested > Math.min(capOf(om), om.maxLot || 100)) { toast('Order blocked: requested lot outside permitted range or below MT5 minimum'); return; } } else if (om && +om.vmin > 0.02 && ow.length > 3) { ow[3] = Math.min(IDX_LOT, Math.max(+om.vmin, +ow[3] || 0)).toFixed(2); c = ow.join(' '); toast(om.n + ': ' + ow[3] + ' lot per position (allowed ' + (+om.vmin).toFixed(2) + '–' + IDX_LOT.toFixed(2) + ')'); }   // v15.1: your own order goes at the broker minimum (bot trades stay at 0.02 max)
+      if (customIndex(om) && ow.length > 3) { var requested = +ow[3]; if (!Number.isFinite(requested) || requested < minOf(om) || requested > Math.min(capOf(om), om.maxLot || 100)) { toast('Order blocked: requested lot outside permitted range or below MT5 minimum'); return; } } else if (om && +om.vmin > 0.02 && ow.length > 3) { ow[3] = Math.min(IDX_LOT, Math.max(+om.vmin, +ow[3] || 0)).toFixed(2); c = ow.join(' '); toast(om.n + ': ' + ow[3] + ' lot per position (allowed ' + (+om.vmin).toFixed(2) + '–' + IDX_LOT.toFixed(2) + ')'); }   // v15.1: your own order goes at the broker minimum (bot trades stay at 0.02 max)
     }
     if (/^\/(ptrade|trade|buy|sell)\b/i.test(c)) {   // v9.5.3: every order gets an answer on screen
       tradeWait = Date.now();
@@ -1104,7 +1103,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
           if (shownMsg !== null && d.msg && d.msg !== shownMsg && Date.now() - lastSent < 90000 && !/^AXON-9 (SCALP|HOLD)/.test(d.msg)) { reply = d.msg; replyT = Date.now(); tradeWait = 0; }   // v3.4.5: the bot's answer shows here, not on Telegram
           shownMsg = d.msg || '';
           if (!d.tgmute && store.get('axtg345') !== '1') { store.set('axtg345', '1'); send('/tgoff', 'Signals & trades now come to this app (Telegram only for emergencies)'); }
-          var RMV = /^(USDJPY|GBPJPY|EURJPY)/i;   // Only legacy forex pairs excluded
+          var RMV = /^(ETH|GER40|DE30|DE40|USDJPY|GBPJPY|EURJPY)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
           if (d.watch) d.watch = d.watch.filter(function (w) { return !RMV.test(w.s); });
           if (d.markets) d.markets = d.markets.filter(function (m) { return !RMV.test(m.n) && !RMV.test(m.sym || ''); });
           if (d.rad) d.rad = d.rad.filter(function (r) { return !RMV.test(r.m); });
@@ -1133,7 +1132,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
   function signInView() {
     var c = authMode === 'up';
-    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>17 MARKETS · AI AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
+    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>9 MARKETS · AI AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
       '<div class="card"><div class="seg"><button class="' + (!c ? 'on' : '') + '" data-auth="in">Sign in</button><button class="' + (c ? 'on' : '') + '" data-auth="up">Create account</button></div>' +
       '<div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" value="' + esc(store.get('axlastemail') || '') + '"></div>' +
       '<div class="field"><label for="pw">Password' + (c ? ' · at least 6 characters' : '') + '</label><input id="pw" type="password" autocomplete="' + (c ? 'new-password' : 'current-password') + '"><button class="eye" id="eye" type="button">Show</button></div>' +
@@ -1216,8 +1215,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function digitsOf(m) { var s = String(m.bid || m.px || '').replace(/[ ,]/g, ''), i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; }
   function fmtP(m, p) { return isFinite(p) ? Number(p).toLocaleString('en-US', { minimumFractionDigits: digitsOf(m), maximumFractionDigits: digitsOf(m) }).replace(/,/g, ' ') : '–'; }
   var MCOL = { US500: '#7FD1FF', JP225: '#FF7A90', GER40: '#9AA8C0', Gold: '#E8B33A', GOLD: '#E8B33A', NAS100: '#F1B877', US30: '#7F9CFF', BTC: '#F7931A', ETH: '#A8B8FF', USDJPY: '#F06A57', GBPJPY: '#C77DFF', EURJPY: '#5EE6A8' };
-  var MNAME = { SOL: 'Solana / US Dollar', XRP: 'XRP / US Dollar', BNB: 'BNB / US Dollar', LTC: 'Litecoin / US Dollar', LINK: 'Chainlink / US Dollar', SILVER: 'Silver / US Dollar', UK100: 'FTSE 100 Index', FR40: 'CAC 40 Index', WTI: 'WTI Crude Oil',  US500: 'S&P 500 Index', JP225: 'Japan 225 (Nikkei)', GOLD: 'Gold / US Dollar', Gold: 'Gold / US Dollar', NAS100: 'Nasdaq 100 Index', US30: 'Dow Jones 30 Index', BTC: 'Bitcoin / US Dollar', USDJPY: 'US Dollar / Japanese Yen', GBPJPY: 'British Pound / Japanese Yen', EURJPY: 'Euro / Japanese Yen', GER40: 'Germany 40 Index', ETH: 'Ethereum / US Dollar' };
-  var MICO = { SOL: '◎', XRP: 'X', BNB: 'B', LTC: 'Ł', LINK: '⬡', SILVER: 'Ag', UK100: '🇬🇧', FR40: '🇫🇷', WTI: '🛢',  US500: '🇺🇸', JP225: '🇯🇵', GER40: '🇩🇪', Gold: '🥇', GOLD: '🥇', NAS100: '🇺🇸', US30: '🇺🇸', BTC: '₿', ETH: 'Ξ', USDJPY: '💴', GBPJPY: '💷', EURJPY: '💶' };
+  var MNAME = { US500: 'S&P 500 Index', JP225: 'Japan 225 (Nikkei)', GOLD: 'Gold / US Dollar', Gold: 'Gold / US Dollar', NAS100: 'Nasdaq 100 Index', US30: 'Dow Jones 30 Index', BTC: 'Bitcoin / US Dollar', USDJPY: 'US Dollar / Japanese Yen', GBPJPY: 'British Pound / Japanese Yen', EURJPY: 'Euro / Japanese Yen', GER40: 'Germany 40 Index', ETH: 'Ethereum / US Dollar' };
+  var MICO = { US500: '🇺🇸', JP225: '🇯🇵', GER40: '🇩🇪', Gold: '🥇', GOLD: '🥇', NAS100: '🇺🇸', US30: '🇺🇸', BTC: '₿', ETH: 'Ξ', USDJPY: '💴', GBPJPY: '💷', EURJPY: '💶' };
   function closedM(m) { return (m.pa || {}).tickAge > 600; }
   function spark(m) {
     var b = barsOf(m.n, 'm15').slice(-36);
@@ -1857,7 +1856,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function mm(m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
   function nextSession() {
     var st = sessTimes(), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), dow = d.getDay();
-    if (dow === 0 || dow === 6) return ['Crypto only', 'Weekend – crypto trading'];
+    if (dow === 0 || dow === 6) return ['Crypto only', 'Weekend – BTC trading'];
     if (n < st.eu) return ['European Session', 'Opens ' + mm(st.eu) + ' (SA)'];
     if (n < st.us) return ['European Session', 'Active now'];
     if (n < st.us + 390) return ['New York Session', 'Active now'];
@@ -1891,7 +1890,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   //--- v9.2 market sessions (SA time on this phone)
   function sessNow() {
     var st = sessTimes(), d = new Date(), n = d.getHours() * 60 + d.getMinutes(), we = d.getDay() === 0 || d.getDay() === 6;
-    return [['Asian', !we && n >= 120 && n < 660, '02:00–11:00'], ['London', !we && n >= st.eu && n < st.eu + 540, mm(st.eu) + '–' + mm(st.eu + 540)], ['New York', !we && n >= st.us - 90 && n < st.us + 390, mm(st.us - 90) + '–' + mm(st.us + 390)], ['Crypto 24/7', true, 'Crypto']];
+    return [['Asian', !we && n >= 120 && n < 660, '02:00–11:00'], ['London', !we && n >= st.eu && n < st.eu + 540, mm(st.eu) + '–' + mm(st.eu + 540)], ['New York', !we && n >= st.us - 90 && n < st.us + 390, mm(st.us - 90) + '–' + mm(st.us + 390)], ['Crypto 24/7', true, 'BTC']];
   }
   function sessHtml() { return '<div class="card pnl"><div class="row"><b class="ttl">🕘 Market sessions</b><small class="why">SA time</small></div><div class="sess" style="margin-top:8px">' + sessNow().map(function (x) { return '<span class="' + (x[1] ? 'on' : '') + '">' + (x[1] ? '● ' : '') + x[0] + ' <small>' + x[2] + '</small></span>'; }).join('') + '</div></div>'; }
   //--- v9.2 best opportunity right now: the strongest tradeable signal of the last hour
@@ -1929,11 +1928,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function autoLv(m, buy) { var px = num(buy ? m.ask || m.px : m.bid || m.px), d = num(m.slDist); if (!isFinite(px) || !(d > 0)) return null; return { sl: fmtP(m, px - (buy ? 1 : -1) * d).replace(/\s/g, ''), tp: fmtP(m, px + (buy ? 1 : -1) * 2 * d).replace(/\s/g, '') }; }
   var mQ = '', oneClick = false, sigCat = 'ALL', sgM = '', tTab = 'pos', tVol = '0.01', tTP = '', tSL = '', modTk = '', modSL = '', modTP = '', pRange = 'daily', pRep = 'daily', PF = null, PFt = 0;
   var rejected = (function () { try { return JSON.parse(store.get('axrej') || '{}'); } catch (e) { return {}; } })();
-  var requestedMarkets = ['BTC','ETH','GOLD','SILVER','US500','NAS100','US30','JP225','GER40','UK100','FR40','WTI'];
-  function missingMarketRows(ms, cat) {
-    return requestedMarkets.filter(function(n) { return (cat === 'ALL' || catOf({n:n}) === cat) && !ms.some(function(m){return m.n === n;}); }).map(function(n){return '<div class="gli" style="opacity:.65;cursor:default"><div style="display:flex;align-items:center;gap:10px">'+coin(n)+'<b>'+esc(n)+'</b></div><small>Not received from MT5</small></div>';}).join('');
-  }
-  function catOf(m) { var n = String(m.n).toUpperCase(); return /BTC|ETH|SOL|XRP|BNB|LTC|LINK/.test(n) ? 'CRYPTO' : /GOLD|XAU|XAG|SILVER/.test(n) ? 'METALS' : /NAS|US30|GER|SPX|US500|DAX|JP225|NIKKEI|UK100|FR40|FTSE|CAC40/.test(n) ? 'INDICES' : /WTI|USOIL|XTIUSD/.test(n) ? 'ENERGY' : 'FOREX'; }
+  function catOf(m) { var n = String(m.n).toUpperCase(); return /BTC|ETH|SOL|XRP/.test(n) ? 'CRYPTO' : /GOLD|XAU|XAG|SILVER/.test(n) ? 'METALS' : /NAS|US30|GER|SPX|US500|DAX|JP225|NIKKEI/.test(n) ? 'INDICES' : 'FOREX'; }
   function trd(d) { return d > 0 ? '<b class="up">▲</b>' : d < 0 ? '<b class="down">▼</b>' : '<b class="why">–</b>'; }
   function mOf(sym) { return (S.markets || []).filter(function (x) { return x.sym && String(sym).indexOf(String(x.sym).replace(/m$/, '')) === 0; })[0]; }
   function sumSwap() { var w = 0; (S.trades || []).forEach(function (t) { w += Number(t.sw || 0); }); return w; }
@@ -2024,29 +2019,13 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (n < 30) return null;
     return { ema: e20[n] > e50[n] ? 1 : -1, cross: (e20[n] > e50[n]) !== (e20[n - 3] > e50[n - 3]), rsi: r[n], macd: mc[n] > sg[n] ? 1 : -1, vol: (function () { var s = 0; for (var i = n - 13; i <= n; i++) s += b[i][2] - b[i][3]; return s / 14 / c[n] * 100; })() };
   }
-  var directionCache = Object.create(null);
-  function directionRead(m) {
-    var key=String(S.login||'')+'|'+m.n, now=Date.now(), prev=directionCache[key];
-    if(prev && now-prev.at<60000) return prev.read;
-    var read=computeDirection(m); if(read.conf!==null) directionCache[key]={at:now,read:read}; return read;
-  }
-  function computeDirection(m) {
-    var p=m.pa||{}, t=techOf(m), votes=[tfv(p.d1!=null?p.d1:m.d1),tfv(p.h4!=null?p.h4:m.h4),tfv(p.h1!=null?p.h1:m.h1),tfv(p.m15!=null?p.m15:m.m15)];
-    if(t) votes.push(t.ema,t.macd);
-    ['h1','m15','m5'].forEach(function(tf){var b=tfBars(m.n,tf);if(b.length>=3){var d=Number(b[b.length-2][4])-Number(b[b.length-3][4]);if(Number.isFinite(d)&&d!==0)votes.push(Math.sign(d));}});
-    if(m.aid && Number(m.aic)>0) return {side:m.aid>0?'BUY':'SELL',conf:Math.min(100,Number(m.aic))};
-    var u=votes.filter(function(v){return v>0;}).length,d=votes.filter(function(v){return v<0;}).length;
-    var bias=u>d?1:d>u?-1:votes.find(function(v){return v!==0;})||0;
-    if(!bias && m.chg!=null && Number.isFinite(Number(m.chg)) && Number(m.chg)!==0) return {side:Number(m.chg)>0?'BUY':'SELL',conf:null};
-    return {side:bias?(bias>0?'BUY':'SELL'):'—',conf:bias?Math.round(100*(bias>0?u:d)/votes.length):null};
-  }
   function signals() {
-    var ms = (S.markets || []).filter(function(m){return !/^(SOL|XRP|BNB|LTC|LINK)(USD)?m?$/i.test(m.n);}); if (!ms.length) return '<div class="card empty">No markets from the bot yet.</div>';
+    var ms = S.markets || []; if (!ms.length) return '<div class="card empty">No markets from the bot yet.</div>';
     var inCat = ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; });   // v10.0.1: the category you tap decides the market shown
     if (!inCat.length) {
-      var catN = { ENERGY: 'energy', METALS: 'metals', INDICES: 'index', CRYPTO: 'crypto' }[sigCat] || '';
-      var cats0 = [['ALL', '🌐 All markets'], ['ENERGY', '🛢 Energy'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
-      return '<div class="g3"><div class="gcol"><div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats0.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' + missingMarketRows(ms, sigCat) + '</div></div>' +
+      var catN = { FOREX: 'currency', METALS: 'metals', INDICES: 'index', CRYPTO: 'crypto' }[sigCat] || '';
+      var cats0 = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
+      return '<div class="g3"><div class="gcol"><div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats0.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div></div></div>' +
         '<div class="gcol"><div class="gpan gc"><div class="gname">No ' + catN + ' markets</div><div class="why" style="margin-top:10px">This MT5 account (' + esc(brokerName()) + ' #' + esc(S.login || '') + ') has no ' + catN + ' market in AXON-9 yet.</div><button class="ggen" style="max-width:280px;margin:16px auto 0" data-cat="ALL">Show all markets</button></div></div></div>';
     }
     if (!sgM || !inCat.filter(function (x) { return x.n === sgM; }).length) { var best = inCat.slice().sort(function (a, b) { return confOf(b) - confOf(a); })[0]; sgM = best.n; }
@@ -2081,16 +2060,17 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         dir=tdir=side||'WAIT';curSig=side?r:null;selSig='';
       }
     }
-    // Directional evidence is independent of execution permission.
-    var read=directionRead(m), displayDir=read.side, displayConf=read.conf;
-    if(r && (!/^(BUY|SELL)$/.test(r.s) || r.s!==displayDir || !(num(r.sl)>0) || !(num(r.t1)>0) || !(num(r.t2)>0))) r=null;
-    if(c.k!=='ok') r=null;
-    if(!r){curSig=null;selSig='';} else {tdir=r.s;dir=r.s;}
-    var cats = [['ALL', '🌐 All markets'], ['ENERGY', '🛢 Energy'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
+    if (!cfx && (dir === 'BUY' || dir === 'SELL')) {   // v16.4: confidence always shown - real share of the checks that agree with the trade
+      var dd = dir === 'BUY' ? 1 : -1, pa1 = m.pa || {}, ck = [tfv(pa1.d1 != null ? pa1.d1 : m.d1), htf.h4, htf.h1, tfv(pa1.m15 != null ? pa1.m15 : m.m15)], ag = 0, kn = 0;
+      ck.forEach(function (x) { if (x) { kn++; if (x === dd) ag++; } });
+      cfx = confOf(m) || (kn ? Math.round(100 * ag / Math.max(kn, 3)) : 0);
+      if (r) r.c = cfx;
+    }   // v11.6: under 60% is a coin flip - no big BUY/SELL   // v11.1: YOUR trade button always works - the AI mode only advises
+    var cats = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
     var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
       '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
-        return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (function(){var q=directionRead(x);return q.side+(q.conf===null?'':' '+q.conf+'%');})() + '</span></button>'; }).join('') + '</div>' +
-      missingMarketRows(ms, sigCat) + '<div class="gfoot"><span>✓ 24/7 scanning</span><span>✓ Risk-checked</span></div></div>';
+        return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (mt ? mt : cf ? cf + '%' : '–') + '</span></button>'; }).join('') + '</div>' +
+      '<div class="gfoot"><span>✓ 24/7 scanning</span><span>✓ Risk-checked</span></div></div>';
     var pa = m.pa || {};
     var trends = '<div class="gpan"><div class="row"><b class="gt">Market Trends</b><button class="gref" data-cmd="/now ' + esc(m.n) + '" data-msg="Refreshing ' + esc(m.n) + '…">Refresh</button></div><div class="why">Live multi-timeframe read from MT5.</div><div class="gchips"><span>' + esc(m.n) + '</span><span>' + a9tf2.toUpperCase() + '</span><span>' + esc(String(pa.reg || m.reg || '–')) + '</span></div>' +
       '<div class="gtr">' + [['D1', pa.d1], ['H4', pa.h4], ['H1', pa.h1], ['Now', ltfMove(m)]].map(function (x) { return '<div><span>' + x[0] + '</span>' + trd(x[1]) + '<small>' + (x[1] > 0 ? 'Bullish' : x[1] < 0 ? 'Bearish' : 'Ranging') + '</small></div>'; }).join('') + '</div></div>';
@@ -2099,9 +2079,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var risk = (m.r001 || 0) * Math.round(sgLot * 100) * sgN * (m.slDist && r ? Math.abs(e - sl) / num(m.slDist) : 1);
     var chipsM = '<div class="mchips phm" style="margin-bottom:12px">' + ms.map(function (x) { var rx = sigFor(x) || aiRead(x); return '<button class="' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '">' + esc(x.n) + (rx ? ' <b class="' + (rx.s === 'BUY' ? 'up' : 'down') + '">' + (rx.c || '') + '%</b>' : '') + '</button>'; }).join('') + '</div>';
     var center = '<div class="gpan gc">' + chipsM + '<div class="gname">' + esc(m.n) + '</div><div class="why">' + esc(MNAME[m.n] || '') + '</div>' +
-      '<div class="ring ' + (displayDir === 'BUY' ? 'b' : displayDir === 'SELL' ? 's' : 'w') + '"><span>' + esc(displayDir) + '</span></div>' +
-      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (displayConf===null?'Unavailable':displayConf+'%') + '</b></div><div class="gbar"><i style="width:' + (displayConf||0) + '%"></i></div></div>' +
-      '<div class="why">' + (c.k!=='ok'?'MT5 offline · last available analysis':r?'Live analysis':'No confirmed order setup') + '</div>' +
+      '<div class="ring ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><span>' + esc(dir) + '</span></div>' +
+      '' + (m.aim && c.k === 'ok' && !btcManual ? '<div class="aiauto ' + (m.aim === 'SCALP' || m.aim === 'HOLD' ? 'go' : '') + '">' + (m.aim === 'RANGE' && !m.aid ? '⇅ ' + esc(m.aiw || 'RANGE – waiting for price to reach an edge') : m.aim === 'CHOP' ? '⏸ CHOP – market sideways, no BUY or SELL' : m.aim === 'NEWS' ? '⏸ NEWS – high-impact news, no trade' : m.aim === 'WAIT' ? '⏸ WAIT – signals disagree, no trade yet' : '⚡ ' + m.aim + ' ' + (m.aid > 0 ? 'BUY' : 'SELL') + (m.aim !== 'HOLD' && verGE('6.8.3') ? ' – Auto skips (' + m.aim + ' off) · your call' : m.aic >= (m.aimin || 70) ? ' – AI Auto trades this' : ' – weak (' + m.aic + '%), Auto waits for ' + (m.aimin || 70) + '%') + (m.aim === 'HOLD' ? ' · target 3R' : ' · target 1.5R')) + '</div>' : '') + '<div class="why">' + (r && r.ai ? '🤖 AI read on the live price · ' + esc(r.u) + ' · grade ' + esc(r.g) + (c.k !== 'ok' ? ' · ⚠ MT5 data ' + ageTxt(c.age) + ' old' : '') : r ? 'Signal generated • ' + hms(r.t) + ' · ' + esc(ENGN[r.e] || r.e) + (r.g ? ' · grade ' + esc(r.g) : '') : esc(v.why || 'No clean setup right now – AXON-9 is waiting.')) + '</div>' +
       (m.pt ? '<div class="gpat"><span>📐 PATTERN · ' + esc(m.pt.tf) + '</span><b>' + esc(m.pt.n) + '</b><small>Quality ' + m.pt.q + '/100 · ' + esc(m.pt.st) + (num(m.pt.tg) > 0 ? ' · target ' + fmtP(m, num(m.pt.tg)) : '') + '</small><i style="width:' + m.pt.q + '%"></i></div>' : '') +
       (r ? '<div class="glv"><div><span>Entry (now)</span><b>' + fmtP(m, e) + '</b></div><div><span>Stop loss</span><b class="down">' + esc(r.sl) + '</b></div><div><span>Take profit 1</span><b class="up">' + esc(r.t1) + '</b></div><div><span>Take profit 2</span><b class="up">' + esc(r.t2) + '</b></div><div><span>Risk : reward</span><b>1 : ' + (btcManual && !btcTicketSide ? '—' : rr.toFixed(2)) + '</b></div><div><span>Strategy</span><b>' + esc(btcManual ? 'Manual' : ENGN[r.e] || r.e) + '</b></div></div>' +
         (function () { var mp = maxPosFor(m.n, sgLot); if (sgN > mp) sgN = mp; return ''; })() + '<div class="gsub">POSITIONS</div><div class="ocl gl"><button data-sgnstep="-1" aria-label="Fewer positions">−</button><b>' + sgN + '</b><button data-sgnstep="1" aria-label="More positions">+</button></div>' +
@@ -2118,16 +2097,13 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         '<div class="why" style="margin-top:10px;text-align:left"><b style="color:var(--text)">Reason:</b> ' + esc(r.u) + ' – ' + esc(r.w || '') + '</div>' +
         (reply && Date.now() - replyT < 90000 ? '<div class="alert ' + (/opened|Placed|confirmed|✅/.test(reply) && !/ 0 of /.test(reply) ? 'ok' : 'warn') + '" style="margin-top:12px;text-align:left"><b>AXON-9:</b> ' + esc(reply) + '</div>' : '') +
         (mkClosed(m) ? closedNote(m) : '') + (customIndex(m) ? '<div class="alert">Manual lot range: ' + minOf(m).toFixed(2) + '–' + capOf(m).toFixed(2) + '. ' + (+m.vmin > 0.08 ? 'Broker minimum exceeds preferred range; review risk before confirming.' : '') + '</div>' : +m.vmin > 0.02 ? '<div class="alert" style="margin:0 0 10px"><b>' + esc(m.n) + ': smallest lot here is ' + (+m.vmin).toFixed(2) + '</b> – pick ' + (+m.vmin).toFixed(2) + ' or ' + IDX_LOT.toFixed(2) + ' per position (each risks about ' + (+m.vmin / 0.02).toFixed(1) + '–' + (IDX_LOT / 0.02).toFixed(0) + '× a 0.02 position).</div>' : '') + '<div class="gact">' + (conn().k === 'ok' ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + 'Execute ' + esc(tdir) + '</button>' : '<button class="gex offl" disabled>⛔ MT5 OFFLINE</button>') + '<button class="grj" data-sgreject="' + esc(radKey(r)) + '">✕ Reject</button></div>'
-        :         '<div class="gsub">POSITIONS</div><div class="ocl gl"><button data-sgnstep="-1" aria-label="Fewer positions">−</button><b>' + sgN + '</b><button data-sgnstep="1" aria-label="More positions">+</button></div>' +
-        '<div class="gpos">' + [1, 5, 10, 15, 20, 25].map(function (n) { return '<button class="' + (n === sgN ? 'on' : '') + '" data-sgn="' + n + '">' + n + '</button>'; }).join('') + '</div>' +
-        '<div class="gsub">LOT PER POSITION</div><div class="ocl gl"><button data-sglot="-1">−</button><b>' + sgLot.toFixed(2) + '</b><button data-sglot="1">+</button></div>' +
- (/^BTC/i.test(m.n) && c.k === 'ok' && !mkClosed(m) && !m.off && !(Number((m.pa || {}).tickAge) > 60) && num(m.bid || m.px) > 0 && num(m.ask || m.px) > 0 && minOf(m) <= 0.02 ? '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on BTC</div>' : '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on ' + esc(m.n) + '</div>')) + '</div>';
+        : (/^BTC/i.test(m.n) && c.k === 'ok' && !mkClosed(m) && !m.off && !(Number((m.pa || {}).tickAge) > 60) && num(m.bid || m.px) > 0 && num(m.ask || m.px) > 0 && minOf(m) <= 0.02 ? '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on BTC</div>' : '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on ' + esc(m.n) + '</div>')) + '</div>';
     var hist = (S.rad || []).filter(function (x) { return x.m === m.n; }).slice(0, 8);
     var center2 = '<div class="gpan"><b class="gt">Signal history · ' + esc(m.n) + '</b>' + (hist.length ? hist.map(function (x) { return '<div class="lrow"><small class="mono">' + hm(x.t) + '</small><span class="tag ' + (x.s === 'BUY' ? 'buy' : x.s === 'SELL' ? 'sell' : '') + '">' + esc(x.s) + '</span><small class="grow">' + esc(ENGN[x.e] || x.e) + ' – ' + esc(x.u) + '</small><span class="rst2 ' + (STC[x.st] || '') + '">' + esc(rejected[radKey(x)] ? 'Rejected' : STL[x.st] || x.st) + '</span></div>'; }).join('') : '<div class="why" style="padding:12px 0">No signals on ' + esc(m.n) + ' yet today.</div>') + '</div>';
     var right = '<div class="gpan"><div class="row"><b class="gt">AI Trade Signal</b><small class="gh">● ' + (r ? (r.ai ? 'Live price' : 'Signal found ' + (ago(r.t) === 'now' ? 'just now' : ago(r.t) + ' ago')) : 'Scanning') + '</small></div>' +
-      '<div class="gsig ' + (displayDir === 'BUY' ? 'b' : displayDir === 'SELL' ? 's' : 'w') + '"><small>' + 'SIGNAL' + '</small><b>' + esc(displayDir) + '</b></div>' +
-      (c.k !== 'ok' ? '<div class="alert warn">MT5 OFFLINE – no trading</div>' : r ? (conn().k === 'ok' ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + 'Execute ' + esc(tdir) + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' NOW</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>') : '') +
-      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (displayConf===null?'Unavailable':displayConf+'%') + '</b></div><div class="gbar"><i style="width:' + (displayConf||0) + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">' + (c.k==='ok'?'Directional agreement, not a win chance.':'Last available analysis · MT5 offline; no trading.') + '</small></div>' +
+      '<div class="gsig ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><small>' + 'SIGNAL' + '</small><b>' + esc(dir) + '</b></div>' +
+      (r ? (conn().k === 'ok' ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + 'Execute ' + esc(tdir) + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' NOW</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>') : '') +
+      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (cfx + '%') + '</b></div><div class="gbar"><i style="width:' + cfx + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">How many checks agree right now – not a win chance. Changes every candle.</small></div>' +
       '</div>';
     var out = '<div class="g3"><div class="gcol">' + left + '</div><div class="gcol">' + center + '</div><div class="gcol">' + right + '</div></div>';   // v14.0: clean - no trends box, history or indicator tiles
     return out;
@@ -2513,7 +2489,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 
   //--- v14.0 money icons
   function coin(n, sz) {
-    var k = /^(ETH|SOL|XRP|BNB|LTC|LINK)$/.test(n) ? ['c-btc', MICO[n]] : n === 'SILVER' ? ['c-idx', 'Ag'] : n === 'WTI' ? ['c-idx', 'Oil'] : n === 'UK100' ? ['c-idx', 'UK'] : n === 'FR40' ? ['c-idx', 'FR'] : n === 'GOLD' ? ['c-gold', 'Au'] : n === 'BTC' ? ['c-btc', '₿'] : n === 'USDJPY' ? ['c-usd', '$'] : n === 'GBPJPY' ? ['c-gbp', '£'] : n === 'EURJPY' ? ['c-eur', '€'] : /US30|NAS|GER|US500|JP225/.test(n) ? ['c-idx', n === 'US30' ? '30' : n === 'GER40' ? '40' : n === 'US500' ? '500' : n === 'JP225' ? '225' : '100'] : ['c-usd', '$'];
+    var k = n === 'GOLD' ? ['c-gold', 'Au'] : n === 'BTC' ? ['c-btc', '₿'] : n === 'USDJPY' ? ['c-usd', '$'] : n === 'GBPJPY' ? ['c-gbp', '£'] : n === 'EURJPY' ? ['c-eur', '€'] : /US30|NAS|GER|US500|JP225/.test(n) ? ['c-idx', n === 'US30' ? '30' : n === 'GER40' ? '40' : n === 'US500' ? '500' : n === 'JP225' ? '225' : '100'] : ['c-usd', '$'];
     return '<span class="coin ' + k[0] + (sz ? ' ' + sz : '') + '" aria-hidden="true">' + k[1] + '</span>';
   }
   //--- v14.0 SCANNER: every market scanned live, ranked, with entry / stop / target and one tap to trade
@@ -2662,7 +2638,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 
   //--- v14.3 market open / closed + "set SL/TP on all positions"
   function mkClosed(m) { return !!m && /market closed|no fresh prices/i.test((m.why || '') + ' ' + (m.aw || '') + ' ' + (m.aiw || '')); }
-  function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (m.n === 'BTC' ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' Crypto trading depends on broker hours.</div>'; }
+  function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (m.n === 'BTC' ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' Only BTC trades on weekends.</div>'; }
   function modAllBox() {
     var tr = S.trades || [], g = {};
     tr.forEach(function (t) { g[t.sym] = (g[t.sym] || 0) + 1; });
@@ -2676,7 +2652,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
 
   //--- v14.6 AXON-9's OWN BRAIN (free, no key): answers from live MT5 data + chart reader + news, and reads chart pictures itself
-  var MKRX = [['ETH', /eth|ethereum/i], ['SOL', /\bsol\b|solana/i], ['XRP', /xrp|ripple/i], ['BNB', /bnb/i], ['LTC', /ltc|litecoin/i], ['LINK', /\blink\b|chainlink/i], ['SILVER', /silver|xag/i], ['UK100', /uk100|ftse/i], ['FR40', /fr40|cac40/i], ['WTI', /wti|usoil|crude oil/i], ['GOLD', /gold|xau/i], ['BTC', /btc|bitcoin|crypto/i], ['NAS100', /nas|nasdaq|ustec|tech/i], ['US30', /us ?30|dow/i], ['GER40', /ger|dax|de ?30|de ?40|germany/i], ['US500', /us ?500|s&p|spx|sp ?500/i], ['JP225', /jp ?225|nikkei|japan ?225/i],
+  var MKRX = [['GOLD', /gold|xau/i], ['BTC', /btc|bitcoin|crypto/i], ['NAS100', /nas|nasdaq|ustec|tech/i], ['US30', /us ?30|dow/i], ['GER40', /ger|dax|de ?30|de ?40|germany/i], ['US500', /us ?500|s&p|spx|sp ?500/i], ['JP225', /jp ?225|nikkei|japan ?225/i],
     ['USDJPY', /usd ?jpy|dollar.?yen|usdjpy/i], ['GBPJPY', /gbp ?jpy|pound.?yen|gbpjpy/i], ['EURJPY', /eur ?jpy|euro.?yen|eurjpy/i]];
   function mkOfText(q) { for (var i = 0; i < MKRX.length; i++) if (MKRX[i][1].test(q || '')) return MKRX[i][0]; return ''; }
   function mkObj(n) { return (S && S.markets || []).filter(function (x) { return x.n === n; })[0]; }
@@ -3075,7 +3051,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (b.dataset.sigsel) { selSig = b.dataset.sigsel; var rr0 = (S.rad || []).filter(function (x) { return radKey(x) === selSig; })[0]; var mm0 = rr0 && (S.markets || []).filter(function (x) { return x.n === rr0.m; })[0]; sgLot = 0.01; render(true); setTimeout(function () { var t = $('tkt'); if (t && window.innerWidth < 1100) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
     if (b.dataset.sigcancel) { selSig = null; render(true); return; }
     if (b.dataset.sgn) { sgN = Number(b.dataset.sgn); render(true); return; }
-    if (b.dataset.sglot) { var mq = (S.markets || []).filter(function (x) { return x.n === sgM; })[0]; sgLot = Math.min(capOf(mq), Math.max(minOf(mq), Math.round((sgLot + Number(b.dataset.sglot)*0.01)*100)/100)); render(true); return; }
+    if (b.dataset.sglot) { var mq = (S.markets || []).filter(function (x) { return x.n === sgM; })[0]; sgLot = Math.min(capOf(mq), Math.max(minOf(mq), lotStep0(sgLot, Number(b.dataset.sglot)))); render(true); return; }
     if (b.dataset.copt) { copt[b.dataset.copt] = copt[b.dataset.copt] ? 0 : 1; store.set('axcopt', JSON.stringify(copt)); lastHtml = ''; render(true); return; }
     if (b.dataset.oneclick) { oneClick = !oneClick; toast(oneClick ? '1-Click ON – BUY / SELL trade instantly' : '1-Click OFF – every trade asks first'); render(true); return; }
     if (b.dataset.lotset) { lotSel = Number(b.dataset.lotset); render(true); return; }
@@ -3127,7 +3103,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     }
     if (b.dataset.sigconfirm) {
       var R0 = S.rad || [], r0 = (tab === 'signals' && curSig) ? curSig : ((selSig ? R0.filter(function (x) { return radKey(x) === selSig; })[0] : null) || R0.filter(tradeable)[0]);
-      if (conn().k !== 'ok' || !r0 || !tradeable(r0)) { toast('Pick a signal with entry levels first'); return; }
+      if (!r0 || !tradeable(r0)) { toast('Pick a signal with entry levels first'); return; }
       if (!confirm(b.dataset.confirm)) return;
       var cl = function (v) { return String(v || '').replace(/[ ,]/g, ''); };
       send('/ptrade ' + r0.m + ' ' + r0.s.toLowerCase() + ' ' + sgLot.toFixed(2) + ' ' + sgN + ' ' + cl(r0.sl) + ' ' + cl(r0.t1) + ' ' + cl(r0.t2), 'Placing ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + r0.m + '…');
