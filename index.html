@@ -960,7 +960,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   if (U && p.k) addAcct({ k: p.k, db: (p.db || HOME_DB).replace(/\/$/, ''), name: '' });
   if (U && !accts().some(function (y) { return y.k === KEY; })) pick(accts()[0]);
   if (!U) { KEY = ''; DB = ''; }
-  var HARD_LOT = 0.02, IDX_LOT = 0.06;   // v15.2: NAS100 / US30 / GER40 (broker minimum above 0.02): your orders 0.05 - 0.06
+  var HARD_LOT = 0.02, IDX_LOT = 0.08;   // v15.2: NAS100 / US30 / GER40 (broker minimum above 0.02): your orders 0.05 - 0.08
   function customIndex(m) { return !!m && /^(JP225|US500)$/i.test(m.n); }
   function capOf(m) { if (m && /^ETH(?:USD)?m?$/i.test(m.n)) return 0.08; if (customIndex(m)) return Math.max(0.08, +m.vmin || 0); return m && +m.vmin > HARD_LOT ? IDX_LOT : HARD_LOT; }
   function minOf(m) { if (customIndex(m)) return Math.max(0.06, +m.vmin || 0); return m && +m.vmin > 0 ? Math.max(0.01, +m.vmin) : 0.01; }
