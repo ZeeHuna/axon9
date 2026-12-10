@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="icon192.png">
+<title>Vortex AI</title>
+<style>
+:root{--bg:#0b0c10;--card:#17191f;--line:#272a33;--fg:#f2f3f7;--mute:#8e93a3;--blue:#2636e8;--buy:#33c46a;--sell:#f0525c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#app{max-width:460px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 100px;display:grid;gap:12px}
+header{display:flex;justify-content:center;align-items:center;gap:10px}header img{height:34px;position:absolute;left:14px}
+.tag{padding:3px 12px;border-radius:9px;background:#33260f;color:#f0a93c;font-size:13px}.tag.real{background:#10301d;color:var(--buy)}
+button,input{font:inherit;color:inherit}button{white-space:nowrap}button{cursor:pointer;border:0;border-radius:12px;background:var(--line);padding:11px 14px}
+input{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.card{background:var(--card);border-radius:18px;padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mk{width:100%;background:none;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 0;border-radius:0}.mk+.mk{border-top:1px solid var(--line)}
+.ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.sig{display:inline-block;font-size:12px;padding:2px 8px;border-radius:7px;margin-top:3px}.sig.BUY{background:#11331f;color:var(--buy)}.sig.SELL{background:#391519;color:var(--sell)}
+.up{color:var(--buy)}.dn{color:var(--sell)}.m{color:var(--mute);font-size:13px}.r{text-align:right;margin-left:auto}
+.seg{display:flex;gap:6px}.seg button{padding:6px 14px;background:none;color:var(--mute)}.seg button.on{background:var(--fg);color:#000}
+canvas{width:100%;height:250px;display:block}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid label{display:grid;gap:4px;color:var(--mute);font-size:13px;min-width:0}.grid input{color:var(--fg)}
+.step{display:flex;gap:6px}.step button{padding:8px 14px}.step input{text-align:center}
+.go{font-weight:700;padding:15px;color:#fff}.go.BUY{background:#1f9e50}.go.SELL{background:#d63a45}button:disabled{opacity:.45}
+nav{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-width:432px;margin:auto;display:flex;background:#1d2028;border-radius:40px;padding:6px}
+nav button{flex:1;background:none;color:var(--mute);border-radius:30px}nav button.on{background:var(--blue);color:#fff}
+#note{position:fixed;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 8px);max-width:432px;margin:auto;background:#fff;color:#000;border-radius:12px;padding:12px;z-index:5}
+#ask{position:fixed;inset:0;background:#000b;display:grid;align-items:end;z-index:4;padding:14px}#ask .card{max-width:432px;width:100%;margin:auto auto 0;display:grid;gap:10px}
+.toplogo{width:70%;display:block;margin:auto}
+</style></head><body>
+<div id="app">
+<header><img src="icon192.png" alt="Vortex AI"><span class="tag" id="acc">Demo</span><b id="bal">–</b></header>
+<div class="m" id="status" role="status" style="text-align:center"></div>
+
+<section id="p-markets"><div class="card" id="list"></div></section>
+
+<section id="p-trade" hidden style="display:grid;gap:12px">
+ <div class="row"><div><b id="tName">Gold</b><div class="m" id="tPrice"></div></div><div class="seg" id="syms"><button data-k="GOLD" class="on">Gold</button><button data-k="BTC">BTC</button></div></div>
+ <div class="seg" id="tfs"><button data-tf="m15">15m</button><button data-tf="h1" class="on">1h</button><button data-tf="h4">4h</button></div>
+ <canvas id="cv" aria-label="Candle chart"></canvas>
+ <div class="card"><div class="row"><b>AI trading idea</b><span class="sig" id="iSide"></span></div>
+  <div class="row" style="margin-top:8px"><span>AI Confidence</span><b id="iConf"></b></div><div class="bar"><i id="iBar"></i></div>
+  <div class="m" id="iText"></div></div>
+ <div class="card" style="display:grid;gap:10px">
+  <div class="grid">
+   <label>Lot size<div class="seg" id="lots"><button data-l="0.01" class="on">0.01</button><button data-l="0.02">0.02</button></div></label>
+   <label for="n">Positions<span class="step"><button id="nm" aria-label="Fewer">−</button><input id="n" value="1" inputmode="numeric"><button id="np" aria-label="More">+</button></span></label>
+   <label>Stop loss<input id="sl" inputmode="decimal"></label>
+   <label>Take profit<input id="tp" inputmode="decimal"></label>
+  </div>
+  <div class="row"><span class="m">SL and TP follow the AI idea until you type your own.</span><button id="reset">Use AI</button></div>
+  <div class="grid"><button class="go SELL" data-side="SELL">Sell</button><button class="go BUY" data-side="BUY">Buy</button></div>
+ </div>
+</section>
+
+<section id="p-open" hidden><div class="card" id="pos"></div></section>
+
+<section id="p-me" hidden style="display:grid;gap:12px">
+ <img class="toplogo" src="logo.png" alt="Vortex AI intelligent trading system">
+ <div class="card row"><div><b>Auto trading</b><div class="m">The bot trades by itself</div></div><button id="auto">–</button></div>
+ <a class="card row" style="color:inherit;text-decoration:none" href="https://claude.ai/artifact/BKAbh1Y3zfBxAE9NUwxxzP" target="_blank" rel="noopener"><span><b>Scan a chart photo</b><span class="m" style="display:block">Opens Vortex AI Scan</span></span><span>›</span></a>
+ <div class="card" style="display:grid;gap:8px"><b>Connect to MT5</b><span class="m">Type the app key shown on your MT5 chart.</span><input id="key" autocomplete="off" autocapitalize="off" placeholder="vx…"><button id="save">Connect</button></div>
+</section>
+</div>
+<nav><button data-p="markets" class="on">Markets</button><button data-p="trade">Trade</button><button data-p="open">Positions</button><button data-p="me">Auto</button></nav>
+<div id="ask" hidden><div class="card"><b id="askText"></b><div class="grid"><button id="no">Cancel</button><button class="go" id="yes">Confirm</button></div></div></div>
+<div id="note" role="alert" hidden></div>
+<script>
+const DB='https://axon9-7309e-default-rtdb.europe-west1.firebasedatabase.app/axon/';
+const $=id=>document.getElementById(id), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ls={get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEMO=location.hash==='#sample';
+let KEY=ls.get('vxkey'),S=null,B={},sym='GOLD',tf='h1',lot=0.01,own=false,pending=null,sentId='',noteT=0;
+$('key').value=KEY;
+const NAMES={GOLD:['Gold','#c99a2e','Au'],BTC:['Bitcoin','#ef8e19','₿']};
+const mk=k=>S&&S.markets.find(m=>m.k===k);
+const f=(v,d)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function note(t){$('note').textContent=t;$('note').hidden=false;clearTimeout(noteT);noteT=setTimeout(()=>$('note').hidden=true,6000)}
+const online=()=>S&&(DEMO||Date.now()/1000-S.t<20);
+
+function render(){
+ $('status').textContent=DEMO?'SAMPLE DATA – not real prices':!KEY?'Not connected. Open the Auto tab and enter your app key.':!online()?'MT5 is offline. Check the PC, the bot and the key.':(S.block?'Auto blocked: '+S.block:'');
+ $('list').replaceChildren(...['GOLD','BTC'].map(k=>{const m=mk(k),[n,c,g]=NAMES[k];const b=el('button','mk');
+  const i=el('span','ic',g);i.style.background=c;const a=el('div');a.append(el('b','',n),el('br'));
+  a.append(m?el('span','sig '+m.side,(m.side==='BUY'?'Buy':'Sell')+' signal · '+m.conf+'%'):el('span','m','Waiting for MT5'));
+  const r=el('div','r');if(m){r.append(el('b','',f(m.bid,m.dig)),el('div',m.chg>=0?'up':'dn',(m.chg>=0?'↑ ':'↓ ')+Math.abs(m.chg).toFixed(2)+'%'))}
+  b.append(i,a,r);b.onclick=()=>{setSym(k);page('trade')};return b}));
+ if(S){$('acc').textContent=S.demo?'Demo':'Real';$('acc').className='tag'+(S.demo?'':' real');$('bal').textContent=S.cur+' '+f(S.bal,2);
+  $('auto').textContent=S.auto?'ON':'OFF';$('auto').style.background=S.auto?'var(--blue)':'var(--sell)'}
+ const m=mk(sym);$('tName').textContent=NAMES[sym][0];
+ if(m){$('tPrice').textContent=f(m.bid,m.dig);$('iSide').textContent=m.side;$('iSide').className='sig '+m.side;$('iConf').textContent=m.conf+'%';$('iBar').style.width=m.conf+'%';
+  $('iText').textContent=(m.setup?m.setup+' entry now. ':'No entry candle yet, this is the trend side. ')+'SL '+f(m.sl,m.dig)+' · TP '+f(m.tp,m.dig);
+  if(!own){$('sl').value=m.sl.toFixed(m.dig);$('tp').value=m.tp.toFixed(m.dig)}}
+ else{$('tPrice').textContent='';$('iSide').textContent='';$('iConf').textContent='–';$('iBar').style.width='0';$('iText').textContent='Waiting for MT5'}
+ document.querySelectorAll('[data-side]').forEach(b=>b.disabled=!online()||!m||!!sentId);$('auto').disabled=!online()||!!sentId;
+ const list=(S&&S.pos)||[];$('pos').replaceChildren(...(list.length?list.map(p=>{const d=el('div','row');d.style.padding='9px 0';
+  const a=el('div');a.append(el('b','',p.s+' '),el('span','sig '+p.side,p.side+' '+p.lot),el('div','m','at '+p.open+' · SL '+(p.sl||'–')+' · TP '+(p.tp||'–')));
+  const r=el('b','r '+(p.pl>=0?'up':'dn'),f(p.pl,2));const x=el('button','','Close');x.onclick=()=>confirmDo('Close '+p.side+' '+p.s+' '+p.lot+'?',['CLOSE',p.t]);d.append(a,r,x);return d}):[el('div','m','No open positions.')]));
+ chart();
+}
+function chart(){
+ const c=$('cv'),w=c.clientWidth,h=c.clientHeight;if(!w)return;const r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);g.font='11px system-ui';
+ const bars=(B[sym]||{})[tf]||[],m=mk(sym);if(!bars.length){g.fillStyle='#8e93a3';g.fillText('Chart loads when MT5 is connected',10,20);return}
+ let lo=Math.min(...bars.map(b=>b[2])),hi=Math.max(...bars.map(b=>b[1]));const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+ const W=w-62,y=v=>h-(v-lo)/(hi-lo)*h,s=W/bars.length;
+ g.strokeStyle='#272a33';g.fillStyle='#8e93a3';for(let i=1;i<5;i++){const v=lo+(hi-lo)*i/5;g.beginPath();g.moveTo(0,y(v));g.lineTo(W,y(v));g.stroke();g.fillText(f(v,m?m.dig:2),W+4,y(v)+4)}
+ bars.forEach(([o,H,L,C],i)=>{const x=i*s+s/2;g.strokeStyle=g.fillStyle=C>=o?'#33c46a':'#f0525c';g.beginPath();g.moveTo(x,y(H));g.lineTo(x,y(L));g.stroke();g.fillRect(x-s*.35,y(Math.max(o,C)),s*.7,Math.max(1,Math.abs(y(o)-y(C))))});
+ for(const [id,col] of [['sl','#f0525c'],['tp','#33c46a']]){const v=+$(id).value;if(v>lo&&v<hi){g.strokeStyle=col;g.setLineDash([5,4]);g.beginPath();g.moveTo(0,y(v));g.lineTo(W,y(v));g.stroke();g.setLineDash([]);g.fillStyle=col;g.fillText(id.toUpperCase(),4,y(v)-4)}}
+}
+function page(p){for(const x of ['markets','trade','open','me'])$('p-'+x).hidden=x!==p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));chart();scrollTo(0,0)}
+function setSym(k){sym=k;own=false;document.querySelectorAll('#syms button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));render()}
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();[...$(id).children].forEach(x=>x.classList.toggle('on',x===b));fn(b)};
+seg('syms',b=>setSym(b.dataset.k));seg('tfs',b=>{tf=b.dataset.tf;chart()});seg('lots',b=>lot=+b.dataset.l);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.p));
+const count=()=>Math.max(1,Math.min(25,parseInt($('n').value)||1));
+$('nm').onclick=e=>{e.preventDefault();$('n').value=Math.max(1,count()-1)};$('np').onclick=e=>{e.preventDefault();$('n').value=Math.min(25,count()+1)};
+$('sl').oninput=$('tp').oninput=()=>{own=true;chart()};$('reset').onclick=()=>{own=false;render()};
+
+function confirmDo(text,cmd){pending=cmd;$('askText').textContent=text;$('yes').className='go '+(cmd[2]||'');$('yes').style.background=cmd[2]?'':'var(--blue)';$('ask').hidden=false}
+$('no').onclick=()=>$('ask').hidden=true;
+$('yes').onclick=()=>{$('ask').hidden=true;send(pending)};
+document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{const side=b.dataset.side,m=mk(sym);if(!m)return;
+ let sl=+$('sl').value||0,tp=+$('tp').value||0;
+ /* AI levels belong to the AI side: mirror them if you trade the other way */
+ if(!own&&side!==m.side){sl=+(2*m.bid-m.sl).toFixed(m.dig);tp=+(2*m.bid-m.tp).toFixed(m.dig)}
+ const n=count();$('n').value=n;
+ confirmDo(side+' '+n+' × '+lot+' '+NAMES[sym][0]+' · SL '+(sl||'none')+' · TP '+(tp||'none'),['OPEN',sym,side,lot,n,sl,tp])});
+$('auto').onclick=()=>confirmDo(S.auto?'Switch Auto OFF?':'Switch Auto ON?',['AUTO',S.auto?0:1]);
+$('save').onclick=()=>{KEY=$('key').value.trim().replace(/[^A-Za-z0-9]/g,'');ls.set('vxkey',KEY);$('key').value=KEY;S=null;B={};render();poll();bars()};
+
+async function send(cmd){
+ if(DEMO){note('Sample mode: no order was sent');return}
+ const id=Math.random().toString(36).slice(2,10);sentId=id;render();
+ try{const r=await fetch(DB+KEY+'/cmd.json',{method:'PUT',body:JSON.stringify([id,Math.floor(Date.now()/1000),...cmd].join('|'))});if(!r.ok)throw 0;note('Sent. Waiting for MT5…')}
+ catch(e){sentId='';note('Not sent. Check your internet.');render();return}
+ setTimeout(()=>{if(sentId===id){sentId='';note('No answer from MT5. Check the PC, then Positions before trying again.');render()}},20000);
+}
+const get=async p=>(await fetch(DB+KEY+'/'+p+'.json',{cache:'no-store'})).json();
+let busy=false;
+async function poll(){if(DEMO||!KEY||busy)return;busy=true;try{const d=await get('state');if(d&&d.markets){S=d;if(sentId&&d.ack===sentId){sentId='';note(d.msg)}}}catch(e){}busy=false;render()}
+async function bars(){if(DEMO||!KEY)return;try{const d=await get('bars');if(d){B=d;chart()}}catch(e){}}
+
+if(DEMO){const mkb=(p,a)=>{let c=p;return Array.from({length:60},(_,i)=>{const o=c;c=o+(Math.sin(i/4)+Math.sin(i*1.7))*a;return[o,Math.max(o,c)+a*.6,Math.min(o,c)-a*.6,c]})};
+ B={GOLD:{m15:mkb(4200,2),h1:mkb(4200,5),h4:mkb(4200,9)},BTC:{m15:mkb(91000,60),h1:mkb(91000,150),h4:mkb(91000,300)}};
+ const g=B.GOLD.h1[59][3],b=B.BTC.h1[59][3];
+ S={t:0,demo:true,cur:'ZAR',bal:160000,auto:true,block:'',markets:[{k:'GOLD',bid:g,chg:.52,side:'SELL',conf:75,setup:'BREAKOUT',sl:g+14,tp:g-23,dig:2},{k:'BTC',bid:b,chg:2.63,side:'BUY',conf:60,setup:'',sl:b-420,tp:b+700,dig:2}],
+ pos:[{t:1,s:'XAUUSD',side:'SELL',lot:0.01,open:g+3,sl:g+14,tp:g-23,pl:54.2}]}}
+addEventListener('resize',chart);setInterval(poll,2000);setInterval(bars,10000);render();poll();bars();
+</script></body></html>
