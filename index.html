@@ -1928,7 +1928,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function autoLv(m, buy) { var px = num(buy ? m.ask || m.px : m.bid || m.px), d = num(m.slDist); if (!isFinite(px) || !(d > 0)) return null; return { sl: fmtP(m, px - (buy ? 1 : -1) * d).replace(/\s/g, ''), tp: fmtP(m, px + (buy ? 1 : -1) * 2 * d).replace(/\s/g, '') }; }
   var mQ = '', oneClick = false, sigCat = 'ALL', sgM = '', tTab = 'pos', tVol = '0.01', tTP = '', tSL = '', modTk = '', modSL = '', modTP = '', pRange = 'daily', pRep = 'daily', PF = null, PFt = 0;
   var rejected = (function () { try { return JSON.parse(store.get('axrej') || '{}'); } catch (e) { return {}; } })();
-  function catOf(m) { var n = String(m.n).toUpperCase(); return /BTC|ETH|SOL|XRP/.test(n) ? 'CRYPTO' : /GOLD|XAU|XAG|SILVER/.test(n) ? 'METALS' : /NAS|US30|GER|SPX|US500|DAX|JP225|NIKKEI/.test(n) ? 'INDICES' : 'FOREX'; }
+  function catOf(m) { var n = String(m.n).toUpperCase(); return /BTC|ETH|SOL|XRP|BNB|LTC/.test(n) ? 'CRYPTO' : /GOLD|XAU|XAG|SILVER/.test(n) ? 'METALS' : /NAS|US30|GER|SPX|US500|DAX|JP225|NIKKEI/.test(n) ? 'INDICES' : 'FOREX'; }
   function trd(d) { return d > 0 ? '<b class="up">▲</b>' : d < 0 ? '<b class="down">▼</b>' : '<b class="why">–</b>'; }
   function mOf(sym) { return (S.markets || []).filter(function (x) { return x.sym && String(sym).indexOf(String(x.sym).replace(/m$/, '')) === 0; })[0]; }
   function sumSwap() { var w = 0; (S.trades || []).forEach(function (t) { w += Number(t.sw || 0); }); return w; }
