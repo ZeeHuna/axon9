@@ -1103,7 +1103,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
           if (shownMsg !== null && d.msg && d.msg !== shownMsg && Date.now() - lastSent < 90000 && !/^AXON-9 (SCALP|HOLD)/.test(d.msg)) { reply = d.msg; replyT = Date.now(); tradeWait = 0; }   // v3.4.5: the bot's answer shows here, not on Telegram
           shownMsg = d.msg || '';
           if (!d.tgmute && store.get('axtg345') !== '1') { store.set('axtg345', '1'); send('/tgoff', 'Signals & trades now come to this app (Telegram only for emergencies)'); }
-          var RMV = /^(ETH|GER40|DE30|DE40|USDJPY|GBPJPY|EURJPY)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
+          var RMV = /^(ETH|USDJPY|GBPJPY|EURJPY)/i;   // v16.5: GER40, NAS100, US30 removed (Zola) - JP225 + US500 in
           if (d.watch) d.watch = d.watch.filter(function (w) { return !RMV.test(w.s); });
           if (d.markets) d.markets = d.markets.filter(function (m) { return !RMV.test(m.n) && !RMV.test(m.sym || ''); });
           if (d.rad) d.rad = d.rad.filter(function (r) { return !RMV.test(r.m); });
@@ -1928,7 +1928,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function autoLv(m, buy) { var px = num(buy ? m.ask || m.px : m.bid || m.px), d = num(m.slDist); if (!isFinite(px) || !(d > 0)) return null; return { sl: fmtP(m, px - (buy ? 1 : -1) * d).replace(/\s/g, ''), tp: fmtP(m, px + (buy ? 1 : -1) * 2 * d).replace(/\s/g, '') }; }
   var mQ = '', oneClick = false, sigCat = 'ALL', sgM = '', tTab = 'pos', tVol = '0.01', tTP = '', tSL = '', modTk = '', modSL = '', modTP = '', pRange = 'daily', pRep = 'daily', PF = null, PFt = 0;
   var rejected = (function () { try { return JSON.parse(store.get('axrej') || '{}'); } catch (e) { return {}; } })();
-  function catOf(m) { var n = String(m.n).toUpperCase(); return /BTC|ETH|SOL|XRP|BNB|LTC/.test(n) ? 'CRYPTO' : /GOLD|XAU|XAG|SILVER/.test(n) ? 'METALS' : /NAS|US30|GER|SPX|US500|DAX|JP225|NIKKEI/.test(n) ? 'INDICES' : 'FOREX'; }
+  function catOf(m) { var n = String(m.n).toUpperCase(); return /BTC|ETH|SOL|XRP|BNB|LTC|DOGE|DOG|ADA|AVAX|AVA|LINK|LNK/.test(n) ? 'CRYPTO' : /GOLD|XAU|XAG|SILVER/.test(n) ? 'METALS' : /NAS|US30|GER|SPX|US500|DAX|JP225|NIKKEI/.test(n) ? 'INDICES' : 'FOREX'; }
   function trd(d) { return d > 0 ? '<b class="up">▲</b>' : d < 0 ? '<b class="down">▼</b>' : '<b class="why">–</b>'; }
   function mOf(sym) { return (S.markets || []).filter(function (x) { return x.sym && String(sym).indexOf(String(x.sym).replace(/m$/, '')) === 0; })[0]; }
   function sumSwap() { var w = 0; (S.trades || []).forEach(function (t) { w += Number(t.sw || 0); }); return w; }
@@ -2033,13 +2033,17 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (c.k !== 'ok') r = null;   // v10.3.2: no BUY/SELL from old data
     loadBarsX(m.n); curSig = r; if (r && !r.ai) selSig = radKey(r); else selSig = '';
     var dir = c.k !== 'ok' ? 'OFFLINE' : m.aim && !rm ? ((m.aim === 'SCALP' || m.aim === 'HOLD') && m.aid ? (m.aid > 0 ? 'BUY' : 'SELL') : m.aim) : r ? r.s : /BUY|SELL/.test(v.v) ? v.v : 'WAIT', conf = m.aim ? (m.aim === 'CHOP' ? 0 : m.aic || 0) : r ? (r.c || 60) : (v.sig ? v.sig.sc : 0);
+    var aiSide = (c.k === 'ok' && !mkClosed(m) && (m.aid === 1 || m.aid === -1)) ? (m.aid > 0 ? 'BUY' : 'SELL') : '';   // v16.6: ONE direction - the bot's AI read (aid/aic) drives circle, panel and button
+    if (aiSide && r && r.s !== aiSide) { r = null; curSig = null; selSig = ''; }
+    if (aiSide) { dir = aiSide; tdir = aiSide; }
     var htf = (function () { var pa = m.pa || {}; return { h4: tfv(pa.h4 != null ? pa.h4 : m.h4), h1: tfv(pa.h1 != null ? pa.h1 : m.h1) }; })();   // v15.0: never against the bigger trend
-    if ((dir === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (dir === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0)) || (r && r.s === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (r && r.s === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0))) { dir = 'WAIT'; r = null; curSig = null; selSig = ''; }
+    if (!aiSide && (dir === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (dir === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0)) || (r && r.s === 'BUY' && (htf.h4 <= 0 || htf.h1 <= 0)) || (r && r.s === 'SELL' && (htf.h4 >= 0 || htf.h1 >= 0))) { dir = 'WAIT'; r = null; curSig = null; selSig = ''; }
     var tdir = r ? r.s : dir;
-    var cfx = conf || (r && r.c ? r.c : 0);   // v11.3: confidence always shown, even in RANGE / NEWS
-    if ((dir === 'BUY' || dir === 'SELL') && cfx > 0 && cfx < 60) dir = 'WEAK';
+    if (aiSide) tdir = aiSide;
+    var cfx = (aiSide && m.aic) ? m.aic : conf || (r && r.c ? r.c : 0);   // v11.3: confidence always shown, even in RANGE / NEWS
+    if (!aiSide && (dir === 'BUY' || dir === 'SELL') && cfx > 0 && cfx < 60) dir = 'WEAK';
     if (c.k === 'ok' && !mkClosed(m) && !(r && (dir === 'BUY' || dir === 'SELL'))) {   // v16.3: no WAIT - always a trade WITH the bigger trend (4H, then 1H, then D1)
-      var pa0 = m.pa || {}, td = htf.h4 || htf.h1 || tfv(pa0.d1 != null ? pa0.d1 : m.d1), atr0 = num(m.atr) || num(m.px || m.bid) * 0.003;
+      var pa0 = m.pa || {}, td = (aiSide ? m.aid : 0) || htf.h4 || htf.h1 || tfv(pa0.d1 != null ? pa0.d1 : m.d1), atr0 = num(m.atr) || num(m.px || m.bid) * 0.003;
       if (td && atr0 > 0) {
         var pr0 = num(td > 0 ? m.ask || m.px : m.bid || m.px), ds0 = 1.5 * atr0;
         r = { m: m.n, s: td > 0 ? 'BUY' : 'SELL', e: 'AI', u: 'With the ' + (htf.h4 ? '4H' : htf.h1 ? '1H' : 'daily') + ' trend', w: 'Trend-based estimate; not a confirmed AI setup.', st: 'TREND', g: 'B', c: Math.max(cfx || 0, 55), t: Date.now() / 1000,
@@ -2048,7 +2052,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       }
     }
     var btcManual = false;
-    var btcPreview = /^BTC/i.test(m.n) && !(r && /^(BUY|SELL)$/.test(dir));
+    var btcPreview = /^BTC/i.test(m.n) && !aiSide && !(r && /^(BUY|SELL)$/.test(dir));
     if (btcPreview) {
       var liveBTC = c.k==='ok' && !mkClosed(m) && !m.off && !(Number((m.pa||{}).tickAge)>60);
       var side = btcTicketSide || ((htf.h4 || htf.h1) > 0 ? 'BUY' : (htf.h4 || htf.h1) < 0 ? 'SELL' : ''), p = side ? num(side==='BUY'?m.ask||m.px:m.bid||m.px) : num(m.px||m.bid), d=num(m.slDist), sign=side==='SELL'?-1:1;
@@ -2074,8 +2078,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       var sum = votes.reduce(function(a,b){return a+b;},0);
       if (votes.length >= 2 && sum !== 0) bias = {side:sum>0?'BUY':'SELL', confidence:Math.round(100*votes.filter(function(x){return x===(sum>0?1:-1);}).length/votes.length)};
     }
-    var displayDir = /^(BUY|SELL)$/.test(dir) && !btcManual && cfx>0 ? dir : bias ? bias.side : 'NO DATA';
-    var displayConf = /^(BUY|SELL)$/.test(dir) && !btcManual && cfx>0 ? cfx : bias ? bias.confidence : null;
+    var displayDir = aiSide ? aiSide : /^(BUY|SELL)$/.test(dir) && !btcManual && cfx>0 ? dir : bias ? bias.side : 'NO DATA';
+    var displayConf = aiSide ? (m.aic || (bias ? bias.confidence : null)) : /^(BUY|SELL)$/.test(dir) && !btcManual && cfx>0 ? cfx : bias ? bias.confidence : null;
     var cats = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
     var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
       '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
@@ -3185,4 +3189,4 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 })();
 </script>
 </body>
-</html>
+</html>
