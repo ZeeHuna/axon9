@@ -1171,7 +1171,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         '<input id="pc" class="code" maxlength="9" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX" inputmode="text" enterkeyhint="go" value="' + esc(wiz.code || '') + '">' +
         '<div class="field"><label for="an">Name this account</label><input id="an" maxlength="20" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" value="' + esc(wiz.name || '') + '" placeholder="' + esc((U && /suzan/i.test(U.email) ? 'Suzan' : 'My') + ' ' + (wiz.broker && wiz.broker !== 'Other' ? wiz.broker.split(' ')[0] : '') + ' demo').replace(/\s+/g, ' ') + '"></div>' +
         '<button class="btn gold full lg" id="addcode" style="margin-top:16px">Connect account</button>' +
-        '<div class="hint"><span>⏱</span><span>Codes last 15 minutes. Need a new one? Send <b>/pair</b> to the bot on Telegram, or in MT5 double-click AXON9 on the chart → <b>OK</b>.</span></div>';
+        '<div class="hint"><span>💡</span><span>The code stays on the chart while the bot runs. Lost it? Send <b>/pair</b> to the bot on Telegram. Bot not installed yet? <button class="copy" data-wizgo="1">Setup guide ›</button></span></div>';
     }
     return out;
   }
@@ -1186,7 +1186,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (c.length !== 8) { toast('The code has 8 letters/numbers'); return; }
     toast('Checking code…');
     fetch(HOME_DB + '/pair/' + c + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.k) { toast('Code not found or expired - get a new one with /pair'); return; }
+      if (!d || !d.k) { toast('Code not found - check the chart or send /pair'); return; }
       if (d.exp && d.exp * 1000 < Date.now()) { toast('Code expired - get a new one with /pair'); return; }
       var nm = nmIn || (wiz.broker && wiz.broker !== 'Other' ? wiz.broker : (d.broker || 'MT5').split(' ')[0]) + (d.real ? ' real' : ' demo');
       addAcct({ k: d.k, db: HOME_DB, name: nm.slice(0, 20), login: d.login, broker: d.broker, real: d.real });
@@ -3018,7 +3018,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     }
     if (b.dataset.auth) { store.set('axlastemail', ($('em').value || '').trim()); authMode = b.dataset.auth; render(); return; }
     if (b.id === 'eye') { var pw = $('pw'); pw.type = pw.type === 'password' ? 'text' : 'password'; b.textContent = pw.type === 'password' ? 'Show' : 'Hide'; return; }
-    if (b.dataset.wizstart) { wiz = { step: 1, broker: '', code: '', name: '' }; tab = 'wiz'; render(); window.scrollTo(0, 0); return; }
+    if (b.dataset.wizstart) { wiz = { step: 3, broker: '', code: '', name: '' }; tab = 'wiz'; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.broker) { wiz.broker = b.dataset.broker; wiz.step = 2; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.wizgo) { wiz.step = Number(b.dataset.wizgo); render(); window.scrollTo(0, 0); if (wiz.step === 3) setTimeout(function () { var c = $('pc'); if (c) c.focus(); }, 50); return; }
     if (b.dataset.wizback) { if (wiz.step > 1) wiz.step = wiz.step === 3 && !wiz.broker ? 1 : wiz.step - 1; else tab = KEY ? 'accts' : 'home'; render(); return; }
