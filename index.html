@@ -867,6 +867,10 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 .dznews{background:#1F2522;border-radius:26px;padding:20px;position:relative;margin-top:8px}
 .dznews .bn{position:absolute;top:-12px;right:16px;background:#E9605A;color:#fff;border-radius:16px;padding:6px 14px;font-size:14px;font-weight:600}
 .dznews small{color:#7E8A84}.dznews h3{margin:6px 0 8px;font-size:19px;color:#F4EFE3;line-height:1.3}.dznews p{margin:0;color:#9AA59F;font-size:14px}
+/* v17 */.gpc{white-space:nowrap}
+.lean17{font-size:14px;color:#A9B8AE;margin:0 0 12px}.why17{display:grid;gap:8px;margin:0 auto 14px;max-width:560px;text-align:left}.why17 div{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:10px;background:#13221A;border:1px solid #22362B}.why17 b{color:#D0904F;font-weight:700}.why17 span{color:#C9D3CB}
+.gex{line-height:1.15}.gex small{display:block;font-size:11.5px;font-weight:600;opacity:.85;margin-top:2px}.gex.any17{background:#182B21;color:#EDE6D3;border:1px solid #D0904F}.gsig.w17{background:#13221A;border-color:#22362B}.gsig.w17 b{color:#A9B8AE}
+.safe17{display:grid;gap:12px;margin-top:12px}.safe17 div{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:baseline;font-size:13px}.safe17 small{color:#A9B8AE;font-size:13px}.safe17 b{font-variant-numeric:tabular-nums}.safe17 em{font-style:normal;color:#8FA398;font-size:12px}.safe17 i{grid-column:1/-1;height:5px;border-radius:9px;background:#1A2C22;overflow:hidden}.safe17 u{display:block;height:100%;background:#3DCB8A}.safe17 u.hot{background:#F06A57}
 </style>
 </head>
 <body>
@@ -891,7 +895,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '16.5.0';
+  var APP_VER = '17.0.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -982,7 +986,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       reply = '⏳ Order sent – waiting for AXON-9 to confirm from MT5…'; replyT = Date.now();
       setTimeout(function () { if (tradeWait && Date.now() - tradeWait >= 59000) { tradeWait = 0; reply = '⛔ No answer from AXON-9 in 60 s – the bot on the PC is not reading orders. Check MT5: AXON9 on the chart (blue hat), Algo Trading green, then send me the Experts tab.'; replyT = Date.now(); render(true); } }, 60000);
     }
-    lastSent = Date.now(); if (/^\/now/.test(c)) wantSig = Date.now(); if (c === '/now') askNoAuto = false;
+    lastSent = Date.now(); if (/^\/now/.test(c)) wantSig = Date.now(); 
     fetch(DB + '/axon/' + KEY + '/cmd.json', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ c: c, t: Date.now() }) })
       .then(function (res) { if (!res.ok) throw new Error('HTTP '+res.status); toast(msg || 'Sent'); setTimeout(load, 3500); }).catch(function () { if (/^\/(ptrade|trade|buy|sell)\b/i.test(c)) { tradeWait=0; reply='Order submission failed or unconfirmed — check MT5 before retrying'; replyT=Date.now(); render(true); } toast('Submission failed or unconfirmed'); });
   }
@@ -1141,8 +1145,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       '<div class="trust"><span>Works with any MT5 broker</span><span>Demo &amp; real</span><span>Private per person</span></div>';
   }
   //--- connect wizard: any MT5 broker (Exness, Octa, RCG, Accumarkets, …) in 3 steps
-  var BROKERS = [['Exness', 'MT5'], ['Octa', 'MT5'], ['RCG Markets', 'MT5'], ['Accumarkets', 'MT5'], ['HFM', 'HotForex MT5'], ['XM', 'MT5'], ['FXTM', 'MT5'], ['Pepperstone', 'MT5'],
-    ['IC Markets', 'MT5'], ['Tickmill', 'MT5'], ['AvaTrade', 'MT5'], ['FBS', 'MT5'], ['JustMarkets', 'MT5'], ['Deriv', 'MT5'], ['FxPro', 'MT5'], ['Vantage', 'MT5'],
+  var BROKERS = [['Deriv', 'MT5'], ['Exness', 'MT5'], ['Octa', 'MT5'], ['RCG Markets', 'MT5'], ['Accumarkets', 'MT5'], ['HFM', 'HotForex MT5'], ['XM', 'MT5'], ['FXTM', 'MT5'], ['Pepperstone', 'MT5'],
+    ['IC Markets', 'MT5'], ['Tickmill', 'MT5'], ['AvaTrade', 'MT5'], ['FBS', 'MT5'], ['JustMarkets', 'MT5'], ['FxPro', 'MT5'], ['Vantage', 'MT5'],
     ['FP Markets', 'MT5'], ['Admirals', 'MT5'], ['RoboForex', 'MT5'], ['GT247', 'MT5'], ['Other', 'any MT5 broker']], bq = '';
   var wiz = { step: 1, broker: '', code: '', name: '' };
   function wizard() {
@@ -1178,7 +1182,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function noAcctView() {
     return '<div class="hero"><img class="logo" src="bp-icon.png?v=2" alt="AXON-9" style="border:0;background:none;padding:0"><h2>Welcome</h2><p>Signed in as <b style="color:var(--text)">' + esc(U.email) + '</b>.<br>Connect your first MT5 account – it takes 2 minutes.</p></div>' +
       '<button class="btn gold full lg" data-wizstart="1">Connect a broker account</button>' +
-      '<div class="trust"><span>Exness</span><span>Octa</span><span>RCG</span><span>Accumarkets</span><span>HFM</span><span>XM</span><span>any MT5</span></div>' +
+      '<div class="trust"><span>Deriv</span><span>Octa</span><span>RCG</span><span>Accumarkets</span><span>HFM</span><span>XM</span><span>any MT5</span></div>' +
       '<button class="link" id="signout">Sign out</button>';
   }
   function addByCode() {
@@ -1201,7 +1205,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   //--- v6.0 A9 ASSISTANT: live MT5 candles (from the bot) + AXON-9's levels + a plain entry plan.
   //    No AI, no screenshots: everything comes from the bot's own live data.
   //=====================================================================================
-  var askNoAuto = false, pendingTk = null;
+  var askNoAuto = true, pendingTk = null;   // v17: the app never places an order by itself after a countdown
   function vcls(v) { return v === 'BUY' ? 'buy' : v === 'SELL' ? 'sell' : v === 'WAIT' ? 'hold' : ''; }
   var bars = null, barsT = 0, a9m = store.get('axa9m') || '', a9tf = 'm15';
   function loadBars(force) {
@@ -1743,7 +1747,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       if (menuOpen === i) out += '<div class="amenu"><button class="btn ghost" data-rename="' + i + '">Rename</button>' + (on ? '<button class="btn ghost" data-back="1">Open</button>' : '<button class="btn ghost" data-acct="' + i + '">Open</button>') + '<button class="btn danger" data-delacct="' + i + '">Remove</button></div>';
     });
     out += '<button class="add" data-wizstart="1"><span>+</span>Connect a broker account</button>';
-    out += '<div class="why" style="text-align:center">Exness · Octa · RCG · Accumarkets · any MT5 broker, demo or real</div>';
+    out += '<div class="why" style="text-align:center">Deriv · Octa · RCG · Accumarkets · any MT5 broker, demo or real</div>';
     out += '<button class="link" id="signout">Sign out</button>';
     return out;
   }
@@ -2012,7 +2016,18 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (s0 && s0.s === want) return s0;
     var a = aiRead(m); return a && a.s === want ? a : null;
   }
-  function modeTag(m) { if (!m.aim) return ''; if (m.aim === 'RANGE' && !m.aid) return 'RANGE ⇅'; if (m.aim === 'CHOP' || m.aim === 'WAIT' || m.aim === 'NEWS') return m.aim; return m.aim + ' ' + (m.aid > 0 ? '▲' : '▼'); }
+  //--- v17: a signal counts only when the bot itself has a confirmed setup; everything else is WAIT + the side it leans to
+  function confirmedDir(m) { return conn().k === 'ok' && !m.off && !mkClosed(m) && m.aim === 'HOLD' && m.aid && (m.aic || 0) >= (m.aimin || 70) ? (m.aid > 0 ? 'BUY' : 'SELL') : ''; }
+  function lotTooBig(m) { return +m.vmin > 0.08; }
+  function orderLock(m) { return conn().k !== 'ok' ? 'MT5 offline' : m.off ? 'Market switched off' : mkClosed(m) ? 'Market closed' : lotTooBig(m) ? 'Smallest lot is ' + (+m.vmin).toFixed(2) + ' – too big' : ''; }
+  function safetyStrip() {
+    var s = S, down = Math.max(0, -(s.todayPct || 0)), cap = s.dloss || 4, kc = s.ddk || 15, off = s.nonstop;
+    function cell(t, v, sub, p) { return '<div><small>' + t + '</small><b>' + v + '</b><em>' + sub + '</em><i><u class="' + (p >= 75 ? 'hot' : '') + '" style="width:' + Math.max(0, Math.min(100, p)) + '%"></u></i></div>'; }
+    return '<div class="safe17">' + cell('Lost today', down.toFixed(1) + '%', off ? 'limit OFF' : 'stops at ' + cap + '%', down / cap * 100) + cell('Below peak', Number(s.dd || 0).toFixed(1) + '%', off ? 'kill switch OFF' : 'closes at ' + kc + '%', (s.dd || 0) / kc * 100) +
+      cell('Open risk', Number(s.riskUsed || 0).toFixed(1) + '%', 'max ' + (s.ocap || 5) + '%', (s.riskUsed || 0) / (s.ocap || 5) * 100) + '</div>' +
+      (s.kill ? '<div class="alert bad">Kill switch is on. Unlock it on the Home screen.</div>' : s.safe ? '<div class="alert warn">New trades paused: ' + esc(s.safe) + '</div>' : '');
+  }
+  function modeTag(m) { if (mkClosed(m)) return 'CLOSED'; if (m.off) return 'OFF'; var cd = confirmedDir(m); if (cd) return cd; if (m.aid) return m.aid > 0 ? 'leans up' : 'leans down';  if (!m.aim) return ''; if (m.aim === 'RANGE' && !m.aid) return 'RANGE ⇅'; if (m.aim === 'CHOP' || m.aim === 'WAIT' || m.aim === 'NEWS') return m.aim; return m.aim + ' ' + (m.aid > 0 ? '▲' : '▼'); }
   function techOf(m) {
     var b = tfBars(m.n, 'h1'); if (b.length < 30) b = tfBars(m.n, 'm15');
     var c = b.map(function (x) { return x[4]; }), e20 = emaArr(c, 20), e50 = emaArr(c, 50), r = rsiArr(c, 14), ef = emaArr(c, 12), es = emaArr(c, 26), mc = c.map(function (_, i) { return ef[i] - es[i]; }), sg = emaArr(mc, 9), n = c.length - 1;
@@ -2081,20 +2096,25 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     var displayDir = aiSide ? aiSide : /^(BUY|SELL)$/.test(dir) && !btcManual && cfx>0 ? dir : bias ? bias.side : 'NO DATA';
     var displayConf = aiSide ? (m.aic || (bias ? bias.confidence : null)) : /^(BUY|SELL)$/.test(dir) && !btcManual && cfx>0 ? cfx : bias ? bias.confidence : null;
     var cats = [['ALL', '🌐 All markets'], ['FOREX', '💱 Major FX'], ['METALS', '🥇 Metals'], ['INDICES', '📈 Indices'], ['CRYPTO', '₿ Crypto']];
-    var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat">' + cats.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x); if (rx && cf > 0 && cf < 60) rx = null;
+    var cats17 = cats.filter(function (k) { return k[0] === 'ALL' || ms.some(function (x) { return catOf(x) === k[0]; }); });
+    var left = '<div class="gpan"><b class="gt">Choose Your Market</b><div class="gcat"' + (ms.length < 4 ? ' style="display:none"' : '') + '>' + cats17.map(function (k) { return '<button class="' + (sigCat === k[0] ? 'on' : '') + '" data-cat="' + k[0] + '">' + k[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="glist">' + ms.filter(function (x) { return sigCat === 'ALL' || catOf(x) === sigCat; }).map(function (x) { var cf = confOf(x), rx = modeSig(x), mt = modeTag(x), cd17 = confirmedDir(x); rx = cd17 ? { s: cd17 } : null;
         return '<button class="gli ' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '"><div style="display:flex;align-items:center;gap:10px">' + coin(x.n) + '<div><b>' + esc(x.n) + '</b> <small>' + esc(MNAME[x.n] || '') + '</small></div></div><span class="gpc ' + (rx ? (rx.s === 'BUY' ? 'up' : 'dn') : 'nt') + '">' + (mt ? mt : cf ? cf + '%' : '–') + '</span></button>'; }).join('') + '</div>' +
       '<div class="gfoot"><span>✓ 24/7 scanning</span><span>✓ Risk-checked</span></div></div>';
+    var ok17 = confirmedDir(m), lock17 = orderLock(m), lean17 = /^(BUY|SELL)$/.test(displayDir) ? (displayDir === 'BUY' ? 'up' : 'down') : '';
+    var ring17 = c.k !== 'ok' ? 'OFFLINE' : mkClosed(m) ? 'CLOSED' : ok17 || 'WAIT', sub17 = c.k !== 'ok' ? 'Start MT5 to trade' : mkClosed(m) ? 'Prices are not moving' : ok17 ? 'The bot has a confirmed setup' : lean17 ? 'Leans ' + lean17 + ', not confirmed' : 'No clear direction';
     var pa = m.pa || {};
     var trends = '<div class="gpan"><div class="row"><b class="gt">Market Trends</b><button class="gref" data-cmd="/now ' + esc(m.n) + '" data-msg="Refreshing ' + esc(m.n) + '…">Refresh</button></div><div class="why">Live multi-timeframe read from MT5.</div><div class="gchips"><span>' + esc(m.n) + '</span><span>' + a9tf2.toUpperCase() + '</span><span>' + esc(String(pa.reg || m.reg || '–')) + '</span></div>' +
       '<div class="gtr">' + [['D1', pa.d1], ['H4', pa.h4], ['H1', pa.h1], ['Now', ltfMove(m)]].map(function (x) { return '<div><span>' + x[0] + '</span>' + trd(x[1]) + '<small>' + (x[1] > 0 ? 'Bullish' : x[1] < 0 ? 'Bearish' : 'Ranging') + '</small></div>'; }).join('') + '</div></div>';
     var e = r ? num(dir === 'BUY' ? m.ask || m.px : m.bid || m.px) : 0, sl = r ? num(r.sl) : 0, t2 = r ? num(r.t2) : 0, rr = r && Math.abs(e - sl) > 0 ? Math.abs(t2 - e) / Math.abs(e - sl) : 0;
     sgLot = Math.min(Math.max(minOf(m), sgLot), Math.min(capOf(m), m.maxLot || 100));
     var risk = (m.r001 || 0) * Math.round(sgLot * 100) * sgN * (m.slDist && r ? Math.abs(e - sl) / num(m.slDist) : 1);
-    var chipsM = '<div class="mchips phm" style="margin-bottom:12px">' + ms.map(function (x) { var rx = sigFor(x) || aiRead(x); return '<button class="' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '">' + esc(x.n) + (rx ? ' <b class="' + (rx.s === 'BUY' ? 'up' : 'down') + '">' + (rx.c || '') + '%</b>' : '') + '</button>'; }).join('') + '</div>';
+    var sg17 = r && !lock17 ? suggest(m, r) : null, loss17 = sg17 ? sg17.one.loss * Math.round(sgLot * 100) * sgN : 0, lossTxt = loss17 > 0 ? sg17.sym + (loss17 < 100 ? loss17.toFixed(2) : Math.round(loss17).toLocaleString('en-US')) : '';
+    var act17 = ok17 && ok17 === tdir, bt17 = (act17 ? esc(tdir) + ' now' : esc(tdir) + ' anyway') + (lossTxt ? '<small>risk ' + lossTxt + '</small>' : ''), cf17 = (act17 ? '' : 'The bot has NOT confirmed this trade. ') + (lossTxt ? 'You lose about ' + lossTxt + ' if the stop is hit. ' : '');
+    var chipsM = '<div class="mchips phm" style="margin-bottom:12px">' + ms.map(function (x) { var cd18 = confirmedDir(x); return '<button class="' + (x.n === m.n ? 'on' : '') + '" data-sgm="' + esc(x.n) + '">' + esc(x.n) + (cd18 ? ' <b class="' + (cd18 === 'BUY' ? 'up' : 'down') + '">' + cd18 + '</b>' : mkClosed(x) ? ' <b>closed</b>' : '') + '</button>'; }).join('') + '</div>';
     var center = '<div class="gpan gc">' + chipsM + '<div class="gname">' + esc(m.n) + '</div><div class="why">' + esc(MNAME[m.n] || '') + '</div>' +
-      '<div class="ring ' + (displayDir === 'BUY' ? 'b' : displayDir === 'SELL' ? 's' : 'w') + '"><span>' + esc(displayDir) + '</span></div>' +
-      '' + (m.aim && c.k === 'ok' && !btcManual ? '<div class="aiauto ' + (m.aim === 'SCALP' || m.aim === 'HOLD' ? 'go' : '') + '">' + (m.aim === 'RANGE' && !m.aid ? '⇅ ' + esc(m.aiw || 'RANGE – waiting for price to reach an edge') : m.aim === 'CHOP' ? '⏸ CHOP – market sideways, no BUY or SELL' : m.aim === 'NEWS' ? '⏸ NEWS – high-impact news, no trade' : m.aim === 'WAIT' ? '⏸ WAIT – signals disagree, no trade yet' : '⚡ ' + m.aim + ' ' + (m.aid > 0 ? 'BUY' : 'SELL') + (m.aim !== 'HOLD' && verGE('6.8.3') ? ' – Auto skips (' + m.aim + ' off) · your call' : m.aic >= (m.aimin || 70) ? ' – AI Auto trades this' : ' – weak (' + m.aic + '%), Auto waits for ' + (m.aimin || 70) + '%') + (m.aim === 'HOLD' ? ' · target 3R' : ' · target 1.5R')) + '</div>' : '') + '<div class="why">' + (r && r.ai ? '🤖 AI read on the live price · ' + esc(r.u) + ' · grade ' + esc(r.g) + (c.k !== 'ok' ? ' · ⚠ MT5 data ' + ageTxt(c.age) + ' old' : '') : r ? 'Signal generated • ' + hms(r.t) + ' · ' + esc(ENGN[r.e] || r.e) + (r.g ? ' · grade ' + esc(r.g) : '') : esc(v.why || 'No clean setup right now – AXON-9 is waiting.')) + '</div>' +
+      '<div class="ring ' + (ring17 === 'BUY' ? 'b' : ring17 === 'SELL' ? 's' : 'w') + '"><span>' + esc(ring17) + '</span></div><div class="lean17">' + sub17 + '</div>' +
+      (c.k === 'ok' && !mkClosed(m) ? '<div class="why17">' + (m.pw ? '<div><b>Pullback</b><span>' + esc(m.pw) + '</span></div>' : '') + '<div><b>AI</b><span>' + esc(m.aiw || v.why || 'Waiting for the next 15-minute candle') + '</span></div></div>' : '') +
       (m.pt ? '<div class="gpat"><span>📐 PATTERN · ' + esc(m.pt.tf) + '</span><b>' + esc(m.pt.n) + '</b><small>Quality ' + m.pt.q + '/100 · ' + esc(m.pt.st) + (num(m.pt.tg) > 0 ? ' · target ' + fmtP(m, num(m.pt.tg)) : '') + '</small><i style="width:' + m.pt.q + '%"></i></div>' : '') +
       (r ? '<div class="glv"><div><span>Entry (now)</span><b>' + fmtP(m, e) + '</b></div><div><span>Stop loss</span><b class="down">' + esc(r.sl) + '</b></div><div><span>Take profit 1</span><b class="up">' + esc(r.t1) + '</b></div><div><span>Take profit 2</span><b class="up">' + esc(r.t2) + '</b></div><div><span>Risk : reward</span><b>1 : ' + (btcManual && !btcTicketSide ? '—' : rr.toFixed(2)) + '</b></div><div><span>Strategy</span><b>' + esc(btcManual ? 'Manual' : ENGN[r.e] || r.e) + '</b></div></div>' +
         (function () { var mp = maxPosFor(m.n, sgLot); if (sgN > mp) sgN = mp; return ''; })() + '<div class="gsub">POSITIONS</div><div class="ocl gl"><button data-sgnstep="-1" aria-label="Fewer positions">−</button><b>' + sgN + '</b><button data-sgnstep="1" aria-label="More positions">+</button></div>' +
@@ -2110,7 +2130,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         '<div class="why" style="margin-top:8px">🎯 ' + Math.ceil(sgN / 3) + ' bank at the <b style="color:var(--text)">middle</b> target · ' + (sgN - Math.ceil(sgN / 3)) + ' <b style="color:var(--text)">HOLD</b> for the high target (min 3R, stop trails behind)</div>' +
         '<div class="why" style="margin-top:10px;text-align:left"><b style="color:var(--text)">Reason:</b> ' + esc(r.u) + ' – ' + esc(r.w || '') + '</div>' +
         (reply && Date.now() - replyT < 90000 ? '<div class="alert ' + (/opened|Placed|confirmed|✅/.test(reply) && !/ 0 of /.test(reply) ? 'ok' : 'warn') + '" style="margin-top:12px;text-align:left"><b>AXON-9:</b> ' + esc(reply) + '</div>' : '') +
-        (mkClosed(m) ? closedNote(m) : '') + (customIndex(m) ? '<div class="alert">Manual lot range: ' + minOf(m).toFixed(2) + '–' + capOf(m).toFixed(2) + '. ' + (+m.vmin > 0.08 ? 'Broker minimum exceeds preferred range; review risk before confirming.' : '') + '</div>' : +m.vmin > 0.02 ? '<div class="alert" style="margin:0 0 10px"><b>' + esc(m.n) + ': smallest lot here is ' + (+m.vmin).toFixed(2) + '</b> – pick ' + (+m.vmin).toFixed(2) + ' or ' + IDX_LOT.toFixed(2) + ' per position (each risks about ' + (+m.vmin / 0.02).toFixed(1) + '–' + (IDX_LOT / 0.02).toFixed(0) + '× a 0.02 position).</div>' : '') + '<div class="gact">' + (btcManual && conn().k === 'ok' && !btcTicketSide ? '<button class="gex" data-btcside="BUY">BUY</button><button class="gex s" data-btcside="SELL">SELL</button>' : btcManual && btcTicketSide ? '<button class="gex" data-btcreset="1">Change direction</button>' : '') + (conn().k === 'ok' && /^(BUY|SELL)$/.test(tdir) ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + 'Execute ' + esc(tdir) + '</button>' : '<button class="gex offl" disabled>Select direction or connect MT5</button>') + '<button class="grj" data-sgreject="' + esc(radKey(r)) + '">✕ Reject</button></div>'
+        (mkClosed(m) ? closedNote(m) : '') + (customIndex(m) ? '<div class="alert">Manual lot range: ' + minOf(m).toFixed(2) + '–' + capOf(m).toFixed(2) + '. ' + (+m.vmin > 0.08 ? 'Broker minimum exceeds preferred range; review risk before confirming.' : '') + '</div>' : +m.vmin > 0.02 ? '<div class="alert" style="margin:0 0 10px"><b>' + esc(m.n) + ': smallest lot here is ' + (+m.vmin).toFixed(2) + '</b> – pick ' + (+m.vmin).toFixed(2) + ' or ' + IDX_LOT.toFixed(2) + ' per position (each risks about ' + (+m.vmin / 0.02).toFixed(1) + '–' + (IDX_LOT / 0.02).toFixed(0) + '× a 0.02 position).</div>' : '') + '<div class="gact">' + (btcManual && conn().k === 'ok' && !btcTicketSide ? '<button class="gex" data-btcside="BUY">BUY</button><button class="gex s" data-btcside="SELL">SELL</button>' : btcManual && btcTicketSide ? '<button class="gex" data-btcreset="1">Change direction</button>' : '') + (lock17 ? '<button class="gex offl" disabled>' + esc(lock17) + '</button>' : /^(BUY|SELL)$/.test(tdir) ? '<button class="gex ' + (act17 ? (tdir === 'SELL' ? 's' : '') : 'any17') + '" data-sigconfirm="1" data-confirm="' + esc(cf17 + tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + bt17 + '</button>' : '<button class="gex offl" disabled>Select direction or connect MT5</button>') + '<button class="grj" data-sgreject="' + esc(radKey(r)) + '">✕ Reject</button></div>'
         : (/^BTC/i.test(m.n) && c.k === 'ok' && !mkClosed(m) && !m.off && !(Number((m.pa || {}).tickAge) > 60) && num(m.bid || m.px) > 0 && num(m.ask || m.px) > 0 && minOf(m) <= 0.02 ? '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on BTC</div>' : '<div class="gunl">◎ Execute unlocks when AXON-9 confirms a setup on ' + esc(m.n) + '</div>')) + '</div>';
     // Manual ticket remains visible even when the AI has no confirmed setup.
     if (!r) {
@@ -2120,11 +2140,11 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     }
     var hist = (S.rad || []).filter(function (x) { return x.m === m.n; }).slice(0, 8);
     var center2 = '<div class="gpan"><b class="gt">Signal history · ' + esc(m.n) + '</b>' + (hist.length ? hist.map(function (x) { return '<div class="lrow"><small class="mono">' + hm(x.t) + '</small><span class="tag ' + (x.s === 'BUY' ? 'buy' : x.s === 'SELL' ? 'sell' : '') + '">' + esc(x.s) + '</span><small class="grow">' + esc(ENGN[x.e] || x.e) + ' – ' + esc(x.u) + '</small><span class="rst2 ' + (STC[x.st] || '') + '">' + esc(rejected[radKey(x)] ? 'Rejected' : STL[x.st] || x.st) + '</span></div>'; }).join('') : '<div class="why" style="padding:12px 0">No signals on ' + esc(m.n) + ' yet today.</div>') + '</div>';
-    var right = '<div class="gpan"><div class="row"><b class="gt">AI Trade Signal</b><small class="gh">● ' + (r ? (r.ai ? 'Live price' : 'Signal found ' + (ago(r.t) === 'now' ? 'just now' : ago(r.t) + ' ago')) : 'Scanning') + '</small></div>' +
-      '<div class="gsig ' + (dir === 'BUY' ? 'b' : dir === 'SELL' ? 's' : 'w') + '"><small>' + 'SIGNAL' + '</small><b>' + esc(dir) + '</b></div>' +
-      (r ? (conn().k === 'ok' && /^(BUY|SELL)$/.test(tdir) ? '<button class="gex ' + (tdir === 'SELL' ? 's' : '') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + 'Execute ' + esc(tdir) + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' NOW</button>' : (conn().k === 'ok' ? '<button class="gex offl" style="width:100%;margin-top:10px" disabled>No direction yet – wait for BUY or SELL</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>')) : '') +
-      '<div class="gbox"><div class="row"><span>AI Confidence</span><b class="gcf">' + (displayConf === null ? '—' : displayConf + '%') + '</b></div><div class="gbar"><i style="width:' + (displayConf || 0) + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">Directional agreement, not win probability. Trend bias is advisory; execution rules remain unchanged.</small></div>' +
-      '</div>';
+    var right = '<div class="gpan"><div class="row"><b class="gt">AI Trade Signal</b><small class="gh">● ' + (c.k !== 'ok' ? 'Offline' : mkClosed(m) ? 'Market closed' : r ? (r.ai ? 'Live price' : 'Signal found ' + (ago(r.t) === 'now' ? 'just now' : ago(r.t) + ' ago')) : 'Scanning') + '</small></div>' +
+      '<div class="gsig ' + (ring17 === 'BUY' ? 'b' : ring17 === 'SELL' ? 's' : 'w w17') + '"><small>' + (ok17 ? 'CONFIRMED' : 'NOT CONFIRMED') + '</small><b>' + esc(ring17) + '</b></div>' +
+      (r ? (lock17 ? '<button class="gex offl" style="width:100%;margin-top:10px" disabled>' + esc(lock17) + '</button>' : /^(BUY|SELL)$/.test(tdir) ? '<button class="gex ' + (act17 ? (tdir === 'SELL' ? 's' : '') : 'any17') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(cf17 + tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + bt17 + '</button>' : (conn().k === 'ok' ? '<button class="gex offl" style="width:100%;margin-top:10px" disabled>No direction yet – wait for BUY or SELL</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>')) : '') +
+      '<div class="gbox"><div class="row"><span>Checks that agree</span><b class="gcf">' + (displayConf === null ? '—' : displayConf + '%') + '</b></div><div class="gbar"><i style="width:' + (displayConf || 0) + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">How many trend checks point the same way. It is not your chance of winning.</small></div>' +
+      '</div>' + '<div class="gpan" style="margin-top:12px"><b class="gt">Protection</b>' + safetyStrip() + '</div>';
     var out = '<div class="g3"><div class="gcol">' + left + '</div><div class="gcol">' + center + '</div><div class="gcol">' + right + '</div></div>';   // v14.0: clean - no trends box, history or indicator tiles
     return out;
   }
@@ -2657,7 +2677,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
 
   //--- v14.3 market open / closed + "set SL/TP on all positions"
-  function mkClosed(m) { return !!m && /market closed|no fresh prices/i.test((m.why || '') + ' ' + (m.aw || '') + ' ' + (m.aiw || '')); }
+  function mkClosed(m) { return !!m && (Number((m.pa || {}).tickAge) > 180 || /market closed|no fresh prices|no prices/i.test((m.why || '') + ' ' + (m.aw || '') + ' ' + (m.aiw || ''))); }
   function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (m.n === 'BTC' ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' Only BTC trades on weekends.</div>'; }
   function modAllBox() {
     var tr = S.trades || [], g = {};
@@ -3112,7 +3132,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       if (!confirm(side0.toUpperCase() + ' ' + nSel + ' × ' + lotSel.toFixed(2) + ' ' + hm0.n + (hSL ? ' – SL ' + hSL + ', TP ' + hTP : ' – AXON-9 sets SL/TP') + '?')) return;
       send(cmd0, side0 === 'buy' ? 'Buying…' : 'Selling…'); hEdit = false; hKey = ''; return;
     }
-    if (b.dataset.manualpreview) { var mm = (S && S.markets || []).filter(function(x){return x.n === sgM;})[0], side = b.dataset.manualpreview; if (!U || !KEY || !DB || conn().k !== 'ok') { toast('MT5 offline or account not connected — order NOT sent'); return; } if (!mm || mkClosed(mm) || !/^(BUY|SELL)$/.test(side)) { toast('Market unavailable — order NOT sent'); return; } if (!Number.isInteger(sgN) || sgN < 1 || sgN > maxPosFor(mm.n,sgLot) || !Number.isFinite(sgLot) || sgLot < minOf(mm) || sgLot > Math.min(capOf(mm),mm.maxLot || 100)) { toast('Invalid position quantity or lot size — order NOT sent'); return; } if (tradeWait) { toast('Previous order awaiting MT5 confirmation'); return; } if (!confirm(side + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + mm.n + ' at market? Total lots: ' + (sgN*sgLot).toFixed(2))) return; send('/trade ' + mm.n + ' ' + side.toLowerCase() + ' ' + sgLot.toFixed(2) + ' ' + sgN, 'Order submitted to MT5 queue'); pendingTk = {t:Date.now()/1000-5}; return; }
+    if (b.dataset.manualpreview) { var mm = (S && S.markets || []).filter(function(x){return x.n === sgM;})[0], side = b.dataset.manualpreview; if (!U || !KEY || !DB || conn().k !== 'ok') { toast('MT5 offline or account not connected — order NOT sent'); return; } if (mm && orderLock(mm)) { toast(orderLock(mm) + ' – order NOT sent'); return; } if (!mm || mkClosed(mm) || !/^(BUY|SELL)$/.test(side)) { toast('Market unavailable — order NOT sent'); return; } if (!Number.isInteger(sgN) || sgN < 1 || sgN > maxPosFor(mm.n,sgLot) || !Number.isFinite(sgLot) || sgLot < minOf(mm) || sgLot > Math.min(capOf(mm),mm.maxLot || 100)) { toast('Invalid position quantity or lot size — order NOT sent'); return; } if (tradeWait) { toast('Previous order awaiting MT5 confirmation'); return; } if (!confirm(side + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + mm.n + ' at market? Total lots: ' + (sgN*sgLot).toFixed(2))) return; send('/trade ' + mm.n + ' ' + side.toLowerCase() + ' ' + sgLot.toFixed(2) + ' ' + sgN, 'Order submitted to MT5 queue'); pendingTk = {t:Date.now()/1000-5}; return; }
     if (b.dataset.btcreset) { btcTicketSide = ''; lastHtml = ''; render(true); return; }
     if (b.dataset.btcside) { btcTicketSide = b.dataset.btcside; lastHtml = ''; render(true); return; }
     if (b.dataset.btcmanual) {
@@ -3126,6 +3146,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (b.dataset.sigconfirm) {
       var R0 = S.rad || [], r0 = (tab === 'signals' && curSig) ? curSig : ((selSig ? R0.filter(function (x) { return radKey(x) === selSig; })[0] : null) || R0.filter(tradeable)[0]);
       if (!r0 || !tradeable(r0)) { toast('Pick a signal with entry levels first'); return; }
+      var m17 = (S.markets || []).filter(function (x) { return x.n === r0.m; })[0], l17 = m17 ? orderLock(m17) : 'Market not found'; if (l17) { toast(l17 + ' – order NOT sent'); return; }
       if (!confirm(b.dataset.confirm)) return;
       var cl = function (v) { return String(v || '').replace(/[ ,]/g, ''); };
       send('/ptrade ' + r0.m + ' ' + r0.s.toLowerCase() + ' ' + sgLot.toFixed(2) + ' ' + sgN + ' ' + cl(r0.sl) + ' ' + cl(r0.t1) + ' ' + cl(r0.t2), 'Placing ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + r0.m + '…');
@@ -3189,4 +3210,4 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 })();
 </script>
 </body>
-</html>
+</html>
