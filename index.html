@@ -895,7 +895,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '17.1.0';
+  var APP_VER = '17.1.1';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -1145,7 +1145,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       '<div class="trust"><span>Works with any MT5 broker</span><span>Demo &amp; real</span><span>Private per person</span></div>';
   }
   //--- connect wizard: any MT5 broker (Exness, Octa, RCG, Accumarkets, …) in 3 steps
-  var BROKERS = [['Deriv', 'MT5'], ['Exness', 'MT5'], ['Octa', 'MT5'], ['RCG Markets', 'MT5'], ['Accumarkets', 'MT5'], ['HFM', 'HotForex MT5'], ['XM', 'MT5'], ['FXTM', 'MT5'], ['Pepperstone', 'MT5'],
+  var BROKERS = [['Deriv', 'MT5'], ['Octa', 'MT5'], ['RCG Markets', 'MT5'], ['Accumarkets', 'MT5'], ['HFM', 'HotForex MT5'], ['XM', 'MT5'], ['FXTM', 'MT5'], ['Pepperstone', 'MT5'],
     ['IC Markets', 'MT5'], ['Tickmill', 'MT5'], ['AvaTrade', 'MT5'], ['FBS', 'MT5'], ['JustMarkets', 'MT5'], ['FxPro', 'MT5'], ['Vantage', 'MT5'],
     ['FP Markets', 'MT5'], ['Admirals', 'MT5'], ['RoboForex', 'MT5'], ['GT247', 'MT5'], ['Other', 'any MT5 broker']], bq = '';
   var wiz = { step: 1, broker: '', code: '', name: '' };
