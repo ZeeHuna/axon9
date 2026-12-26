@@ -895,7 +895,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '17.1.1';
+  var APP_VER = '17.1.2';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -1136,7 +1136,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
   function signInView() {
     var c = authMode === 'up';
-    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>9 MARKETS · AI AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
+    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>GOLD + BTC · AI AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
       '<div class="card"><div class="seg"><button class="' + (!c ? 'on' : '') + '" data-auth="in">Sign in</button><button class="' + (c ? 'on' : '') + '" data-auth="up">Create account</button></div>' +
       '<div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" value="' + esc(store.get('axlastemail') || '') + '"></div>' +
       '<div class="field"><label for="pw">Password' + (c ? ' · at least 6 characters' : '') + '</label><input id="pw" type="password" autocomplete="' + (c ? 'new-password' : 'current-password') + '"><button class="eye" id="eye" type="button">Show</button></div>' +
@@ -1175,7 +1175,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
         '<input id="pc" class="code" maxlength="9" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX" inputmode="text" enterkeyhint="go" value="' + esc(wiz.code || '') + '">' +
         '<div class="field"><label for="an">Name this account</label><input id="an" maxlength="20" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" value="' + esc(wiz.name || '') + '" placeholder="' + esc((U && /suzan/i.test(U.email) ? 'Suzan' : 'My') + ' ' + (wiz.broker && wiz.broker !== 'Other' ? wiz.broker.split(' ')[0] : '') + ' demo').replace(/\s+/g, ' ') + '"></div>' +
         '<button class="btn gold full lg" id="addcode" style="margin-top:16px">Connect account</button>' +
-        '<div class="hint"><span>💡</span><span>The code stays on the chart while the bot runs. Lost it? Send <b>/pair</b> to the bot on Telegram. Bot not installed yet? <button class="copy" data-wizgo="1">Setup guide ›</button></span></div>';
+        '<div class="hint"><span>💡</span><span>The code works for 30 minutes. Expired or missing? Click a different timeframe in MT5 (like <b>M15</b>) for a new one. Bot not installed yet? <button class="copy" data-wizgo="1">Setup guide ›</button></span></div>';
     }
     return out;
   }
@@ -1190,8 +1190,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (c.length !== 8) { toast('The code has 8 letters/numbers'); return; }
     toast('Checking code…');
     fetch(HOME_DB + '/pair/' + c + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.k) { toast('Code not found - check the chart or send /pair'); return; }
-      if (d.exp && d.exp * 1000 < Date.now()) { toast('Code expired - get a new one with /pair'); return; }
+      if (!d || !d.k) { toast('Code not found - check the chart in MT5'); return; }
+      if (d.exp && d.exp * 1000 < Date.now()) { toast('Code expired - click M15 or M30 in MT5 for a new one'); return; }
       var nm = nmIn || (wiz.broker && wiz.broker !== 'Other' ? wiz.broker : (d.broker || 'MT5').split(' ')[0]) + (d.real ? ' real' : ' demo');
       addAcct({ k: d.k, db: HOME_DB, name: nm.slice(0, 20), login: d.login, broker: d.broker, real: d.real });
       wiz = { step: 1, broker: '', code: '', name: '' };
@@ -2944,7 +2944,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
   function dzTop() {
     var c = conn(), a = (accts().filter(function (x) { return x.k === KEY; })[0] || {});
-    return '<div class="dzt"><button class="dzacc" data-tab2="accts"><span class="tg">' + (/demo|trial/i.test(String(S.srv || S.broker || a.name || '')) ? 'Demo' : 'Live') + '</span>' + esc(a.name || ('#' + (S.login || ''))) + '<span class="lv' + (c.k === 'ok' ? '' : ' off') + '"></span> ▾</button></div>';
+    return '<div class="dzt"><button class="dzacc" data-tab2="accts"><span class="tg">' + ((S.real != null ? !S.real : /demo|trial/i.test(String(S.srv || S.broker || a.name || ''))) ? 'Demo' : 'Live') + '</span>' + esc(a.name || ('#' + (S.login || ''))) + '<span class="lv' + (c.k === 'ok' ? '' : ' off') + '"></span> ▾</button></div>';
   }
   function dzHome() {
     var s = S, st = botStatus(s), pl = sumPL(), tr = s.trades || [], c = conn();
