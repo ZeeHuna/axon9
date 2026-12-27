@@ -803,14 +803,42 @@ nav{background:#0A130E!important;z-index:50}
 /* v16.0 AXON app shell (Doto-style) */
 body.dz{background:#121614}
 body.dz header,body.dz #cctick{display:none!important}
-body.dz main#view{padding-bottom:130px}
-body.dz.dzn main#view{max-width:540px;margin:0 auto;overflow-x:hidden;padding:18px 16px 130px;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-nav#dzbar{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%);width:min(520px,calc(100% - 28px))!important;height:74px!important;border-radius:38px!important;background:#1F2522!important;border:1px solid #2A322E!important;display:flex!important;flex-direction:row!important;justify-content:space-around!important;align-items:center!important;padding:0 8px!important;box-shadow:0 12px 40px rgba(0,0,0,.55)!important;z-index:60!important;overflow:visible!important}
-nav#dzbar button{all:unset;cursor:pointer;width:52px;height:52px;display:grid;place-items:center;color:#7E8A84;border-radius:50%}
-nav#dzbar button svg{width:28px;height:28px}
-nav#dzbar button.on{color:#F4EFE3}
-nav#dzbar button.dzc{width:78px;height:78px;margin-top:-30px;background:linear-gradient(180deg,#E3A35E,#C27F3E);color:#111!important;box-shadow:0 0 0 7px #121614,0 10px 26px rgba(208,144,79,.45)}
-nav#dzbar button.dzc svg{width:32px;height:32px}
+body.dz main#view{padding-bottom:calc(96px + env(safe-area-inset-bottom))}@media (min-width:1000px){body.dz main#view{padding-bottom:40px}}
+body.dz.dzn.dzh4 main#view{max-width:1240px}@media (min-width:1000px){body.dz.dzn main#view{padding:28px 28px 40px!important}}body.dz.dzn:not(.dzh4) main#view{max-width:720px}body.dz.dzn main#view{margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom));font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+nav#dzbar{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;width:100%!important;height:calc(66px + env(safe-area-inset-bottom))!important;border-radius:0!important;background:#161C19!important;border:0!important;border-top:1px solid #2A322E!important;display:flex!important;flex-direction:row!important;justify-content:space-around!important;align-items:stretch!important;padding:0 6px env(safe-area-inset-bottom)!important;box-shadow:none!important;z-index:60!important;overflow:visible!important}
+nav#dzbar .nlogo{display:none}
+nav#dzbar button{all:unset;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8C9891;font:600 11.5px Inter,system-ui,sans-serif}
+nav#dzbar button svg{width:23px;height:23px}
+nav#dzbar button.on{color:#E3A35E}
+nav#dzbar button:focus-visible{outline:2px solid #E3A35E;outline-offset:-4px;border-radius:12px}
+nav#dzbar button.dk{display:none}
+@media (min-width:1000px){
+body.dz:not(.bare){padding-left:216px}
+nav#dzbar{right:auto!important;top:0!important;width:216px!important;height:100vh!important;flex-direction:column!important;justify-content:flex-start!important;gap:4px;padding:22px 14px!important;border-top:0!important;border-right:1px solid #2A322E!important;overflow-y:auto!important}
+nav#dzbar .nlogo{display:flex;align-items:center;gap:12px;padding:0 8px 20px;color:#F4EFE3;font:700 18px Inter,system-ui,sans-serif}nav#dzbar .nlogo img{width:40px;height:40px;border-radius:50%}
+nav#dzbar button,nav#dzbar button.dk{flex:none;display:flex;flex-direction:row;justify-content:flex-start;gap:14px;padding:13px 14px;border-radius:12px;font-size:15px;font-weight:500;box-sizing:border-box;width:100%}
+nav#dzbar button:hover{background:#1F2522;color:#F4EFE3}
+nav#dzbar button.on{background:#2A2117;color:#E3A35E;font-weight:600}
+body.dz .toast{bottom:28px;left:calc(50% + 108px)}
+}
+/* v17.4 home */
+.h4{display:grid;gap:16px;font-variant-numeric:tabular-nums}.h4c{background:#1B211E;border:1px solid #28302C;border-radius:18px;padding:20px;min-width:0}
+.h4c>h3{margin:0 0 14px;font-size:16px;font-weight:600;color:#F4EFE3;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.h4c>h3 small,.h4c>h3 button{font-size:13px;font-weight:500;color:#8C9891}.h4c>h3 button{all:unset;cursor:pointer;color:#E3A35E;font-size:13px}
+.h4top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.h4top .dzacc{font-size:15px}
+.h4hero{display:grid;gap:20px}.h4bal{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#F4EFE3;margin:6px 0 10px}.h4lab{font-size:14px;color:#8C9891}
+.h4sub{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:#A9B5AE}.h4 .u{color:#3DCB8A}.h4 .d{color:#F27C6B}
+.h4say{display:flex;align-items:center;gap:10px;font-size:15px;color:#C9D1CC;margin-bottom:14px}.h4say:before{content:'';width:10px;height:10px;border-radius:50%;background:#3DCB8A;flex:none}.h4say.off:before{background:#8C9891}.h4say.bad:before{background:#F27C6B}
+.h4act{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.h4act button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:15px 12px;border-radius:12px;font-size:15px;font-weight:600;background:#262E2A;color:#F4EFE3}.h4act .on{background:#1D3B2B;color:#5BDFA0}.h4act .x{background:#3A1E1B;color:#FF9A8B}.h4act .w{grid-column:1/-1}
+.h4act button:focus-visible,.h4m:focus-visible,.h4sc button:focus-visible{outline:2px solid #E3A35E;outline-offset:2px}
+.h4ms{display:grid;gap:12px}.h4m{all:unset;cursor:pointer;box-sizing:border-box;display:grid;gap:12px;background:#1B211E;border:1px solid #28302C;border-radius:18px;padding:18px;min-width:0}.h4m:hover{border-color:#4A3A28}
+.h4m .t{display:flex;align-items:center;gap:12px}.h4m .t b{font-size:18px;color:#F4EFE3}.h4m .t .p{margin-left:auto;text-align:right;font-size:16px;color:#F4EFE3}.h4m .t .p small{display:block;font-size:13px}
+.h4st{display:inline-block;font-size:14px;font-weight:700;padding:6px 11px;border-radius:8px;background:#262E2A;color:#C9D1CC}.h4st.b{background:#17372A;color:#5BDFA0}.h4st.s{background:#3A1E1B;color:#FF9A8B}
+.h4m p{margin:8px 0 0;font-size:14px;color:#A9B5AE;line-height:1.4;min-height:20px}.h4m .f{display:flex;justify-content:space-between;border-top:1px solid #28302C;padding-top:12px;font-size:14px;color:#A9B5AE}
+.h4big{font-size:30px;font-weight:700;margin-bottom:12px}.h4bar{display:flex;height:8px;border-radius:9px;overflow:hidden;background:#262E2A;gap:2px}.h4bar i{background:#3DCB8A}.h4bar em{background:#F06A57;flex:1}.h4wl{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:#A9B5AE}
+.h4t{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid #28302C;font-size:15px;color:#F4EFE3}.h4t:first-of-type{border-top:0;padding-top:0}.h4t small{color:#8C9891;font-size:13px}.h4t>b{text-align:right}.h4e{color:#8C9891;font-size:14px;line-height:1.5}
+.h4sc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.h4sc button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:14px 4px;border-radius:14px;background:#1B211E;border:1px solid #28302C;color:#C9D1CC;font-size:13px}
+@media (min-width:1000px){.h4sc{display:none}.h4{gap:18px}.h4hero{grid-template-columns:1fr 330px}.h4bal{font-size:56px}.h4ms{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.h4r{grid-template-columns:1fr 1fr 1fr}.h4r2{grid-template-columns:1.6fr 1fr}}
+.h4r,.h4r2{display:grid;gap:16px;align-items:start}@media (min-width:1000px){.h4r,.h4r2{gap:18px;align-items:stretch}}
 .dzt{display:flex;justify-content:center;margin:4px 0 22px}
 .dzacc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#1F2522;border-radius:28px;padding:8px 18px 8px 8px;font-size:17px;color:#F4EFE3}
 .dzacc .tg{background:#3A2A17;color:#E3A35E;border-radius:10px;padding:5px 10px;font-weight:600;font-size:14px}
@@ -883,11 +911,18 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 <div id="cctick" aria-label="Markets"></div>
 <main id="view"></main>
 <nav id="dzbar">
-  <button data-tab="home" class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
-  <button data-tab="mk2" aria-label="Markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
-  <button data-tab="signals" class="dzc" aria-label="Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></button>
-  <button data-tab="trades" aria-label="My trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
-  <button data-tab="me" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+  <div class="nlogo"><img src="bp-icon.png?v=2" alt="">AXON-9 Pro</div>
+  <button data-tab="home" class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+  <button data-tab="mk2" aria-label="Markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Markets</span></button>
+  <button data-tab="signals" aria-label="Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trade</span></button>
+  <button data-tab="trades" aria-label="My trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>My trades</span></button>
+  <button data-tab="me" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Profile</span></button>
+  <button class="dk" data-tab2="perf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Results</span></button>
+  <button class="dk" data-tab2="a9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-6 6 10"/></svg><span>Patterns</span></button>
+  <button class="dk" data-tab2="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>Scan a chart</span></button>
+  <button class="dk" data-tab2="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>World news</span></button>
+  <button class="dk" data-tab2="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask AXON</span></button>
+  <button class="dk" data-tab2="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
 </nav>
 <div id="toast" class="toast"></div>
 <script>
@@ -895,7 +930,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '17.3.0';
+  var APP_VER = '17.4.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -2033,7 +2068,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (!S.auto) return { r: 'AUTO OFF', s: 'Tap AUTO on the Home page to start the bot', t: 'auto off', k: 'w' };
     if (open) return { r: 'IN A ' + open.side, s: 'Bot trades now ' + (S.cash.o < 0 ? '−$' : '+$') + Math.abs(S.cash.o).toFixed(2) + ' · closes at +$' + S.cash.t.toFixed(2), t: 'in a ' + open.side.toLowerCase(), k: open.side === 'BUY' ? 'b' : 's' };
     if (/^paused/.test(m.pw || '')) return { r: 'PAUSED', s: m.pw.replace(/^paused: /, ''), t: 'paused', k: 'w' };
-    if (side) return { r: 'NEXT: ' + side, s: /^next trade/.test(m.pw || '') ? m.pw : 'Opening a trade', t: 'next: ' + side.toLowerCase(), k: side === 'BUY' ? 'b' : 's' };
+    if (side) return { r: 'NEXT: ' + side, s: /^next trade/.test(m.pw || '') ? m.pw.replace(/(\d+) s$/, function (z, n) { return +n > 90 ? 'about ' + Math.round(n / 60) + ' min' : z; }).replace(/^n/, 'N') : 'Opening a trade', t: 'next: ' + side.toLowerCase(), k: side === 'BUY' ? 'b' : 's' };
     return { r: 'STARTING', s: m.pw || 'Loading prices', t: 'starting', k: 'w' };
   }
   function modeTag(m) { if (mkClosed(m)) return 'CLOSED'; if (m.off) return 'OFF'; if (cashOn()) return doing(m).t; var cd = confirmedDir(m); if (cd) return cd; if (m.aid) return m.aid > 0 ? 'leans up' : 'leans down';  if (!m.aim) return ''; if (m.aim === 'RANGE' && !m.aid) return 'RANGE ⇅'; if (m.aim === 'CHOP' || m.aim === 'WAIT' || m.aim === 'NEWS') return m.aim; return m.aim + ' ' + (m.aid > 0 ? '▲' : '▼'); }
@@ -2946,39 +2981,45 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if ((d === 'BUY' && (h4 < 0 || h1 < 0)) || (d === 'SELL' && (h4 > 0 || h1 > 0)) || c < 60 || mkClosed(m)) d = '';
     return { d: d, c: c };
   }
-  function dzPill(sd) { return sd.d ? '<span class="dzsig ' + (sd.d === 'BUY' ? 'b' : 's') + '">✦ ' + (sd.d === 'BUY' ? 'Buy' : 'Sell') + ' signal</span>' : '<span class="dzsig w">Wait</span>'; }
+  function dzPill(sd) { return sd.d ? '<span class="dzsig ' + (sd.d === 'BUY' ? 'b' : 's') + '">✦ ' + (sd.d === 'BUY' ? 'Buy' : 'Sell') + ' signal</span>' : '<span class="dzsig w">Scanning</span>'; }
   function dzRow(m) {
     var sd = dzSide(m), ch = +m.chg || 0;
-    return '<button class="dzrow" data-dzgo="' + esc(m.n) + '">' + coin(m.n) + '<span class="nm"><b>' + esc(m.n) + '</b>' + dzPill(sd) + '</span><span class="px"><b>' + esc(m.bid || m.px || '') + '</b><small class="' + (ch >= 0 ? 'u' : 'd') + '">' + (ch >= 0 ? '↑ ' : '↓ ') + Math.abs(ch).toFixed(2) + '%</small></span></button>';
+    return '<button class="dzrow" data-dzgo="' + esc(m.n) + '">' + coin(m.n) + '<span class="nm"><b>' + esc(m.n) + '</b>' + (cashOn() || mkClosed(m) ? (function (x) { return '<span class="h4st ' + x.k + '" style="align-self:flex-start">' + esc(x.r) + '</span>'; })(stateOf(m)) : dzPill(sd)) + '</span><span class="px"><b>' + esc(m.bid || m.px || '') + '</b><small class="' + (ch >= 0 ? 'u' : 'd') + '">' + (ch >= 0 ? '↑ ' : '↓ ') + Math.abs(ch).toFixed(2) + '%</small></span></button>';
   }
   function dzTop() {
     var c = conn(), a = (accts().filter(function (x) { return x.k === KEY; })[0] || {});
     return '<div class="dzt"><button class="dzacc" data-tab2="accts"><span class="tg">' + ((S.real != null ? !S.real : /demo|trial/i.test(String(S.srv || S.broker || a.name || ''))) ? 'Demo' : 'Live') + '</span>' + esc(a.name || ('#' + (S.login || ''))) + '<span class="lv' + (c.k === 'ok' ? '' : ' off') + '"></span> ▾</button></div>';
   }
+  function usd(v) { v = +v || 0; return (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(2); }
+  function stateOf(m) {
+    if (mkClosed(m)) return { r: 'CLOSED', s: m.n === 'GOLD' ? 'Opens Sunday about midnight' : 'Prices are not moving', k: 'w' };
+    if (cashOn()) return doing(m);
+    var sd = dzSide(m); return sd.d ? { r: sd.d + ' SIGNAL', s: sd.c + '% of the checks agree', k: sd.d === 'BUY' ? 'b' : 's' } : { r: 'SCANNING', s: 'No clean setup yet', k: 'w' };
+  }
   function dzHome() {
-    var s = S, st = botStatus(s), pl = sumPL(), tr = s.trades || [], c = conn();
-    var orb = c.k !== 'ok' ? 'bad' : s.auto && !s.kill ? '' : 'off';
-    var say = c.k !== 'ok' ? 'MT5 is offline – check the PC' : s.kill ? 'Stopped – tap START' : s.auto ? '<b>Hunting</b> ' + (s.markets || []).length + ' markets for you' : 'AUTO is <b>off</b> – you trade, I advise';
-    var out = dzTop() + '<div class="dzbot"><div class="dzorb ' + orb + '"><img src="bp-icon.png?v=2" alt="AXON-9"></div><div class="dzst">' + say + '</div><div class="dzbal">' + esc(s.bal || s.eq || '') + '</div>' +
-      '<div class="dzpl">Today <span class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</span> · Open ' + tr.length + ' · <span class="' + (pl >= 0 ? 'u' : 'd') + '">' + money(pl) + '</span></div></div>';
-    out += '<div class="dzact">' +
-      (s.kill ? '<button data-confirm="START: unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…"><i>▶</i>Start</button>' :
-       '<button class="' + (s.auto ? 'on' : '') + '" data-cmd="' + (s.auto ? '/signals' : '/auto') + '" data-confirm="' + (s.auto ? 'Switch AUTO OFF?' : 'Switch AUTO ON? AXON-9 trades by itself.') + '" data-msg="' + (s.auto ? 'Auto OFF…' : 'Auto ON…') + '"><i>⏻</i>AUTO ' + (s.auto ? 'ON' : 'OFF') + '</button>') +
-      '<button data-tab="chat"><i>✦</i>Ask AXON</button>' +
-      '<button class="x" data-confirm="STOP: close ALL trades and lock Auto?" data-cmd="/kill" data-msg="Stopping…"><i>■</i>Stop all</button></div>';
-    out += '<div class="dzst2">' + [['news', '🌍', 'World news'], ['markets', '📷', 'Scan a chart'], ['a9', '📐', 'Patterns'], ['perf', '📊', 'Results'], ['trades', '💼', 'My trades']].map(function (x) { return '<button data-tab2="' + x[0] + '"><i>' + x[1] + '</i>' + x[2] + '</button>'; }).join('') + '</div>';
-    var ms = (s.markets || []).filter(function (x) { return !x.off; }).map(function (m) { return { m: m, sd: dzSide(m) }; }).filter(function (x) { return x.sd.d; }).sort(function (a, b) { return b.sd.c - a.sd.c || (a.m.n < b.m.n ? -1 : 1); });
-    out += '<div class="dzh">✦ AXON ideas<small>' + (ms.length ? 'with the 4H + 1H trend' : 'nothing clean right now') + '</small></div>';
-    out += ms.length ? '<div class="dzideas">' + ms.map(function (x) {
-      var m = x.m, why = m.aiw || m.aw || m.why || '';
-      return '<div class="dzidea"><div class="top">' + coin(m.n) + '<span><b>' + esc(m.n) + '</b><small>' + esc(m.reg || m.aim || '') + ' · ' + esc(m.bid || m.px || '') + '</small></span></div>' + (why ? '<p>' + esc(String(why).slice(0, 120)) + '</p>' : '') +
-        '<div class="mid"><span class="' + (x.sd.d === 'BUY' ? 'b' : 's') + '">' + (x.sd.d === 'BUY' ? '↗ Buy' : '↘ Sell') + '</span><span class="c">▮▮▯ ' + x.sd.c + '%</span></div><button class="dzbtn" data-dzgo="' + esc(m.n) + '">Trade</button></div>';
-    }).join('') + '</div>' : '<div class="dzcard" style="padding:18px;color:#9AA59F">All markets are mixed. AXON waits – no trade against the bigger trend.</div>';
+    var s = S, pl = sumPL(), tr = s.trades || [], c = conn(), ms = (s.markets || []).filter(function (x) { return !x.off; }), nOpen = ms.filter(function (m) { return !mkClosed(m); }).length;
+    var bad = c.k !== 'ok', say = bad ? 'MT5 is offline. Check the computer' : s.kill ? 'Stopped. Press Start to trade again' : s.auto ? 'Bot is on, watching ' + nOpen + ' open market' + (nOpen === 1 ? '' : 's') : 'AUTO is off. You trade, the bot advises';
+    var out = '<div class="h4"><div class="h4top">' + dzTop().replace('<div class="dzt">', '').replace(/<\/div>$/, '') + '</div>';
+    out += '<section class="h4c h4hero"><div><div class="h4say' + (bad ? ' bad' : s.auto && !s.kill ? '' : ' off') + '">' + say + '</div><div class="h4lab">Balance</div><div class="h4bal">' + esc(s.bal || s.eq || '–') + '</div><div class="h4sub"><span>Today <b class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</b></span><span>Open trades <b class="' + (pl >= 0 ? 'u' : 'd') + '">' + tr.length + ' (' + usd(pl) + ')</b></span></div></div><div class="h4act">' +
+      (s.kill ? '<button class="on w" data-confirm="START: unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…">Start the bot</button>' :
+       '<button class="w ' + (s.auto ? 'on' : '') + '" data-cmd="' + (s.auto ? '/signals' : '/auto') + '" data-confirm="' + (s.auto ? 'Switch AUTO OFF?' : 'Switch AUTO ON? AXON-9 trades by itself.') + '" data-msg="' + (s.auto ? 'Auto OFF…' : 'Auto ON…') + '">AUTO is ' + (s.auto ? 'ON' : 'OFF') + '</button>') +
+      '<button data-tab="chat">Ask AXON</button><button class="x" data-confirm="STOP: close ALL trades and lock Auto?" data-cmd="/kill" data-msg="Stopping…">Stop all</button></div></section>';
+    out += '<div class="h4ms">' + ms.map(function (m) {
+      var x = stateOf(m), ch = +m.chg || 0;
+      return '<button class="h4m" data-dzgo="' + esc(m.n) + '"><span class="t">' + coin(m.n) + '<b>' + esc(m.n) + '</b><span class="p">' + esc(m.bid || m.px || '') + '<small class="' + (ch >= 0 ? 'u' : 'd') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch).toFixed(2) + '%</small></span></span><span><span class="h4st ' + x.k + '">' + esc(x.r) + '</span><p>' + esc(x.s) + '</p></span>' +
+        (m.cp != null ? '<span class="f"><span>' + m.cw + ' won, ' + m.cl + ' lost today</span><b class="' + (m.cp < 0 ? 'd' : 'u') + '">' + usd(m.cp) + '</b></span>' : '') + '</button>';
+    }).join('') + '</div>';
+    out += '<div class="h4r">';
+    if (cashOn()) { var q = s.cash, nn = q.w + q.l; out += '<section class="h4c"><h3>$' + (+q.t.toFixed(2)) + ' mode today<small>bot trades only</small></h3><div class="h4big ' + (q.p < 0 ? 'd' : 'u') + '">' + usd(q.p) + '</div>' + (nn ? '<div class="h4bar"><i style="width:' + (q.w / nn * 100) + '%"></i>' + (q.l ? '<em></em>' : '') + '</div><div class="h4wl"><span>' + q.w + ' won</span><span>' + Math.round(q.w / nn * 100) + '% wins</span><span>' + q.l + ' lost</span></div>' : '<div class="h4e">No finished trades yet today.</div>') + '</section>'; }
+    out += '<section class="h4c"><h3>Open trades' + (tr.length ? '<button data-tab="trades">See all ' + tr.length + '</button>' : '') + '</h3>' + (tr.length ? tr.slice(0, 4).map(function (t) { var mk = (s.markets || []).filter(function (y) { return y.sym === t.sym; })[0]; return '<div class="h4t"><span>' + esc(mk ? mk.n : t.sym) + ' ' + esc(t.side) + '</span><b class="' + (t.up ? 'u' : 'd') + '">' + esc(t.pl) + '</b><small>' + t.vol + ' lot, ' + (t.app || !t.bot ? 'yours' : 'bot') + '</small></div>'; }).join('') : '<div class="h4e">Nothing open right now.</div>') + '</section>';
+    out += '<section class="h4c"><h3>Protection</h3>' + safetyStrip() + '</section></div>';
+    out += '<div class="h4sc">' + [['perf', 'Results'], ['a9', 'Patterns'], ['markets', 'Scan'], ['news', 'News']].map(function (x) { return '<button data-tab2="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="h4r2">';
     var f = (s.feed || []).slice(0, 6);
-    if (f.length) out += '<div class="dzh">AXON decisions<small>live</small></div><div class="dzcard dzfeed">' + f.map(function (e) { var d = new Date((e.t || 0) * 1000), x = String(e.x || ''); return '<div><time>' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '</time><span class="' + (/REFUSED|BLOCK|BREAKER|LOSS|STOP/.test(x) ? 'r' : /LOCK|BUY|SELL|OPEN|BIG|CYCLE:/.test(x) ? 'g' : '') + '">' + esc(x.slice(0, 140)) + '</span></div>'; }).join('') + '</div>';
+    if (f.length) out += '<section class="h4c"><h3>What the bot did</h3><div class="dzfeed">' + f.map(function (e) { var d = new Date((e.t || 0) * 1000), x = String(e.x || ''); return '<div><time>' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '</time><span class="' + (/REFUSED|BLOCK|BREAKER|LOSS|STOP/.test(x) ? 'r' : /LOCK|BUY|SELL|OPEN|BIG|CYCLE:/.test(x) ? 'g' : '') + '">' + esc(x.slice(0, 140)) + '</span></div>'; }).join('') + '</div></section>';
     if (!newsD && !newsBusy && !newsErr) setTimeout(function () { newsLoad(false); }, 30);
     var nw = newsD ? (newsD.items || []).filter(function (n) { return n.big; })[0] || (newsD.items || [])[0] : null;
-    if (nw) out += '<div class="dzh">Today’s market brief</div><div class="dznews">' + (nw.big ? '<span class="bn">🔥 Breaking news</span>' : '') + '<small>' + esc(nw.source || '') + ' · ' + agoTxt(nw.t) + '</small><h3>' + esc(nw.title || '') + '</h3>' + ((nw.m || []).length ? '<p>Moves: ' + (nw.m || []).map(esc).join(', ') + '</p>' : '') + '<button class="dzbtn" style="margin-top:14px" data-tab2="news">All news</button></div>';
+    if (nw) out += '<section class="h4c"><h3>' + (nw.big ? 'Breaking news' : 'Market news') + '<button data-tab2="news">All news</button></h3><div class="h4e"><small>' + esc(nw.source || '') + ' · ' + agoTxt(nw.t) + '</small><b style="display:block;font-size:17px;line-height:1.4;color:#F4EFE3;margin:6px 0 8px">' + esc(nw.title || '') + '</b>' + ((nw.m || []).length ? 'Moves: ' + (nw.m || []).map(esc).join(', ') : '') + '</div></section>';
+    out += '</div></div>';
     return out;
   }
   var dzCat = 'ALL';
@@ -3017,7 +3058,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
     if (S && (tab === 'mkt' || tab === 'sym')) rp += hotCard(tab === 'mkt' ? mkN : '') || (tab === 'mkt' ? hotCard() : '');
     document.body.classList.toggle('cchome', tab === 'home' && wide()); ccTick();
     var hlBan = S && S.hl ? '<div class="alert bad"><b>⛔ ' + esc(S.hl) + '</b><br>Applies to your trades too. Closing trades still works.</div>' : '';
-    document.body.classList.add('dz'); document.body.classList.toggle('dzn', /^(home|mk2|me)$/.test(tab));
+    document.body.classList.add('dz'); document.body.classList.toggle('dzn', /^(home|mk2|me)$/.test(tab)); document.body.classList.toggle('dzh4', tab === 'home');
     var body = tab === 'home' ? dzHome() : tab === 'mk2' ? dzMarkets() : tab === 'me' ? dzMe() : tab === 'markets' ? scanUpload() + scanHtml() : tab === 'a9' ? ccHead('Patterns', 'the app reads every chart') + '<section class="ccp ccbr"><b>Chart read · ' + esc(curA9() ? curA9().n : '') + ' · ' + esc(String(a9tf2).toUpperCase()) + '</b><p class="cread" data-m="' + esc(curA9() ? curA9().n : '') + '" style="font-size:14px;color:#EDE6D3">' + esc(readText(curA9() || {}, cRead[curA9() ? curA9().n : ''])) + '</p></section>' + patternsHtml() + a9Tab() : tab === 'perf' ? ccHead('AI Analytics', 'strategy tournament') + tourHtml() + perfTab() : tab === 'risk' ? riskTab() : tab === 'alerts' ? alertsTab() : tab === 'about' ? aboutTab() : tab === 'news' ? worldNews() : tab === 'growth' ? growthTab() : tab === 'signals' ? signalsWrap() : tab === 'chat' ? chatTab() : tab === 'news' ? worldNews() : tab === 'trades' ? ccHead('Trade Journal', 'every trade · straight from MT5') + tradesTab() : tab === 'mkt' ? market() : tab === 'sym' ? symView() : settings(); if (tab !== 'home' && hlBan) body = hlBan + body;
     var html = rp + body + askSheet();
     if (html === lastHtml) return;          // nothing changed - leave the screen alone (no flicker)
@@ -3190,7 +3231,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       send(b.dataset.cmd, b.dataset.msg);
     }
   });
-  function setNav() { var t = { mkt: 'mk2', sym: 'mk2', growth: 'mk2', markets: 'me', accts: 'me', settings: 'me', chat: 'home', news: 'home', a9: 'me', perf: 'me' }[tab] || tab; document.querySelectorAll('nav button').forEach(function (n) { n.classList.toggle('on', n.dataset.tab === t); }); }
+  function setNav() { var t = { mkt: 'mk2', sym: 'mk2', growth: 'mk2', markets: 'me', accts: 'me', settings: 'me', chat: 'home', news: 'home', a9: 'me', perf: 'me' }[tab] || tab; var dk = innerWidth >= 1000 && document.querySelector('nav .dk[data-tab2="' + tab + '"]'); document.querySelectorAll('nav button').forEach(function (n) { n.classList.toggle('on', dk ? n === dk : n.dataset.tab === t); }); }
   document.querySelector('header .brand').addEventListener('click', function () { if (U && KEY) { tab = tab === 'accts' ? 'home' : 'accts'; menuOpen = -1; if (tab === 'accts') peekAll(); setNav(); render(); window.scrollTo(0, 0); } });
   document.addEventListener('click', function (e) { if (e.target.classList && e.target.classList.contains('sheetbg')) { ask = null; render(); } });
   document.addEventListener('click', function () { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }, { once: true });
