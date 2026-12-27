@@ -895,7 +895,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '17.2.0';
+  var APP_VER = '17.3.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -1107,7 +1107,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
           if (shownMsg !== null && d.msg && d.msg !== shownMsg && Date.now() - lastSent < 90000 && !/^AXON-9 (SCALP|HOLD)/.test(d.msg)) { reply = d.msg; replyT = Date.now(); tradeWait = 0; }   // v3.4.5: the bot's answer shows here, not on Telegram
           shownMsg = d.msg || '';
           if (!d.tgmute && store.get('axtg345') !== '1') { store.set('axtg345', '1'); send('/tgoff', 'Signals & trades now come to this app (Telegram only for emergencies)'); }
-          var RMV = { test: function (n) { return !/^[.#]?(GOLD|XAUUSD|BTC)/i.test(n || ''); } };   // v17.1: GOLD and BTC only, whatever the bot sends. Open trades on other markets still show under Trades
+          var RMV = { test: function (n) { return !/^[.#]?(GOLD|XAUUSD|BTC|V75|Volatility 75 Index)/i.test(n || ''); } };   // v17.1: GOLD and BTC only, whatever the bot sends. Open trades on other markets still show under Trades
           if (d.watch) d.watch = d.watch.filter(function (w) { return !RMV.test(w.s); });
           if (d.markets) d.markets = d.markets.filter(function (m) { return !RMV.test(m.n); });
           if (d.rad) d.rad = d.rad.filter(function (r) { return !RMV.test(r.m); });
@@ -1136,7 +1136,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
   function signInView() {
     var c = authMode === 'up';
-    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>GOLD + BTC · AI AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
+    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>GOLD + BTC + V75 · AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
       '<div class="card"><div class="seg"><button class="' + (!c ? 'on' : '') + '" data-auth="in">Sign in</button><button class="' + (c ? 'on' : '') + '" data-auth="up">Create account</button></div>' +
       '<div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" value="' + esc(store.get('axlastemail') || '') + '"></div>' +
       '<div class="field"><label for="pw">Password' + (c ? ' · at least 6 characters' : '') + '</label><input id="pw" type="password" autocomplete="' + (c ? 'new-password' : 'current-password') + '"><button class="eye" id="eye" type="button">Show</button></div>' +
@@ -1219,8 +1219,8 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   function digitsOf(m) { var s = String(m.bid || m.px || '').replace(/[ ,]/g, ''), i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; }
   function fmtP(m, p) { return isFinite(p) ? Number(p).toLocaleString('en-US', { minimumFractionDigits: digitsOf(m), maximumFractionDigits: digitsOf(m) }).replace(/,/g, ' ') : '–'; }
   var MCOL = { US500: '#7FD1FF', JP225: '#FF7A90', GER40: '#9AA8C0', Gold: '#E8B33A', GOLD: '#E8B33A', NAS100: '#F1B877', US30: '#7F9CFF', BTC: '#F7931A', ETH: '#A8B8FF', USDJPY: '#F06A57', GBPJPY: '#C77DFF', EURJPY: '#5EE6A8' };
-  var MNAME = { US500: 'S&P 500 Index', JP225: 'Japan 225 (Nikkei)', GOLD: 'Gold / US Dollar', Gold: 'Gold / US Dollar', NAS100: 'Nasdaq 100 Index', US30: 'Dow Jones 30 Index', BTC: 'Bitcoin / US Dollar', USDJPY: 'US Dollar / Japanese Yen', GBPJPY: 'British Pound / Japanese Yen', EURJPY: 'Euro / Japanese Yen', GER40: 'Germany 40 Index', ETH: 'Ethereum / US Dollar' };
-  var MICO = { US500: '🇺🇸', JP225: '🇯🇵', GER40: '🇩🇪', Gold: '🥇', GOLD: '🥇', NAS100: '🇺🇸', US30: '🇺🇸', BTC: '₿', ETH: 'Ξ', USDJPY: '💴', GBPJPY: '💷', EURJPY: '💶' };
+  var MNAME = { US500: 'S&P 500 Index', JP225: 'Japan 225 (Nikkei)', GOLD: 'Gold / US Dollar', Gold: 'Gold / US Dollar', NAS100: 'Nasdaq 100 Index', US30: 'Dow Jones 30 Index', BTC: 'Bitcoin / US Dollar', V75: 'Volatility 75 Index', USDJPY: 'US Dollar / Japanese Yen', GBPJPY: 'British Pound / Japanese Yen', EURJPY: 'Euro / Japanese Yen', GER40: 'Germany 40 Index', ETH: 'Ethereum / US Dollar' };
+  var MICO = { US500: '🇺🇸', JP225: '🇯🇵', GER40: '🇩🇪', Gold: '🥇', GOLD: '🥇', NAS100: '🇺🇸', US30: '🇺🇸', BTC: '₿', V75: '📈', ETH: 'Ξ', USDJPY: '💴', GBPJPY: '💷', EURJPY: '💶' };
   function closedM(m) { return (m.pa || {}).tickAge > 600; }
   function spark(m) {
     var b = barsOf(m.n, 'm15').slice(-36);
@@ -2153,7 +2153,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
       '<div class="gsig ' + (dg17 ? dg17.k + (dg17.k === 'w' ? ' w17' : '') : ring17 === 'BUY' ? 'b' : ring17 === 'SELL' ? 's' : 'w w17') + '"' + (ring17.length > 8 ? ' style="font-size:.8em"' : '') + '><small>' + (dg17 ? 'THE BOT IS' : ok17 ? 'CONFIRMED' : 'LOOKING FOR A TRADE') + '</small><b>' + esc(ring17) + '</b></div>' +
       (r ? (lock17 ? '<button class="gex offl" style="width:100%;margin-top:10px" disabled>' + esc(lock17) + '</button>' : /^(BUY|SELL)$/.test(tdir) ? '<button class="gex ' + (act17 ? (tdir === 'SELL' ? 's' : '') : 'any17') + '" style="width:100%;margin-top:10px" data-sigconfirm="1" data-confirm="' + esc(cf17 + tdir + ' ' + sgN + ' × ' + sgLot.toFixed(2) + ' ' + m.n + ' – SL ' + r.sl + ', TP ' + r.t1 + ' / ' + r.t2 + '?') + '">' + bt17 + '</button>' : (conn().k === 'ok' ? '<button class="gex offl" style="width:100%;margin-top:10px" disabled>No direction yet – wait for BUY or SELL</button>' : '<button class="gex offl" style="width:100%;margin-top:10px" disabled>⛔ MT5 OFFLINE – no trading</button>')) : '') +
       '<div class="gbox"><div class="row"><span>Checks that agree</span><b class="gcf">' + (displayConf === null ? '—' : displayConf + '%') + '</b></div><div class="gbar"><i style="width:' + (displayConf || 0) + '%"></i></div><small style="display:block;margin-top:6px;font-size:11px;color:#8FA398">How many trend checks point the same way. It is not your chance of winning.</small></div>' +
-      '</div>' + (cashOn() ? '<div class="gpan" style="margin-top:12px"><b class="gt">$' + (+S.cash.t.toFixed(2)) + ' mode today</b><div class="row" style="padding:6px 0"><span>Won / lost</span><b>' + S.cash.w + ' / ' + S.cash.l + '</b></div><div class="row" style="padding:6px 0"><span>Result</span><b class="' + (S.cash.p < 0 ? 'down' : 'up') + '">' + (S.cash.p < 0 ? '−$' : '+$') + Math.abs(S.cash.p).toFixed(2) + '</b></div><small style="display:block;margin-top:4px;font-size:11px;color:#8FA398">Closes at +$' + S.cash.t.toFixed(2) + ', stops near −$' + S.cash.s.toFixed(2) + ', then starts again.</small></div>' : '') + '<div class="gpan" style="margin-top:12px"><b class="gt">Protection</b>' + safetyStrip() + '</div>';
+      '</div>' + (cashOn() ? '<div class="gpan" style="margin-top:12px"><b class="gt">$' + (+S.cash.t.toFixed(2)) + ' mode today</b><div class="row" style="padding:6px 0"><span>Won / lost</span><b>' + S.cash.w + ' / ' + S.cash.l + '</b></div><div class="row" style="padding:6px 0"><span>Result</span><b class="' + (S.cash.p < 0 ? 'down' : 'up') + '">' + (S.cash.p < 0 ? '−$' : '+$') + Math.abs(S.cash.p).toFixed(2) + '</b></div>' + (S.markets || []).filter(function (x) { return x.cp != null; }).map(function (x) { return '<div class="row" style="padding:6px 0"><span>' + esc(x.n) + ' <small style="color:#8FA398">' + x.cw + ' won, ' + x.cl + ' lost</small></span><b class="' + (x.cp < 0 ? 'down' : 'up') + '">' + (x.cp < 0 ? '−$' : '+$') + Math.abs(x.cp).toFixed(2) + '</b></div>'; }).join('') + '<small style="display:block;margin-top:4px;font-size:11px;color:#8FA398">Closes at +$' + S.cash.t.toFixed(2) + ', stops near −$' + S.cash.s.toFixed(2) + ', then starts again.</small></div>' : '') + '<div class="gpan" style="margin-top:12px"><b class="gt">Protection</b>' + safetyStrip() + '</div>';
     var out = '<div class="g3"><div class="gcol">' + left + '</div><div class="gcol">' + center + '</div><div class="gcol">' + right + '</div></div>';   // v14.0: clean - no trends box, history or indicator tiles
     return out;
   }
@@ -2538,7 +2538,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 
   //--- v14.0 money icons
   function coin(n, sz) {
-    var k = n === 'GOLD' ? ['c-gold', 'Au'] : n === 'BTC' ? ['c-btc', '₿'] : n === 'USDJPY' ? ['c-usd', '$'] : n === 'GBPJPY' ? ['c-gbp', '£'] : n === 'EURJPY' ? ['c-eur', '€'] : /US30|NAS|GER|US500|JP225/.test(n) ? ['c-idx', n === 'US30' ? '30' : n === 'GER40' ? '40' : n === 'US500' ? '500' : n === 'JP225' ? '225' : '100'] : ['c-usd', '$'];
+    var k = n === 'GOLD' ? ['c-gold', 'Au'] : n === 'BTC' ? ['c-btc', '₿'] : n === 'V75' ? ['c-idx', '75'] : n === 'USDJPY' ? ['c-usd', '$'] : n === 'GBPJPY' ? ['c-gbp', '£'] : n === 'EURJPY' ? ['c-eur', '€'] : /US30|NAS|GER|US500|JP225/.test(n) ? ['c-idx', n === 'US30' ? '30' : n === 'GER40' ? '40' : n === 'US500' ? '500' : n === 'JP225' ? '225' : '100'] : ['c-usd', '$'];
     return '<span class="coin ' + k[0] + (sz ? ' ' + sz : '') + '" aria-hidden="true">' + k[1] + '</span>';
   }
   //--- v14.0 SCANNER: every market scanned live, ranked, with entry / stop / target and one tap to trade
@@ -2687,7 +2687,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
 
   //--- v14.3 market open / closed + "set SL/TP on all positions"
   function mkClosed(m) { return !!m && (Number((m.pa || {}).tickAge) > 180 || /market closed|no fresh prices|no prices/i.test((m.why || '') + ' ' + (m.aw || '') + ' ' + (m.aiw || ''))); }
-  function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (m.n === 'BTC' ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' Only BTC trades on weekends.</div>'; }
+  function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (/^(BTC|V75)$/.test(m.n) ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' BTC and V75 trade on weekends.</div>'; }
   function modAllBox() {
     var tr = S.trades || [], g = {};
     tr.forEach(function (t) { g[t.sym] = (g[t.sym] || 0) + 1; });
@@ -2701,7 +2701,7 @@ nav#dzbar button.dzc svg{width:32px;height:32px}
   }
 
   //--- v14.6 AXON-9's OWN BRAIN (free, no key): answers from live MT5 data + chart reader + news, and reads chart pictures itself
-  var MKRX = [['GOLD', /gold|xau/i], ['BTC', /btc|bitcoin|crypto/i], ['NAS100', /nas|nasdaq|ustec|tech/i], ['US30', /us ?30|dow/i], ['GER40', /ger|dax|de ?30|de ?40|germany/i], ['US500', /us ?500|s&p|spx|sp ?500/i], ['JP225', /jp ?225|nikkei|japan ?225/i],
+  var MKRX = [['GOLD', /gold|xau/i], ['BTC', /btc|bitcoin|crypto/i], ['V75', /v ?75|volatility/i], ['NAS100', /nas|nasdaq|ustec|tech/i], ['US30', /us ?30|dow/i], ['GER40', /ger|dax|de ?30|de ?40|germany/i], ['US500', /us ?500|s&p|spx|sp ?500/i], ['JP225', /jp ?225|nikkei|japan ?225/i],
     ['USDJPY', /usd ?jpy|dollar.?yen|usdjpy/i], ['GBPJPY', /gbp ?jpy|pound.?yen|gbpjpy/i], ['EURJPY', /eur ?jpy|euro.?yen|eurjpy/i]];
   function mkOfText(q) { for (var i = 0; i < MKRX.length; i++) if (MKRX[i][1].test(q || '')) return MKRX[i][0]; return ''; }
   function mkObj(n) { return (S && S.markets || []).filter(function (x) { return x.n === n; })[0]; }
