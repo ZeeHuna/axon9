@@ -930,7 +930,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '17.4.0';
+  var APP_VER = '17.5.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -2068,6 +2068,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
     if (!S.auto) return { r: 'AUTO OFF', s: 'Tap AUTO on the Home page to start the bot', t: 'auto off', k: 'w' };
     if (open) return { r: 'IN A ' + open.side, s: 'Bot trades now ' + (S.cash.o < 0 ? '−$' : '+$') + Math.abs(S.cash.o).toFixed(2) + ' · closes at +$' + S.cash.t.toFixed(2), t: 'in a ' + open.side.toLowerCase(), k: open.side === 'BUY' ? 'b' : 's' };
     if (/^paused/.test(m.pw || '')) return { r: 'PAUSED', s: m.pw.replace(/^paused: /, ''), t: 'paused', k: 'w' };
+    if (/^looking/.test(m.pw || '')) return { r: 'LOOKING', s: m.pw.replace(/^looking: (.)/, function (z, c) { return c.toUpperCase(); }), t: 'looking', k: 'w' };
     if (side) return { r: 'NEXT: ' + side, s: /^next trade/.test(m.pw || '') ? m.pw.replace(/(\d+) s$/, function (z, n) { return +n > 90 ? 'about ' + Math.round(n / 60) + ' min' : z; }).replace(/^n/, 'N') : 'Opening a trade', t: 'next: ' + side.toLowerCase(), k: side === 'BUY' ? 'b' : 's' };
     return { r: 'STARTING', s: m.pw || 'Loading prices', t: 'starting', k: 'w' };
   }
@@ -2998,11 +2999,11 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   }
   function dzHome() {
     var s = S, pl = sumPL(), tr = s.trades || [], c = conn(), ms = (s.markets || []).filter(function (x) { return !x.off; }), nOpen = ms.filter(function (m) { return !mkClosed(m); }).length;
-    var bad = c.k !== 'ok', say = bad ? 'MT5 is offline. Check the computer' : s.kill ? 'Stopped. Press Start to trade again' : s.auto ? 'Bot is on, watching ' + nOpen + ' open market' + (nOpen === 1 ? '' : 's') : 'AUTO is off. You trade, the bot advises';
+    var bad = c.k !== 'ok', warnA = !bad && !s.kill && !s.auto ? '<div class="alert warn" style="margin:0"><b>AUTO is off, so the bot is not trading.</b> Press Turn AUTO on to start it.</div>' : '', say = bad ? 'MT5 is offline. Check the computer' : s.kill ? 'Stopped. Press Start to trade again' : s.auto ? 'Bot is on, watching ' + nOpen + ' open market' + (nOpen === 1 ? '' : 's') : 'AUTO is off. You trade, the bot advises';
     var out = '<div class="h4"><div class="h4top">' + dzTop().replace('<div class="dzt">', '').replace(/<\/div>$/, '') + '</div>';
-    out += '<section class="h4c h4hero"><div><div class="h4say' + (bad ? ' bad' : s.auto && !s.kill ? '' : ' off') + '">' + say + '</div><div class="h4lab">Balance</div><div class="h4bal">' + esc(s.bal || s.eq || '–') + '</div><div class="h4sub"><span>Today <b class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</b></span><span>Open trades <b class="' + (pl >= 0 ? 'u' : 'd') + '">' + tr.length + ' (' + usd(pl) + ')</b></span></div></div><div class="h4act">' +
+    out += warnA + '<section class="h4c h4hero"><div><div class="h4say' + (bad ? ' bad' : s.auto && !s.kill ? '' : ' off') + '">' + say + '</div><div class="h4lab">Balance</div><div class="h4bal">' + esc(s.bal || s.eq || '–') + '</div><div class="h4sub"><span>Today <b class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</b></span><span>Open trades <b class="' + (pl >= 0 ? 'u' : 'd') + '">' + tr.length + ' (' + usd(pl) + ')</b></span></div></div><div class="h4act">' +
       (s.kill ? '<button class="on w" data-confirm="START: unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…">Start the bot</button>' :
-       '<button class="w ' + (s.auto ? 'on' : '') + '" data-cmd="' + (s.auto ? '/signals' : '/auto') + '" data-confirm="' + (s.auto ? 'Switch AUTO OFF?' : 'Switch AUTO ON? AXON-9 trades by itself.') + '" data-msg="' + (s.auto ? 'Auto OFF…' : 'Auto ON…') + '">AUTO is ' + (s.auto ? 'ON' : 'OFF') + '</button>') +
+       '<button class="w ' + (s.auto ? 'on' : '') + '" data-cmd="' + (s.auto ? '/signals' : '/auto') + '" data-confirm="' + (s.auto ? 'Turn AUTO OFF? The bot will stop opening trades until you turn it on again.' : 'Turn AUTO ON? AXON-9 trades by itself.') + '" data-msg="' + (s.auto ? 'Auto OFF…' : 'Auto ON…') + '">' + (s.auto ? 'AUTO is ON (press to turn off)' : 'Turn AUTO on') + '</button>') +
       '<button data-tab="chat">Ask AXON</button><button class="x" data-confirm="STOP: close ALL trades and lock Auto?" data-cmd="/kill" data-msg="Stopping…">Stop all</button></div></section>';
     out += '<div class="h4ms">' + ms.map(function (m) {
       var x = stateOf(m), ch = +m.chg || 0;
