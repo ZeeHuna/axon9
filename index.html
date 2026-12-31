@@ -828,6 +828,8 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
 .h4hero{display:grid;gap:20px}.h4bal{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.05;color:#F4EFE3;margin:6px 0 10px}.h4lab{font-size:14px;color:#8C9891}
 .h4sub{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:#A9B5AE}.h4 .u{color:#3DCB8A}.h4 .d{color:#F27C6B}
 .h4say{display:flex;align-items:center;gap:10px;font-size:15px;color:#C9D1CC;margin-bottom:14px}.h4say:before{content:'';width:10px;height:10px;border-radius:50%;background:#3DCB8A;flex:none}.h4say.off:before{background:#8C9891}.h4say.bad:before{background:#F27C6B}
+.msw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#111613;border:1px solid #2F3833;border-radius:14px}.msw.one{grid-template-columns:1fr}.msw button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:15px 10px;border-radius:11px;font-size:17px;font-weight:600;color:#A9B5AE}.msw .on{background:#1D5B3D;color:#F2FFF8}.mswt{margin:10px 2px 0;font-size:14px;color:#A9B5AE;line-height:1.4}.h4act2{align-self:center}.h4act2 .x{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;margin-top:14px;padding:13px;border-radius:12px;font-size:15px;font-weight:600;background:#3A1E1B;color:#FF9A8B}.msw button:focus-visible,.h4act2 .x:focus-visible,.sgt:focus-visible{outline:2px solid #E3A35E;outline-offset:2px}
+.sgc h2{margin:16px 0 8px;font-size:25px;letter-spacing:-.01em;color:#D5DCD8}.sgc.b h2{color:#5BDFA0}.sgc.s h2{color:#FF9A8B}.sgc.b{border-color:#2B6B4B}.sgc.s{border-color:#7A3A32}.sgc p{margin:0;font-size:15px;line-height:1.45;color:#A9B5AE}.sgh{display:flex;align-items:center;gap:12px;font-size:18px;color:#F4EFE3}.sgh>span:last-child{margin-left:auto;font-size:16px}.sgl{margin-top:12px;display:flex;align-items:baseline;gap:12px}.sgl b{font-size:22px;color:#F4EFE3}.sgl span{font-size:14px;color:#E3A35E}.sgc dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}.sgc dt{font-size:13px;color:#8C9891}.sgc dd{margin:3px 0 0;font-size:15px;font-weight:600;color:#F4EFE3}.sgc .sgt{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;margin-top:16px;padding:15px;border-radius:12px;font-size:17px;font-weight:700}.sgt.b{background:#3DCB8A;color:#06150D}.sgt.s{background:#F06A57;color:#1E0805}.sgc .sgn{margin-top:10px;font-size:13px}
 .h4act{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.h4act button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:15px 12px;border-radius:12px;font-size:15px;font-weight:600;background:#262E2A;color:#F4EFE3}.h4act .on{background:#1D3B2B;color:#5BDFA0}.h4act .x{background:#3A1E1B;color:#FF9A8B}.h4act .w{grid-column:1/-1}
 .h4act button:focus-visible,.h4m:focus-visible,.h4sc button:focus-visible{outline:2px solid #E3A35E;outline-offset:2px}
 .h4ms{display:grid;gap:12px}.h4m{all:unset;cursor:pointer;box-sizing:border-box;display:grid;gap:12px;background:#1B211E;border:1px solid #28302C;border-radius:18px;padding:18px;min-width:0}.h4m:hover{border-color:#4A3A28}
@@ -912,16 +914,11 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
 <main id="view"></main>
 <nav id="dzbar">
   <div class="nlogo"><img src="bp-icon.png?v=2" alt="">AXON-9 Pro</div>
-  <button data-tab="home" class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
-  <button data-tab="mk2" aria-label="Markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Markets</span></button>
-  <button data-tab="signals" aria-label="Trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Trade</span></button>
+  <button data-tab="home" class="on" aria-label="Auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Auto</span></button>
+  <button data-tab="signals" aria-label="Signals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Signals</span></button>
   <button data-tab="trades" aria-label="My trades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>My trades</span></button>
+  <button data-tab2="perf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Results</span></button>
   <button data-tab="me" aria-label="Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Profile</span></button>
-  <button class="dk" data-tab2="perf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Results</span></button>
-  <button class="dk" data-tab2="a9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l5-9 4 5 3-6 6 10"/></svg><span>Patterns</span></button>
-  <button class="dk" data-tab2="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>Scan a chart</span></button>
-  <button class="dk" data-tab2="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>World news</span></button>
-  <button class="dk" data-tab2="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ask AXON</span></button>
   <button class="dk" data-tab2="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></button>
 </nav>
 <div id="toast" class="toast"></div>
@@ -930,7 +927,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '17.7.0';
+  var APP_VER = '18.0.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -1012,6 +1009,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   var lastSent = 0, wantSig = 0, shownMsg = null, reply = '', replyT = 0, tradeWait = 0;
   function send(c, msg) {
     if (!U || !KEY || !DB) return;
+    if (/^\/(ptrade|trade|buy|sell|tsym)\b/i.test(c)) { toast('AXON-9 only trades its own signals'); return; }
     if (/^\/(ptrade|trade)\b/i.test(c)) {   // v14.8: same-order lock REMOVED; a market whose smallest lot is above the 0.02 cap is refused here with the reason
       var ow = c.split(' '), om = (S.markets || []).filter(function (x) { return x.n === ow[1]; })[0];
       if (customIndex(om) && ow.length > 3) { var requested = +ow[3]; if (!Number.isFinite(requested) || requested < minOf(om) || requested > Math.min(capOf(om), om.maxLot || 100)) { toast('Order blocked: requested lot outside permitted range or below MT5 minimum'); return; } } else if (om && +om.vmin > 0.02 && ow.length > 3) { ow[3] = Math.min(IDX_LOT, Math.max(+om.vmin, +ow[3] || 0)).toFixed(2); c = ow.join(' '); toast(om.n + ': ' + ow[3] + ' lot per position (allowed ' + (+om.vmin).toFixed(2) + '–' + IDX_LOT.toFixed(2) + ')'); }   // v15.1: your own order goes at the broker minimum (bot trades stay at 0.02 max)
@@ -1660,7 +1658,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
       '<button class="btn ghost full" style="margin-top:8px" data-sigcancel="1">Cancel</button>' +
       '<div class="note"><b>AI Analysis Notes</b><p>' + analysisNote(r, m) + '</p></div></div>';
   }
-  function signalsWrap() { return signals(); }
+  function signalsWrap() { return sigPage(); }
   //--- v4.0 PROOF: report card per setup + execution report + CSV export
   function proofCards() {
     var c = S.card || [], e = S.exe || [], out = '';
@@ -2066,7 +2064,8 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   function cashOn() { return !!(S && S.cash && S.cash.on); }
   function doing(m) {
     var open = ((S && S.trades) || []).filter(function (t) { return t.bot && !t.app && String(t.sym) === String(m.sym); })[0], side = m.cd > 0 ? 'BUY' : m.cd < 0 ? 'SELL' : '';
-    if (!S.auto) return { r: 'AUTO OFF', s: 'Tap AUTO on the Home page to start the bot', t: 'auto off', k: 'w' };
+    if (S.kill) return { r: 'STOPPED', s: 'Press Start the bot to hunt again', t: 'stopped', k: 'w' };
+    if (!S.auto && !open) return { r: m.sd ? (m.sd > 0 ? 'BUY SIGNAL' : 'SELL SIGNAL') : 'NO SIGNAL YET', s: 'Signals mode. See the Signals page', t: 'auto off', k: 'w' };
     if (open) return { r: 'BOT IN A ' + open.side, s: 'Bot trades now ' + (S.cash.o < 0 ? '−$' : '+$') + Math.abs(S.cash.o).toFixed(2) + (runOn() ? ' · no fixed target, the stop follows the price' : ' · closes at +$' + S.cash.t.toFixed(2)), t: 'bot in a ' + open.side.toLowerCase(), k: open.side === 'BUY' ? 'b' : 's' };
     if (/^paused/.test(m.pw || '')) return { r: 'PAUSED', s: m.pw.replace(/^paused: /, ''), t: 'paused', k: 'w' };
     if (/^looking/.test(m.pw || '')) return { r: 'LOOKING', s: m.pw.replace(/^looking: (.)/, function (z, c) { return c.toUpperCase(); }), t: 'looking', k: 'w' };
@@ -2251,7 +2250,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
         return row; }).join('') + '</table></div>' : '<div class="hempty"><span>〰</span>No open positions</div>';
     else if (tTab === 'pend') body = '<div class="hempty"><span>⏳</span>No pending orders – AXON-9 places market orders only</div>';
     else { var H = PF && PF.hist || []; body = !PF ? '<div class="hempty"><span>🕘</span>History needs AXON-9 bot 5.3 on the PC</div>' : H.length ? '<div class="tblw"><table class="ptbl xt"><tr><th>Symbol</th><th>ID</th><th>Opened</th><th>Closed</th><th>Type</th><th>Volume</th><th>Price</th><th>Strategy</th><th>Profit</th></tr>' + H.map(function (h) { return '<tr><td><b>' + esc(String(h.s).replace(/m$/, '')) + '</b></td><td class="mono">' + h.id + '</td><td class="mono">' + new Date(h.ti * 1000).toLocaleString('en-ZA', { hour12: false }).replace(',', '') + '</td><td class="mono">' + new Date(h.to * 1000).toLocaleString('en-ZA', { hour12: false }).replace(',', '') + '</td><td class="' + (h.d === 'BUY' ? 'blu' : 'down') + '">' + (h.d === 'BUY' ? 'Buy' : 'Sell') + '</td><td class="mono">' + Number(h.v).toFixed(2) + '</td><td class="mono">' + esc(h.pi) + ' → ' + esc(h.po) + '</td><td>' + esc(h.e) + '</td><td class="mono ' + (h.p >= 0 ? 'blu' : 'down') + '">' + money(h.p) + '</td></tr>'; }).join('') + '</table></div>' : '<div class="hempty"><span>🕘</span>No closed trades yet</div>'; }
-    return '<div class="eqg eqg2"><div class="eqright">' + mw + '</div><div class="eqright">' + ord + '</div></div><div class="xpan eqb">' + tabs + sumb + body + '</div>';   // v14.0: no chart here
+    return '<div class="xpan eqb">' + tabs + sumb + body + '</div>';   // v14.0: no chart here
   }
   //------------------------------------------------------------------ 06 PERFORMANCE
   function loadPerf(force) {
@@ -2618,7 +2617,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
       var t = esc(x.t || '').replace(/VERDICT:[^\n]*/i, '').trim(), v = x.r === 'ai' ? (x.v || chatVerdict(x.t)) : null, known = v && mk0.indexOf(v.n) >= 0;
       return '<div class="bub ' + (x.r === 'me' ? 'me' : 'ai') + '">' + (x.img ? '<img src="' + x.img + '" alt="Your chart">' : '') + t +
         (v ? '<div class="vd">' + (known ? coin(v.n, 'sm') : '') + '<b class="' + (v.d === 'BUY' ? 'u' : v.d === 'SELL' ? 'd' : '') + '">' + v.d + ' ' + esc(v.n) + '</b>' + (v.sl ? '<span class="why">SL ' + esc(v.sl) + (v.tp ? ' · TP ' + esc(v.tp) : '') + '</span>' : '') +
-          (known && v.d !== 'WAIT' ? '<button style="background:' + (v.d === 'BUY' ? '#3DCB8A;color:#08130D' : '#F06A57;color:#1A0B08') + '" data-confirm="' + v.d + ' 1 × 0.01 ' + esc(v.n) + ' now?" data-cmd="/trade ' + esc(v.n) + ' ' + v.d + ' 0.01 1" data-msg="Placing ' + v.d + ' ' + esc(v.n) + '…">' + v.d + ' 1 × 0.01</button><button style="background:#2E4739;color:#EDE6D3" data-tab2="signals" data-sctrade="' + esc(v.n) + '">Open in Trade ›</button>' : '') + '</div>' : '') + '</div>';
+          (known && v.d !== 'WAIT' ? '<button style="background:#2E4739;color:#EDE6D3" data-tab2="signals" data-sctrade="' + esc(v.n) + '">Open in Trade ›</button>' : '') + '</div>' : '') + '</div>';
     }).join('');
     if (!chatMsgs.length) log = '<div class="bub ai">Hi champ 👋 I\'m AXON-9. Ask me about any market – “Should I sell GOLD now?”, “What\'s the news?” – or tap 📎 and send a screenshot of your MT5 chart. I read it with your live MT5 data and tell you BUY, SELL or WAIT with the stop and target.</div>';
     if (chatBusy) log += '<div class="bub ai"><span class="dots"><i></i><i></i><i></i></span> reading the market…</div>';
@@ -2694,7 +2693,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
       return '<article class="nwc' + (n.big ? ' big' : '') + '"><div class="meta">' + (n.big ? '<b style="color:#E8C26B">BIG · </b>' : '') + esc(n.source || '') + ' · ' + agoTxt(n.t) + '</div><h3>' + esc(n.title || '') + '</h3>' +
         (imp ? '<div class="imp"><small class="why" style="align-self:center">Moves:</small>' + imp + '</div>' : '') +
         '<div class="row" style="gap:8px;justify-content:flex-start">' + (url ? '<a class="btn ghost" style="height:38px;display:inline-flex;align-items:center" href="' + esc(url) + '" target="_blank" rel="noopener">Read the story ›</a>' : '') +
-        '<button class="btn ghost" style="height:38px" data-tab2="chat" data-chatnews="' + esc(n.title || '') + '">Ask AXON what to do</button></div></article>';
+        '</div></article>';
     }).join('');
     return ccHead('News', 'big world events · your markets') + bar + chips + (newsErr ? '<div class="alert bad">' + esc(newsErr) + '</div>' : '') +
       '<div class="nwl">' + (items || (newsD ? '<div class="why">No big news for this market in the last 48 hours.</div>' : '')) + '</div>' +
@@ -2716,7 +2715,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
       var v = last.v || chatVerdict(last.t), mk0 = (S.markets || []).map(function (x) { return x.n; }), known = v && mk0.indexOf(v.n) >= 0;
       res = '<div class="scres">' + (last.shot ? '<img src="' + last.shot + '" alt="Your chart">' : '') + '<div class="tx">' + esc((last.t || '').replace(/VERDICT:[^\n]*/i, '').trim()) +
         (v ? '<div class="bub" style="max-width:100%;padding:0;background:none;border:0"><div class="vd">' + (known ? coin(v.n, 'sm') : '') + '<b class="' + (v.d === 'BUY' ? 'u' : v.d === 'SELL' ? 'd' : '') + '">' + v.d + ' ' + esc(v.n) + '</b>' + (v.sl ? '<span class="why">SL ' + esc(v.sl) + (v.tp ? ' · TP ' + esc(v.tp) : '') + '</span>' : '') +
-          (known && v.d !== 'WAIT' ? '<button style="background:' + (v.d === 'BUY' ? '#3DCB8A;color:#08130D' : '#F06A57;color:#1A0B08') + '" data-confirm="' + v.d + ' 1 × 0.01 ' + esc(v.n) + ' now?" data-cmd="/trade ' + esc(v.n) + ' ' + v.d + ' 0.01 1" data-msg="Placing ' + v.d + ' ' + esc(v.n) + '…">' + v.d + ' 1 × 0.01</button><button style="background:#2E4739;color:#EDE6D3" data-tab2="chat">Talk about it ›</button>' : '') + '</div></div>' : '') + '</div></div>';
+          (known && v.d !== 'WAIT' ? '<button style="background:#2E4739;color:#EDE6D3" data-tab2="chat">Talk about it ›</button>' : '') + '</div></div>' : '') + '</div></div>';
     }
     if (chatErr && scanShot) res += '<div class="alert bad">' + esc(chatErr) + '</div>';
     return box + res;
@@ -2992,6 +2991,31 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
     var c = conn(), a = (accts().filter(function (x) { return x.k === KEY; })[0] || {});
     return '<div class="dzt"><button class="dzacc" data-tab2="accts"><span class="tg">' + ((S.real != null ? !S.real : /demo|trial/i.test(String(S.srv || S.broker || a.name || ''))) ? 'Demo' : 'Live') + '</span>' + esc(a.name || ('#' + (S.login || ''))) + '<span class="lv' + (c.k === 'ok' ? '' : ' off') + '"></span> ▾</button></div>';
   }
+  function modeSw() {
+    var a = !!S.auto, k = !!S.kill;
+    if (k) return '<div class="msw one"><button class="on" data-confirm="Start AXON-9 again?" data-cmd="/unlock" data-msg="Starting…">Start the bot</button></div><p class="mswt">Everything is stopped.</p>';
+    return '<div class="msw" role="group" aria-label="Mode"><button class="' + (a ? 'on' : '') + '" aria-pressed="' + a + '"' + (a ? '' : ' data-confirm="Switch to AUTO? AXON-9 will trade by itself." data-cmd="/auto" data-msg="Auto ON…"') + '>Auto</button><button class="' + (a ? '' : 'on') + '" aria-pressed="' + !a + '"' + (a ? ' data-confirm="Switch to SIGNALS? AXON-9 stops opening trades by itself and shows you its signals." data-cmd="/signals" data-msg="Signals ON…"' : '') + '>Signals</button></div><p class="mswt">' + (a ? 'AXON-9 trades by itself, 24/7.' : 'AXON-9 shows you its signals. You tap to take them.') + '</p>';
+  }
+  function sigCard(m) {
+    var c = conn(), o = ((S && S.trades) || []).filter(function (t) { return t.bot && !t.app && String(t.sym) === String(m.sym); })[0], x, big, cls = '', txt, ext = '';
+    if (c.k !== 'ok') { big = 'OFFLINE'; txt = 'Start MT5 on the computer.'; }
+    else if (mkClosed(m)) { big = 'CLOSED'; txt = m.n === 'GOLD' ? 'Gold opens again on Sunday about midnight, or after the daily break.' : 'Prices are not moving.'; }
+    else if (S.kill) { big = 'STOPPED'; txt = 'Press Start the bot to hunt again.'; }
+    else if (o) { cls = o.side === 'BUY' ? 'b' : 's'; big = 'IN A ' + o.side; txt = 'Open since ' + (o.ot ? new Date(o.ot * 1000).toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) : 'now') + '. The stop follows the price.';
+      ext = '<dl><div><dt>Now</dt><dd class="' + (o.up ? 'u' : 'd') + '">' + esc(o.pl) + '</dd></div><div><dt>Entry</dt><dd>' + esc(o.open) + '</dd></div><div><dt>Stop</dt><dd>' + esc(o.sl) + '</dd></div></dl>'; }
+    else if (m.sd) { cls = m.sd > 0 ? 'b' : 's'; var sd = m.sd > 0 ? 'BUY' : 'SELL', left = Math.max(0, Math.round(((m.sx || 0) - Date.now() / 1000) / 60)); big = sd + ' SIGNAL'; txt = 'The 55-hour ' + (m.sd > 0 ? 'high' : 'low') + ' is broken, with the trend.';
+      ext = '<dl><div><dt>Entry</dt><dd>' + esc(m.se) + '</dd></div><div><dt>Stop</dt><dd>' + esc(m.ss) + '</dd></div><div><dt>Can lose</dt><dd>$' + (+m.sr || 0).toFixed(2) + '</dd></div></dl>' + (S.auto ? '<p class="sgn">Auto is taking it.</p>' : '<button class="sgt ' + cls + '" data-confirm="Take this ' + sd + ' signal on ' + esc(m.n) + '? ' + (+m.sl || 0) + ' lot. You can lose about $' + (+m.sr || 0).toFixed(2) + '. AXON-9 moves the stop for you." data-cmd="/take ' + esc(m.n) + '" data-msg="Taking the signal…">Take this ' + sd + '</button><p class="sgn">Open for about ' + left + ' more min</p>'); }
+    else if (/^paused/.test(m.pw || '')) { big = 'PAUSED'; txt = m.pw.replace(/^paused: (.)/, function (z, q) { return q.toUpperCase(); }) + '.'; }
+    else { big = 'NO SIGNAL YET'; var px = num(m.bid || m.px), lv = +m.lv || 0; 
+      if (lv > 0 && px > 0 && m.cd) { txt = (m.cd > 0 ? 'Trend is up. Buy signal if a 1-hour candle closes above' : 'Trend is down. Sell signal if a 1-hour candle closes below'); var far = Math.abs(lv - px) / px * 100, done = (m.cd > 0 ? px >= lv : px <= lv); ext = '<div class="sgl"><b>' + lv.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</b><span>' + (done ? 'price is there now' : far.toFixed(2) + '% away') + '</span></div>'; }
+      else txt = m.pw ? m.pw.replace(/^looking: (.)/, function (z, q) { return q.toUpperCase(); }) + '.' : 'Watching the market.'; }
+    return '<section class="h4c sgc ' + cls + '"><div class="sgh">' + coin(m.n) + '<b>' + esc(m.n) + '</b><span>' + esc(m.bid || m.px || '') + '</span></div><h2>' + esc(big) + '</h2><p>' + esc(txt) + '</p>' + ext + '</section>';
+  }
+  function sigPage() {
+    var ms = (S.markets || []).filter(function (x) { return !x.off; });
+    ms.sort(function (a, b) { return (b.sd ? 1 : 0) - (a.sd ? 1 : 0); });
+    return '<div class="h4"><div class="h4top">' + dzTop().replace('<div class="dzt">', '').replace(/<\/div>$/, '') + '</div><section class="h4c">' + modeSw() + '</section><div class="h4ms">' + ms.map(sigCard).join('') + '</div></div>';
+  }
   function usd(v) { v = +v || 0; return (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(2); }
   function stateOf(m) {
     if (mkClosed(m)) return { r: 'CLOSED', s: m.n === 'GOLD' ? 'Opens Sunday about midnight' : 'Prices are not moving', k: 'w' };
@@ -3000,12 +3024,9 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   }
   function dzHome() {
     var s = S, pl = sumPL(), tr = s.trades || [], c = conn(), ms = (s.markets || []).filter(function (x) { return !x.off; }), nOpen = ms.filter(function (m) { return !mkClosed(m); }).length;
-    var bad = c.k !== 'ok', warnA = !bad && !s.kill && !s.auto ? '<div class="alert warn" style="margin:0"><b>AUTO is off, so the bot is not trading.</b> Press Turn AUTO on to start it.</div>' : '', say = bad ? 'MT5 is offline. Check the computer' : s.kill ? 'Stopped. Press Start to trade again' : s.auto ? 'Bot is on, watching ' + nOpen + ' open market' + (nOpen === 1 ? '' : 's') : 'AUTO is off. You trade, the bot advises';
+    var bad = c.k !== 'ok', say = bad ? 'MT5 is offline. Check the computer' : s.kill ? 'Stopped. Press Start to trade again' : s.auto ? 'Bot is on, watching ' + nOpen + ' open market' + (nOpen === 1 ? '' : 's') : 'Signals mode. The bot shows, you tap';
     var out = '<div class="h4"><div class="h4top">' + dzTop().replace('<div class="dzt">', '').replace(/<\/div>$/, '') + '</div>';
-    out += warnA + '<section class="h4c h4hero"><div><div class="h4say' + (bad ? ' bad' : s.auto && !s.kill ? '' : ' off') + '">' + say + '</div><div class="h4lab">Balance</div><div class="h4bal">' + esc(s.bal || s.eq || '–') + '</div><div class="h4sub"><span>Today <b class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</b></span><span>Open trades <b class="' + (pl >= 0 ? 'u' : 'd') + '">' + tr.length + ' (' + usd(pl) + ')</b></span></div></div><div class="h4act">' +
-      (s.kill ? '<button class="on w" data-confirm="START: unlock AXON-9?" data-cmd="/unlock" data-msg="Unlocking…">Start the bot</button>' :
-       '<button class="w ' + (s.auto ? 'on' : '') + '" data-cmd="' + (s.auto ? '/signals' : '/auto') + '" data-confirm="' + (s.auto ? 'Turn AUTO OFF? The bot will stop opening trades until you turn it on again.' : 'Turn AUTO ON? AXON-9 trades by itself.') + '" data-msg="' + (s.auto ? 'Auto OFF…' : 'Auto ON…') + '">' + (s.auto ? 'AUTO is ON (press to turn off)' : 'Turn AUTO on') + '</button>') +
-      '<button data-tab="chat">Ask AXON</button><button class="x" data-confirm="STOP: close ALL trades and lock Auto?" data-cmd="/kill" data-msg="Stopping…">Stop all</button></div></section>';
+    out += '<section class="h4c h4hero"><div><div class="h4say' + (bad ? ' bad' : s.auto && !s.kill ? '' : ' off') + '">' + say + '</div><div class="h4lab">Balance</div><div class="h4bal">' + esc(s.bal || s.eq || '–') + '</div><div class="h4sub"><span>Today <b class="' + ((s.todayPct || 0) >= 0 ? 'u' : 'd') + '">' + esc(s.today || '–') + '</b></span><span>Open trades <b class="' + (pl >= 0 ? 'u' : 'd') + '">' + tr.length + ' (' + usd(pl) + ')</b></span></div></div><div class="h4act2">' + modeSw() + (s.kill ? '' : '<button class="x" data-confirm="STOP: close ALL trades and lock the bot?" data-cmd="/kill" data-msg="Stopping…">Stop all</button>') + '</div></section>';
     out += '<div class="h4ms">' + ms.map(function (m) {
       var x = stateOf(m), ch = +m.chg || 0;
       return '<button class="h4m" data-dzgo="' + esc(m.n) + '"><span class="t">' + coin(m.n) + '<b>' + esc(m.n) + '</b><span class="p">' + esc(m.bid || m.px || '') + '<small class="' + (ch >= 0 ? 'u' : 'd') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch).toFixed(2) + '%</small></span></span><span><span class="h4st ' + x.k + '">' + esc(x.r) + '</span><p>' + esc(x.s) + '</p></span>' +
@@ -3015,7 +3036,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
     if (cashOn()) { var q = s.cash, nn = q.w + q.l; out += '<section class="h4c"><h3>' + (runOn() ? 'Bot since start' : '$' + (+q.t.toFixed(2)) + ' mode today') + '<small>bot trades only</small></h3><div class="h4big ' + (q.p < 0 ? 'd' : 'u') + '">' + usd(q.p) + '</div>' + (nn ? '<div class="h4bar"><i style="width:' + (q.w / nn * 100) + '%"></i>' + (q.l ? '<em></em>' : '') + '</div><div class="h4wl"><span>' + q.w + ' won</span><span>' + Math.round(q.w / nn * 100) + '% wins</span><span>' + q.l + ' lost</span></div>' : '<div class="h4e">No finished trades yet' + (runOn() ? '. The bot waits for a real breakout' : ' today') + '.</div>') + '</section>'; }
     out += '<section class="h4c"><h3>Open trades' + (tr.length ? '<button data-tab="trades">See all ' + tr.length + '</button>' : '') + '</h3>' + (tr.length ? tr.slice(0, 4).map(function (t) { var mk = (s.markets || []).filter(function (y) { return y.sym === t.sym; })[0]; return '<div class="h4t"><span>' + esc(mk ? mk.n : t.sym) + ' ' + esc(t.side) + '</span><b class="' + (t.up ? 'u' : 'd') + '">' + esc(t.pl) + '</b><small>' + t.vol + ' lot, ' + (t.app || !t.bot ? 'yours' : 'bot') + '</small></div>'; }).join('') : '<div class="h4e">Nothing open right now.</div>') + '</section>';
     out += '<section class="h4c"><h3>Protection</h3>' + safetyStrip() + '</section></div>';
-    out += '<div class="h4sc">' + [['perf', 'Results'], ['a9', 'Patterns'], ['markets', 'Scan'], ['news', 'News']].map(function (x) { return '<button data-tab2="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><div class="h4r2">';
+    out += '<div class="h4r2">';
     var f = (s.feed || []).slice(0, 6);
     if (f.length) out += '<section class="h4c"><h3>What the bot did</h3><div class="dzfeed">' + f.map(function (e) { var d = new Date((e.t || 0) * 1000), x = String(e.x || ''); return '<div><time>' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '</time><span class="' + (/REFUSED|BLOCK|BREAKER|LOSS|STOP/.test(x) ? 'r' : /LOCK|BUY|SELL|OPEN|BIG|CYCLE:/.test(x) ? 'g' : '') + '">' + esc(x.slice(0, 140)) + '</span></div>'; }).join('') + '</div></section>';
     if (!newsD && !newsBusy && !newsErr) setTimeout(function () { newsLoad(false); }, 30);
@@ -3032,7 +3053,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
       '<div class="dzcard">' + (ms.map(dzRow).join('') || '<div style="padding:18px;color:#9AA59F">No market here right now.</div>') + '</div>';
   }
   function dzMe() {
-    var rows = [['accts', '👤', 'My accounts', 'Switch MT5 account · add an account'], ['chat', '✦', 'Ask AXON', 'Chat and chart reading'], ['news', '🌍', 'World news', 'Big events that move your markets'], ['markets', '📷', 'Scanner', 'Scan every market · upload a chart picture'], ['a9', '📐', 'Patterns', 'Patterns AXON found'], ['perf', '📊', 'Results', 'Win rate and performance'], ['settings', '⚙️', 'Settings', 'Bot, risk and app settings']];
+    var rows = [['accts', '👤', 'My accounts', 'Switch MT5 account · add an account'], ['news', '🌍', 'World news', 'Big events that move your markets'], ['perf', '📊', 'Results', 'Win rate and performance'], ['settings', '⚙️', 'Settings', 'Bot, risk and app settings']];
     return '<div class="dzme"><i>' + esc(String(U && U.email || 'A').slice(0, 1).toUpperCase()) + '</i><b>' + esc(U && (U.name || String(U.email || '').split('@')[0]) || '') + '</b><small>' + esc(U && U.email || '') + '</small></div>' +
       '<div class="dzcard">' + rows.map(function (r) { return '<button class="dzli" data-tab2="' + r[0] + '"><i>' + r[1] + '</i><span><b>' + r[2] + '</b><small>' + r[3] + '</small></span><em>›</em></button>'; }).join('') + '</div>' +
       '<div class="why" style="text-align:center;margin-top:18px">App ' + APP_VER + ' · bot ' + esc(S.ver || '?') + '</div>';
@@ -3060,7 +3081,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
     if (S && (tab === 'mkt' || tab === 'sym')) rp += hotCard(tab === 'mkt' ? mkN : '') || (tab === 'mkt' ? hotCard() : '');
     document.body.classList.toggle('cchome', tab === 'home' && wide()); ccTick();
     var hlBan = S && S.hl ? '<div class="alert bad"><b>⛔ ' + esc(S.hl) + '</b><br>Applies to your trades too. Closing trades still works.</div>' : '';
-    document.body.classList.add('dz'); document.body.classList.toggle('dzn', /^(home|mk2|me)$/.test(tab)); document.body.classList.toggle('dzh4', tab === 'home');
+    document.body.classList.add('dz'); document.body.classList.toggle('dzn', /^(home|mk2|me|signals)$/.test(tab)); document.body.classList.toggle('dzh4', tab === 'home' || tab === 'signals');
     var body = tab === 'home' ? dzHome() : tab === 'mk2' ? dzMarkets() : tab === 'me' ? dzMe() : tab === 'markets' ? scanUpload() + scanHtml() : tab === 'a9' ? ccHead('Patterns', 'the app reads every chart') + '<section class="ccp ccbr"><b>Chart read · ' + esc(curA9() ? curA9().n : '') + ' · ' + esc(String(a9tf2).toUpperCase()) + '</b><p class="cread" data-m="' + esc(curA9() ? curA9().n : '') + '" style="font-size:14px;color:#EDE6D3">' + esc(readText(curA9() || {}, cRead[curA9() ? curA9().n : ''])) + '</p></section>' + patternsHtml() + a9Tab() : tab === 'perf' ? ccHead('AI Analytics', 'strategy tournament') + tourHtml() + perfTab() : tab === 'risk' ? riskTab() : tab === 'alerts' ? alertsTab() : tab === 'about' ? aboutTab() : tab === 'news' ? worldNews() : tab === 'growth' ? growthTab() : tab === 'signals' ? signalsWrap() : tab === 'chat' ? chatTab() : tab === 'news' ? worldNews() : tab === 'trades' ? ccHead('Trade Journal', 'every trade · straight from MT5') + tradesTab() : tab === 'mkt' ? market() : tab === 'sym' ? symView() : settings(); if (tab !== 'home' && hlBan) body = hlBan + body;
     var html = rp + body + askSheet();
     if (html === lastHtml) return;          // nothing changed - leave the screen alone (no flicker)
@@ -3233,7 +3254,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
       send(b.dataset.cmd, b.dataset.msg);
     }
   });
-  function setNav() { var t = { mkt: 'mk2', sym: 'mk2', growth: 'mk2', markets: 'me', accts: 'me', settings: 'me', chat: 'home', news: 'home', a9: 'me', perf: 'me' }[tab] || tab; var dk = innerWidth >= 1000 && document.querySelector('nav .dk[data-tab2="' + tab + '"]'); document.querySelectorAll('nav button').forEach(function (n) { n.classList.toggle('on', dk ? n === dk : n.dataset.tab === t); }); }
+  function setNav() { var t = { mkt: 'mk2', sym: 'mk2', growth: 'mk2', markets: 'me', accts: 'me', settings: 'me', chat: 'home', news: 'home', a9: 'me', perf: 'me' }[tab] || tab; var dk = document.querySelector('nav [data-tab2="' + tab + '"]'); if (dk && !dk.offsetWidth) dk = null; document.querySelectorAll('nav button').forEach(function (n) { n.classList.toggle('on', dk ? n === dk : n.dataset.tab === t); }); }
   document.querySelector('header .brand').addEventListener('click', function () { if (U && KEY) { tab = tab === 'accts' ? 'home' : 'accts'; menuOpen = -1; if (tab === 'accts') peekAll(); setNav(); render(); window.scrollTo(0, 0); } });
   document.addEventListener('click', function (e) { if (e.target.classList && e.target.classList.contains('sheetbg')) { ask = null; render(); } });
   document.addEventListener('click', function () { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }, { once: true });
