@@ -829,6 +829,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
 .h4sub{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:#A9B5AE}.h4 .u{color:#3DCB8A}.h4 .d{color:#F27C6B}
 .h4say{display:flex;align-items:center;gap:10px;font-size:15px;color:#C9D1CC;margin-bottom:14px}.h4say:before{content:'';width:10px;height:10px;border-radius:50%;background:#3DCB8A;flex:none}.h4say.off:before{background:#8C9891}.h4say.bad:before{background:#F27C6B}
 .msw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#111613;border:1px solid #2F3833;border-radius:14px}.msw.one{grid-template-columns:1fr}.msw button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:15px 10px;border-radius:11px;font-size:17px;font-weight:600;color:#A9B5AE}.msw .on{background:#1D5B3D;color:#F2FFF8}.mswt{margin:10px 2px 0;font-size:14px;color:#A9B5AE;line-height:1.4}.h4act2{align-self:center}.h4act2 .x{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;margin-top:14px;padding:13px;border-radius:12px;font-size:15px;font-weight:600;background:#3A1E1B;color:#FF9A8B}.msw button:focus-visible,.h4act2 .x:focus-visible,.sgt:focus-visible{outline:2px solid #E3A35E;outline-offset:2px}
+.cfr{margin-top:16px;padding-top:14px;border-top:1px solid #28302C}.cfr div{display:flex;justify-content:space-between;font-size:14px;color:#A9B5AE}.cfr b{color:#F4EFE3;font-size:15px}.cfr i{display:block;height:7px;border-radius:9px;background:#262E2A;margin-top:8px;overflow:hidden}.cfr em{display:block;height:100%;background:#3DCB8A;border-radius:9px}.cfr em.s{background:#F06A57}
 .sgc h2{margin:16px 0 8px;font-size:25px;letter-spacing:-.01em;color:#D5DCD8}.sgc.b h2{color:#5BDFA0}.sgc.s h2{color:#FF9A8B}.sgc.b{border-color:#2B6B4B}.sgc.s{border-color:#7A3A32}.sgc p{margin:0;font-size:15px;line-height:1.45;color:#A9B5AE}.sgh{display:flex;align-items:center;gap:12px;font-size:18px;color:#F4EFE3}.sgh>span:last-child{margin-left:auto;font-size:16px}.sgl{margin-top:12px;display:flex;align-items:baseline;gap:12px}.sgl b{font-size:22px;color:#F4EFE3}.sgl span{font-size:14px;color:#E3A35E}.sgc dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0}.sgc dt{font-size:13px;color:#8C9891}.sgc dd{margin:3px 0 0;font-size:15px;font-weight:600;color:#F4EFE3}.sgc .sgt{all:unset;cursor:pointer;box-sizing:border-box;width:100%;text-align:center;margin-top:16px;padding:15px;border-radius:12px;font-size:17px;font-weight:700}.sgt.b{background:#3DCB8A;color:#06150D}.sgt.s{background:#F06A57;color:#1E0805}.sgc .sgn{margin-top:10px;font-size:13px}
 .h4act{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}.h4act button{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:15px 12px;border-radius:12px;font-size:15px;font-weight:600;background:#262E2A;color:#F4EFE3}.h4act .on{background:#1D3B2B;color:#5BDFA0}.h4act .x{background:#3A1E1B;color:#FF9A8B}.h4act .w{grid-column:1/-1}
 .h4act button:focus-visible,.h4m:focus-visible,.h4sc button:focus-visible{outline:2px solid #E3A35E;outline-offset:2px}
@@ -901,7 +902,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
 .lean17{font-size:14px;color:#A9B8AE;margin:0 0 12px}.why17{display:grid;gap:8px;margin:0 auto 14px;max-width:560px;text-align:left}.why17 div{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:13px;line-height:1.45;padding:10px 12px;border-radius:10px;background:#13221A;border:1px solid #22362B}.why17 b{color:#D0904F;font-weight:700}.why17 span{color:#C9D3CB}
 .gex{line-height:1.15}.gex small{display:block;font-size:11.5px;font-weight:600;opacity:.85;margin-top:2px}.gex.any17{background:#182B21;color:#EDE6D3;border:1px solid #D0904F}.gsig.w17{background:#13221A;border-color:#22362B}.gsig.w17 b{color:#A9B8AE}
 .safe17{display:grid;gap:12px;margin-top:12px}.safe17 div{display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;align-items:baseline;font-size:13px}.safe17 small{color:#A9B8AE;font-size:13px}.safe17 b{font-variant-numeric:tabular-nums}.safe17 em{font-style:normal;color:#8FA398;font-size:12px}.safe17 i{grid-column:1/-1;height:5px;border-radius:9px;background:#1A2C22;overflow:hidden}.safe17 u{display:block;height:100%;background:#3DCB8A}.safe17 u.hot{background:#F06A57}
-</style>
+body.dz .reply{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;margin:0 0 16px!important}</style>
 </head>
 <body>
 <header>
@@ -927,7 +928,7 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '18.0.0';
+  var APP_VER = '18.1.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -2996,6 +2997,11 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
     if (k) return '<div class="msw one"><button class="on" data-confirm="Start AXON-9 again?" data-cmd="/unlock" data-msg="Starting…">Start the bot</button></div><p class="mswt">Everything is stopped.</p>';
     return '<div class="msw" role="group" aria-label="Mode"><button class="' + (a ? 'on' : '') + '" aria-pressed="' + a + '"' + (a ? '' : ' data-confirm="Switch to AUTO? AXON-9 will trade by itself." data-cmd="/auto" data-msg="Auto ON…"') + '>Auto</button><button class="' + (a ? '' : 'on') + '" aria-pressed="' + !a + '"' + (a ? ' data-confirm="Switch to SIGNALS? AXON-9 stops opening trades by itself and shows you its signals." data-cmd="/signals" data-msg="Signals ON…"' : '') + '>Signals</button></div><p class="mswt">' + (a ? 'AXON-9 trades by itself, 24/7.' : 'AXON-9 shows you its signals. You tap to take them.') + '</p>';
   }
+  function sizeRow(m, o) {   // positions, lot size and what the next trade can lose
+    var lot = o ? +o.vol : +m.sl || 0, conf = Math.round(+m.sc || 0), d = m.sk > 0 ? 'BUY' : m.sk < 0 ? 'SELL' : '', np = o ? ((S && S.trades) || []).filter(function (t) { return t.bot && !t.app && String(t.sym) === String(m.sym); }).length : 1;
+    return '<div class="cfr"><div><span>AI confidence</span><b class="' + (d === 'BUY' ? 'u' : d === 'SELL' ? 'd' : '') + '">' + (d && conf ? conf + '% ' + d : '–') + '</b></div><i><em class="' + (d === 'SELL' ? 's' : '') + '" style="width:' + (d ? conf : 0) + '%"></em></i></div>' +
+      '<dl class="szr"><div><dt>Positions</dt><dd>' + np + '</dd></div><div><dt>Lot size</dt><dd>' + (lot ? String(+lot.toFixed(3)) : 'set at signal') + '</dd></div>' + (o ? '' : '<div><dt>Can lose</dt><dd>' + (+m.sr ? '$' + (+m.sr).toFixed(2) : '–') + '</dd></div>') + '</dl>';
+  }
   function sigCard(m) {
     var c = conn(), o = ((S && S.trades) || []).filter(function (t) { return t.bot && !t.app && String(t.sym) === String(m.sym); })[0], x, big, cls = '', txt, ext = '';
     if (c.k !== 'ok') { big = 'OFFLINE'; txt = 'Start MT5 on the computer.'; }
@@ -3004,17 +3010,17 @@ body.dz .toast{bottom:28px;left:calc(50% + 108px)}
     else if (o) { cls = o.side === 'BUY' ? 'b' : 's'; big = 'IN A ' + o.side; txt = 'Open since ' + (o.ot ? new Date(o.ot * 1000).toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }) : 'now') + '. The stop follows the price.';
       ext = '<dl><div><dt>Now</dt><dd class="' + (o.up ? 'u' : 'd') + '">' + esc(o.pl) + '</dd></div><div><dt>Entry</dt><dd>' + esc(o.open) + '</dd></div><div><dt>Stop</dt><dd>' + esc(o.sl) + '</dd></div></dl>'; }
     else if (m.sd) { cls = m.sd > 0 ? 'b' : 's'; var sd = m.sd > 0 ? 'BUY' : 'SELL', left = Math.max(0, Math.round(((m.sx || 0) - Date.now() / 1000) / 60)); big = sd + ' SIGNAL'; txt = 'The 55-hour ' + (m.sd > 0 ? 'high' : 'low') + ' is broken, with the trend.';
-      ext = '<dl><div><dt>Entry</dt><dd>' + esc(m.se) + '</dd></div><div><dt>Stop</dt><dd>' + esc(m.ss) + '</dd></div><div><dt>Can lose</dt><dd>$' + (+m.sr || 0).toFixed(2) + '</dd></div></dl>' + (S.auto ? '<p class="sgn">Auto is taking it.</p>' : '<button class="sgt ' + cls + '" data-confirm="Take this ' + sd + ' signal on ' + esc(m.n) + '? ' + (+m.sl || 0) + ' lot. You can lose about $' + (+m.sr || 0).toFixed(2) + '. AXON-9 moves the stop for you." data-cmd="/take ' + esc(m.n) + '" data-msg="Taking the signal…">Take this ' + sd + '</button><p class="sgn">Open for about ' + left + ' more min</p>'); }
+      ext = '<dl><div><dt>Entry</dt><dd>' + esc(m.se) + '</dd></div><div><dt>Stop</dt><dd>' + esc(m.ss) + '</dd></div></dl>' + sizeRow(m) + (S.auto ? '<p class="sgn">Auto is taking it.</p>' : '<button class="sgt ' + cls + '" data-confirm="Take this ' + sd + ' signal on ' + esc(m.n) + '? ' + (+m.sl || 0) + ' lot. You can lose about $' + (+m.sr || 0).toFixed(2) + '. AXON-9 moves the stop for you." data-cmd="/take ' + esc(m.n) + '" data-msg="Taking the signal…">Take this ' + sd + '</button><p class="sgn">Open for about ' + left + ' more min</p>'); }
     else if (/^paused/.test(m.pw || '')) { big = 'PAUSED'; txt = m.pw.replace(/^paused: (.)/, function (z, q) { return q.toUpperCase(); }) + '.'; }
     else { big = 'NO SIGNAL YET'; var px = num(m.bid || m.px), lv = +m.lv || 0; 
       if (lv > 0 && px > 0 && m.cd) { txt = (m.cd > 0 ? 'Trend is up. Buy signal if a 1-hour candle closes above' : 'Trend is down. Sell signal if a 1-hour candle closes below'); var far = Math.abs(lv - px) / px * 100, done = (m.cd > 0 ? px >= lv : px <= lv); ext = '<div class="sgl"><b>' + lv.toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</b><span>' + (done ? 'price is there now' : far.toFixed(2) + '% away') + '</span></div>'; }
       else txt = m.pw ? m.pw.replace(/^looking: (.)/, function (z, q) { return q.toUpperCase(); }) + '.' : 'Watching the market.'; }
-    return '<section class="h4c sgc ' + cls + '"><div class="sgh">' + coin(m.n) + '<b>' + esc(m.n) + '</b><span>' + esc(m.bid || m.px || '') + '</span></div><h2>' + esc(big) + '</h2><p>' + esc(txt) + '</p>' + ext + '</section>';
+    return '<section class="h4c sgc ' + cls + '"><div class="sgh">' + coin(m.n) + '<b>' + esc(m.n) + '</b><span>' + esc(m.bid || m.px || '') + '</span></div><h2>' + esc(big) + '</h2><p>' + esc(txt) + '</p>' + ext + (m.sd && !o && c.k === 'ok' ? '' : /^(OFFLINE|CLOSED|STOPPED)$/.test(big) ? '' : sizeRow(m, o)) + '</section>';
   }
   function sigPage() {
     var ms = (S.markets || []).filter(function (x) { return !x.off; });
     ms.sort(function (a, b) { return (b.sd ? 1 : 0) - (a.sd ? 1 : 0); });
-    return '<div class="h4"><div class="h4top">' + dzTop().replace('<div class="dzt">', '').replace(/<\/div>$/, '') + '</div><section class="h4c">' + modeSw() + '</section><div class="h4ms">' + ms.map(sigCard).join('') + '</div></div>';
+    return '<div class="h4"><div class="h4top">' + dzTop().replace('<div class="dzt">', '').replace(/<\/div>$/, '') + '</div><section class="h4c">' + modeSw() + '</section><div class="h4ms">' + ms.map(sigCard).join('') + '</div><p class="mswt" style="margin:0 2px">AI confidence shows how many of the bot’s 8 trend checks agree. It is not the chance of winning. AXON-9 sets the lot size from your balance.</p></div>';
   }
   function usd(v) { v = +v || 0; return (v < 0 ? '−$' : '+$') + Math.abs(v).toFixed(2); }
   function stateOf(m) {
