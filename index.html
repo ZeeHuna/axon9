@@ -966,7 +966,7 @@ body.tm>header,body.tm #cctick{display:none!important}
 #tm ::-webkit-scrollbar,body.tm #view::-webkit-scrollbar{width:9px;height:9px}#tm ::-webkit-scrollbar-thumb,body.tm #view::-webkit-scrollbar-thumb{background:#33403A;border-radius:9px;border:2px solid var(--b1)}#tm ::-webkit-scrollbar-track,body.tm #view::-webkit-scrollbar-track{background:transparent}#tm *{scrollbar-color:#33403A transparent}
 #tm .ins,#tm .stp{display:inline-flex;align-items:center;justify-content:center}
 .tM{position:relative}.kR{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;border-bottom:1px solid var(--ln)}
-.kX{grid-column:1/-1;display:grid;border-bottom:1px solid var(--ln);background:var(--b0)}#tm .kX button{display:flex;align-items:center;gap:9px;padding:9px 12px;text-align:left;border-right:1px solid var(--ln);border-bottom:3px solid transparent;min-width:0}#tm .kX button.vis{background:var(--b1)}#tm .kX button.on{border-bottom-color:var(--ac)}#tm .kX button:hover b{color:var(--ac)}#tm .kX button:last-child{border-right:0}.kX .coin{width:28px!important;height:28px!important;flex:none}.kX b{display:block;font-size:14.5px;font-weight:700}.kX small{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap}.kX small.u{color:var(--up)}.kX small.d{color:#FF8F7C}
+.coin.c-eth{background:#627EEA!important;color:#fff!important}.coin.c-bnb{background:#E8B30B!important;color:#1B1500!important}.kX{grid-column:1/-1;display:grid;border-bottom:1px solid var(--ln);background:var(--b0)}#tm .kX button{display:flex;align-items:center;gap:9px;padding:9px 12px;text-align:left;border-right:1px solid var(--ln);border-bottom:3px solid transparent;min-width:0}#tm .kX button.vis{background:var(--b1)}#tm .kX button.on{border-bottom-color:var(--ac)}#tm .kX button:hover b{color:var(--ac)}#tm .kX button:last-child{border-right:0}.kX .coin{width:28px!important;height:28px!important;flex:none}.kX b{display:block;font-size:14.5px;font-weight:700}.kX small{display:block;font-size:12.5px;color:var(--mu);white-space:nowrap}.kX small.u{color:var(--up)}.kX small.d{color:#FF8F7C}
 .kd{background:var(--b1);border-right:1px solid var(--ln);border-top:3px solid transparent;min-width:0;display:flex;flex-direction:column}.kd:last-of-type{border-right:0}.kd.on{border-top-color:var(--ac)}
 #tm .kH{display:flex;align-items:center;gap:10px;width:100%;padding:11px 18px 9px;text-align:left}#tm .kH:hover b{color:var(--ac)}.kH .coin{width:32px!important;height:32px!important;flex:none}.kH b{font-size:18px;font-weight:700}.kH span:not(.coin){margin-left:auto;font-size:18px;font-weight:600}.kH em{font-style:normal;font-size:13px;min-width:56px;text-align:right}
 .kG{padding:4px 18px 12px;display:grid;gap:14px}.kF{display:flex;align-items:center;gap:16px}.kF svg{width:112px;height:112px;flex:none}.kF text{font:700 23px Inter,sans-serif;fill:#EDF0EA;stroke:none}.kd label{display:block;font-size:13.5px;font-weight:600;color:#B8C2BC}.kF b{display:block;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.01em}.kd small{font-size:12.5px;color:var(--mu)}
@@ -1042,7 +1042,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   //--- v3.4.1 SIGN IN: each person (Zola, Suzan ...) has a login; their accounts are saved under it in the cloud
-  var APP_VER = '20.0.0';
+  var APP_VER = '20.1.0';
   // self-update: if GitHub has a newer app than this phone, reload once
   try { fetch('index.html?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/var APP_VER = '([0-9.]+)'/); if (m && m[1] !== APP_VER && store.get('axrl') !== m[1]) { store.set('axrl', m[1]); location.reload(); } }).catch(function () {}); } catch (e) {}
@@ -1255,7 +1255,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
           if (shownMsg !== null && d.msg && d.msg !== shownMsg && Date.now() - lastSent < 90000 && !/^AXON-9 (SCALP|HOLD)/.test(d.msg)) { reply = d.msg; replyT = Date.now(); tradeWait = 0; }   // v3.4.5: the bot's answer shows here, not on Telegram
           shownMsg = d.msg || '';
           if (!d.tgmute && store.get('axtg345') !== '1') { store.set('axtg345', '1'); send('/tgoff', 'Signals & trades now come to this app (Telegram only for emergencies)'); }
-          var RMV = { test: function (n) { return !/^[.#]?(GOLD|XAUUSD|BTC|V(10|25|50|75|100)$|Volatility (10|25|50|75|100) Index)/i.test(n || ''); } };   // v17.1: GOLD and BTC only, whatever the bot sends. Open trades on other markets still show under Trades
+          var RMV = { test: function (n) { return !/^[.#]?(GOLD|XAUUSD|BTC|ETH|BNB|V75$|Volatility 75 Index)/i.test(n || ''); } };   // v17.1: GOLD and BTC only, whatever the bot sends. Open trades on other markets still show under Trades
           if (d.watch) d.watch = d.watch.filter(function (w) { return !RMV.test(w.s); });
           if (d.markets) d.markets = d.markets.filter(function (m) { return !RMV.test(m.n); });
           if (d.rad) d.rad = d.rad.filter(function (r) { return !RMV.test(r.m); });
@@ -1284,7 +1284,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
   }
   function signInView() {
     var c = authMode === 'up';
-    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>GOLD + BTC + VOLATILITY · AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
+    return '<div class="hero"><div class="a9logo"><img src="bp-icon.png?v=2" alt=""><div class="w">AXON-9</div><div class="p">PRO</div><small>GOLD + CRYPTO + V75 · AUTO TRADING</small></div><p>' + (c ? 'Create your own login.<br>Your accounts stay private to you.' : 'Your MT5 trading bot,<br>in your pocket.') + '</p></div>' +
       '<div class="card"><div class="seg"><button class="' + (!c ? 'on' : '') + '" data-auth="in">Sign in</button><button class="' + (c ? 'on' : '') + '" data-auth="up">Create account</button></div>' +
       '<div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@email.com" value="' + esc(store.get('axlastemail') || '') + '"></div>' +
       '<div class="field"><label for="pw">Password' + (c ? ' · at least 6 characters' : '') + '</label><input id="pw" type="password" autocomplete="' + (c ? 'new-password' : 'current-password') + '"><button class="eye" id="eye" type="button">Show</button></div>' +
@@ -1367,7 +1367,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
   function digitsOf(m) { var s = String(m.bid || m.px || '').replace(/[ ,]/g, ''), i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; }
   function fmtP(m, p) { return isFinite(p) ? Number(p).toLocaleString('en-US', { minimumFractionDigits: digitsOf(m), maximumFractionDigits: digitsOf(m) }).replace(/,/g, ' ') : '–'; }
   var MCOL = { US500: '#7FD1FF', JP225: '#FF7A90', GER40: '#9AA8C0', Gold: '#E8B33A', GOLD: '#E8B33A', NAS100: '#F1B877', US30: '#7F9CFF', BTC: '#F7931A', ETH: '#A8B8FF', USDJPY: '#F06A57', GBPJPY: '#C77DFF', EURJPY: '#5EE6A8' };
-  var MNAME = { US500: 'S&P 500 Index', JP225: 'Japan 225 (Nikkei)', GOLD: 'Gold / US Dollar', Gold: 'Gold / US Dollar', NAS100: 'Nasdaq 100 Index', US30: 'Dow Jones 30 Index', BTC: 'Bitcoin / US Dollar', V10: 'Volatility 10 Index', V25: 'Volatility 25 Index', V50: 'Volatility 50 Index', V100: 'Volatility 100 Index', V75: 'Volatility 75 Index', USDJPY: 'US Dollar / Japanese Yen', GBPJPY: 'British Pound / Japanese Yen', EURJPY: 'Euro / Japanese Yen', GER40: 'Germany 40 Index', ETH: 'Ethereum / US Dollar' };
+  var MNAME = { US500: 'S&P 500 Index', JP225: 'Japan 225 (Nikkei)', BNB: 'BNB / US Dollar', GOLD: 'Gold / US Dollar', Gold: 'Gold / US Dollar', NAS100: 'Nasdaq 100 Index', US30: 'Dow Jones 30 Index', BTC: 'Bitcoin / US Dollar', V10: 'Volatility 10 Index', V25: 'Volatility 25 Index', V50: 'Volatility 50 Index', V100: 'Volatility 100 Index', V75: 'Volatility 75 Index', USDJPY: 'US Dollar / Japanese Yen', GBPJPY: 'British Pound / Japanese Yen', EURJPY: 'Euro / Japanese Yen', GER40: 'Germany 40 Index', ETH: 'Ethereum / US Dollar' };
   var MICO = { US500: '🇺🇸', JP225: '🇯🇵', GER40: '🇩🇪', Gold: '🥇', GOLD: '🥇', NAS100: '🇺🇸', US30: '🇺🇸', BTC: '₿', V10: '📈', V25: '📈', V50: '📈', V100: '📈', V75: '📈', ETH: 'Ξ', USDJPY: '💴', GBPJPY: '💷', EURJPY: '💶' };
   function closedM(m) { return (m.pa || {}).tickAge > 600; }
   function spark(m) {
@@ -2689,7 +2689,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
 
   //--- v14.0 money icons
   function coin(n, sz) {
-    var k = n === 'GOLD' ? ['c-gold', 'Au'] : n === 'BTC' ? ['c-btc', '₿'] : tmVol(n) ? ['c-idx', n.slice(1)] : n === 'USDJPY' ? ['c-usd', '$'] : n === 'GBPJPY' ? ['c-gbp', '£'] : n === 'EURJPY' ? ['c-eur', '€'] : /US30|NAS|GER|US500|JP225/.test(n) ? ['c-idx', n === 'US30' ? '30' : n === 'GER40' ? '40' : n === 'US500' ? '500' : n === 'JP225' ? '225' : '100'] : ['c-usd', '$'];
+    var k = n === 'GOLD' ? ['c-gold', 'Au'] : n === 'BTC' ? ['c-btc', '₿'] : n === 'ETH' ? ['c-eth', 'Ξ'] : n === 'BNB' ? ['c-bnb', 'B'] : tmVol(n) ? ['c-idx', n.slice(1)] : n === 'USDJPY' ? ['c-usd', '$'] : n === 'GBPJPY' ? ['c-gbp', '£'] : n === 'EURJPY' ? ['c-eur', '€'] : /US30|NAS|GER|US500|JP225/.test(n) ? ['c-idx', n === 'US30' ? '30' : n === 'GER40' ? '40' : n === 'US500' ? '500' : n === 'JP225' ? '225' : '100'] : ['c-usd', '$'];
     return '<span class="coin ' + k[0] + (sz ? ' ' + sz : '') + '" aria-hidden="true">' + k[1] + '</span>';
   }
   //--- v14.0 SCANNER: every market scanned live, ranked, with entry / stop / target and one tap to trade
@@ -2838,7 +2838,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
 
   //--- v14.3 market open / closed + "set SL/TP on all positions"
   function mkClosed(m) { return !!m && (Number((m.pa || {}).tickAge) > 180 || /market closed|no fresh prices|no prices/i.test((m.why || '') + ' ' + (m.aw || '') + ' ' + (m.aiw || ''))); }
-  function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (/^(BTC|V\d+)$/.test(m.n) ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' BTC and the Volatility markets trade on weekends.</div>'; }
+  function closedNote(m) { return '<div class="alert bad" style="margin:0 0 10px"><b>⛔ ' + esc(m.n) + ' is closed right now.</b> MT5 refuses orders until it opens' + (/^(BTC|ETH|BNB|V\d+)$/.test(m.n) ? '.' : ' – forex, gold and indices open Sunday about 23:00 SA time.') + ' BTC, ETH, BNB and V75 trade on weekends.</div>'; }
   function modAllBox() {
     var tr = S.trades || [], g = {};
     tr.forEach(function (t) { g[t.sym] = (g[t.sym] || 0) + 1; });
@@ -3185,7 +3185,7 @@ body.tm.pg #view>*{flex:none;width:100%;max-width:900px;margin-left:auto!importa
   var tmM = store.get('axtmm') || '', tmTf = store.get('axtmtf') || 'h1', tmD = store.get('axtmd2') || 'an', tmHv = null, tmZ = 80, tmC = {}, tmDef = null, tmRg = 'all';
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); tmDef = e; tmC = {}; if (S) render(true); });
   window.addEventListener('appinstalled', function () { tmDef = null; tmC = {}; render(true); toast('Installed. Open AXON-9 from your desktop'); });
-  function tmMks() { var o = { GOLD: 0, BTC: 1, V10: 2, V25: 3, V50: 4, V75: 5, V100: 6 }; return ((S && S.markets) || []).filter(function (x) { return !x.off; }).sort(function (a, b) { return (o[a.n] == null ? 9 : o[a.n]) - (o[b.n] == null ? 9 : o[b.n]); }); }
+  function tmMks() { var o = { GOLD: 0, BTC: 1, ETH: 2, BNB: 3, V75: 4 }; return ((S && S.markets) || []).filter(function (x) { return !x.off; }).sort(function (a, b) { return (o[a.n] == null ? 9 : o[a.n]) - (o[b.n] == null ? 9 : o[b.n]); }); }
   function tmVol(n) { return /^V\d+$/.test(n || ''); }
   function tmDp(m) { var q = String(m.bid || m.px || '').split('.')[1]; return Math.max(2, Math.min(4, q ? q.length : 2)); }
   function tmSt(m) { var a = +m.ls || .01, b = +m.ln || a; return b > .05 ? Math.max(a, b) : a; }   // v20: markets with a big smallest lot step by that lot
